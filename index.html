@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Yiping Su’s independent game trailer, uninterrupted gameplay, camera breakdown and vertical animation.">
+<meta name="theme-color" content="#12131a">
+<title>Bellfall — Game trailer &amp; capture by Yiping Su</title>
+<link rel="icon" href="./mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./reel.css">
+<script src="./reel.js" defer></script>
+</head>
+<body>
+<header><a class="by" href="./"><img src="./mark.svg" width="34" height="34" alt=""><span>Yiping Su</span></a><p>Game capture &amp; animation</p><a href="https://github.com/Muguett-DBY" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a></header>
+<main>
+<div class="mast"><h1>Bellfall</h1><p><b> Three bells in a toy harbour.</b> <br>One buoy at a time.</p></div>
+<div class="desk">
+<section class="now" aria-label="Player">
+<div class="player">
+<video id="film" controls playsinline preload="none" poster="media/trailer.jpg" aria-label="Bellfall trailer, one minute" src="media/trailer.mp4" aria-describedby="summary"></video>
+<button class="start" aria-label="Play the trailer"><svg viewBox="0 0 32 36" width="32" height="36" aria-hidden="true"><path d="M3 2L31 18 3 34Z" fill="currentColor"/></svg></button>
+</div>
+<div class="titleline"><h2 id="now">Game trailer</h2><a id="mp4" href="media/trailer.mp4">Open MP4 <span aria-hidden="true">↗</span></a></div>
+<p id="summary">A 60-second cut with 41 seconds of browser gameplay. The Blender inserts are labelled on screen. Two missed shots make the player change lanes and try again.</p>
+</section>
+<nav aria-label="Select a film">
+<p class="slate">Screening order</p>
+<a href="?film=trailer" data-id="trailer" aria-current="page"><span class="index">01</span><img width="112" height="70" alt="" src="media/trailer-sm.jpg"><span class="desc">Game trailer<small>01:00 &nbsp; / &nbsp; Mixed edit</small></span></a>
+<a href="?film=play" data-id="play"><span class="index">02</span><img width="112" height="70" alt="" src="media/play-sm.jpg"><span class="desc">In the browser<small>00:41 &nbsp; / &nbsp; One take</small></span></a>
+<a href="?film=layout" data-id="layout"><span class="index">03</span><img width="112" height="70" alt="" src="media/layout-sm.jpg"><span class="desc">Layout to final<small>00:14 &nbsp; / &nbsp; Eight shots</small></span></a>
+<a href="?film=short" data-id="short"><span class="index">04</span><img width="112" height="70" alt="" src="media/short-sm.jpg"><span class="desc">Vertical spot<small>00:30 &nbsp; / &nbsp; Animation</small></span></a>
+</nav>
+</div>
+<section class="notes">
+<h2>Production notes</h2>
+<div><h3>Capture</h3><p>I built three playable levels in Three.js and Rapier. A scripted sequence of mouse inputs drives the offline build in Chrome. I advanced the browser clock at 30 fps to keep the cost of recording out of the edit.</p></div>
+<div><h3>Camera and sound</h3><p>I built separate Blender sets for the animated shots, then framed each in both orientations. I drew on the simulation data to time the impacts. The soundtrack is synthesised and mixed in post.</p></div>
+</section>
+</main>
+<footer><span>© 2026 Yiping Su</span><p>Independent study with AI-assisted programming. No client affiliation.</p></footer>
+</body></html>
