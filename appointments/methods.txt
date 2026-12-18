@@ -1,0 +1,85 @@
+WHEN DOES A TERM BEGIN?
+Yiping Su | Independent data study | 18 December 2026 UTC
+
+Question
+How many days would be assigned to more than one scheduled term if a
+researcher used the adoption or distribution date as a start? The competing
+rules are counterfactuals. No error is attributed to the UN, a researcher or
+an existing database.
+
+Source and unit
+One row per UN General Assembly resolution specifying the appointment
+of a Secretary-General for 1997 through 2026. There are six resolutions,
+each with one English and one Chinese edition. Each document has one page.
+The source list gives the publication link, direct download, file size and
+SHA-256 for each edition. No UN document is redistributed with this study.
+
+Reading a page
+Record the resolution symbol and the distribution date at top right.
+Read the operative appointment clause for the person and inclusive start
+and end dates. Use the date beside the numbered plenary meeting for
+adoption. Disregard dates that refer to prior resolutions or Security
+Council recommendations. Check both editions against a separate reference
+table transcribed from the rendered pages. Agreement between translations
+cannot rule out a shared source error.
+
+Field definitions
+symbol         Resolution identifier and row key.
+person         Stable local identifier for an officeholder across renewals.
+name_en        English name, without the title, from the appointment clause.
+name_zh        Chinese name with standard interpunct in transliterated names.
+meeting        Plenary meeting number within the session.
+adopted        Day of the General Assembly decision.
+distributed    Header date of the distributed resolution.
+starts         First day of the term stated in the appointment clause.
+ends           Last day of that term, included.
+
+Name matching
+The parser has a short, explicit list of six aliases across two languages.
+It normalizes whitespace and the Chinese interpunct for matching. The
+older text layers omit some separators and repeat some bold words. An
+unknown name, two candidate clauses, a mismatched date or a changed PDF
+stops extraction for review. A changed hash alone does not prove a
+substantive change to a resolution.
+
+Calendar and counting
+Hold all six end dates fixed and change only the field used for the start.
+Count calendar days from 1 January 1997 through 31 December 2026 inclusive.
+The last term is its scheduled span, including dates after the audit.
+The 15 days before the window in the adoption scenario do not count.
+Python converts an inclusive end into an exclusive endpoint one day later.
+SQL tests each date against inclusive limits. A day belongs to one group.
+
+  Rule          No term   One term   Same person twice   Different people
+  Explicit            0     10,957                   0                  0
+  Adoption            0     10,220                 577                160
+  Distribution       50     10,211                 558                138
+
+Each row totals 10,957. The overlap count is the last two columns added
+together. A positive offset in the chart means the chosen date is late.
+The JSON exposes lead times instead. A positive lead is an earlier date.
+
+Reproduce
+Unzip the study and run these commands from its root. Use Python 3.11
+or 3.12. The first two commands use the Python standard library only.
+
+  python audit.py
+  python -m unittest -v test_dates.py
+
+Optional source check
+Install pypdf 7.4.1 in an isolated environment. The next command fetches
+only missing files from the listed UN websites and checks each hash before
+opening the PDF. A local PDF collection also works without the fetch flag.
+
+  python extract.py pdf-cache --fetch
+
+If a host is unavailable, open the publication link in Data/sources.json
+and save the edition using the exact filename. Never replace a checksum
+to suppress a failed verification. Compare the old and new editions first.
+
+Scope
+This checks recorded dates and a specific coding choice. It does not
+estimate actual days worked, temporary absences or how often other
+institutions might be affected. This is a small, deliberately selected
+set of documents. AI assisted with implementation and review. The code,
+the data and the expected results are provided for independent checking.

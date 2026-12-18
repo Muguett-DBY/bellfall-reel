@@ -1,0 +1,73 @@
+{
+  "window": [
+    "1997-01-01",
+    "2027-01-01"
+  ],
+  "end_exclusive": true,
+  "days": 10957,
+  "summary": {
+    "starts": {
+      "uncovered": 0,
+      "single": 10957,
+      "same_person": 0,
+      "different_people": 0
+    },
+    "adopted": {
+      "uncovered": 0,
+      "single": 10220,
+      "same_person": 577,
+      "different_people": 160
+    },
+    "distributed": {
+      "uncovered": 50,
+      "single": 10211,
+      "same_person": 558,
+      "different_people": 138
+    }
+  },
+  "boundaries": [
+    {
+      "symbol": "A/RES/51/200",
+      "join": "left edge",
+      "adoption_lead": 15,
+      "distribution_lead": -50,
+      "term_days": 1826
+    },
+    {
+      "symbol": "A/RES/55/277",
+      "join": "renewal",
+      "adoption_lead": 186,
+      "distribution_lead": 179,
+      "term_days": 1826
+    },
+    {
+      "symbol": "A/RES/61/3",
+      "join": "handover",
+      "adoption_lead": 80,
+      "distribution_lead": 62,
+      "term_days": 1826
+    },
+    {
+      "symbol": "A/RES/65/282",
+      "join": "renewal",
+      "adoption_lead": 194,
+      "distribution_lead": 188,
+      "term_days": 1827
+    },
+    {
+      "symbol": "A/RES/71/4",
+      "join": "handover",
+      "adoption_lead": 80,
+      "distribution_lead": 76,
+      "term_days": 1826
+    },
+    {
+      "symbol": "A/RES/75/286",
+      "join": "renewal",
+      "adoption_lead": 197,
+      "distribution_lead": 191,
+      "term_days": 1826
+    }
+  ],
+  "sql_matches": true
+}

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="A bilingual audit of six UN appointment resolutions. Change the date used to begin a term and compare the resulting overlap. Includes data, code and references.">
+<meta name="theme-color" content="#fffdf8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self'; img-src 'self'; connect-src 'none'; form-action 'none'; object-src 'none'; base-uri 'none'">
+<title>When does a term begin? · Yiping Su</title>
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="note.css">
+<script defer src="rows.js"></script>
+<script defer src="note.js"></script>
+</head>
+<body>
+<header><div><img src="mark.svg" width="31" height="31" alt=""><strong>Yiping Su</strong><span class="dept" data-s="topic">Research notes</span></div><button id="language" type="button" lang="zh-Hans">中文</button></header>
+<main>
+<article>
+<div class="meta"><span data-s="label">Data quality &nbsp; / &nbsp; Appointments</span><time datetime="2026-12-18" data-s="day">18 December 2026</time></div>
+<h1 data-s="title">When does a term begin?</h1>
+<p class="intro" data-s="intro">A UN resolution gives the date of the decision, a distribution date and a term of office. Using the wrong one can put two people in the same job on the same day.</p>
+<div class="controls" role="group" aria-labelledby="try">
+ <h2 id="try" data-s="try">Choose a start date</h2>
+ <div id="choices"><button data-rule="adopted" aria-pressed="true" data-s="decided">Adoption</button><button data-rule="distributed" aria-pressed="false" data-s="issued">Distribution</button><button data-rule="starts" aria-pressed="false" data-s="term">Term start</button></div>
+</div>
+<section class="figure" aria-labelledby="result-title">
+ <div class="result" aria-live="polite" aria-atomic="true">
+  <h2 id="result-title"><b id="amount">737</b> <span id="count-label">days of overlap</span></h2>
+  <p id="explain">577 days count the same person twice. On 160 days, two different people appear to hold the office.</p>
+ </div>
+ <div class="plot" id="plot">
+  <div class="plot-line guide"><span data-s="service">Term</span><div class="axis"><span data-s="early">210 days early</span><span data-s="zero">Start</span><span data-s="late">60 late</span></div><span data-s="bias">Offset</span></div>
+  <div id="rows"></div>
+ </div>
+ <p id="edge" class="note"></p>
+</section>
+<noscript><p>Adoption produces 737 overlapping days. Distribution produces 696 and a 50-day gap. Using the term dates gives continuous coverage. Read the <a href="methods.txt">methods</a> or download the <a href="appointments.csv">CSV</a>.</p></noscript>
+<section class="reading">
+ <h2 data-s="egtitle">Three dates on a single page</h2>
+ <div class="dates" id="example"></div>
+ <p id="egtext"></p>
+ <p data-s="claim">The comparison changes the start field only. Each end date stays as written. These are scheduled terms, including the part of December 2026 that was still ahead when I checked the documents.</p>
+</section>
+<section class="sources" aria-labelledby="records">
+ <div class="sectitle"><h2 id="records" data-s="records">Check the six decisions</h2><a href="appointments.csv" download data-s="csv">Download CSV</a></div>
+ <p class="note" data-s="jump">Each resolution has one page. Compare the top-right stamp, the line that sets the term and the date next to the plenary meeting number.</p>
+ <div id="list"></div>
+</section>
+<section class="method">
+ <div><h2 data-s="method">How to reproduce it</h2>
+ <p data-s="process">I checked twelve English and Chinese PDFs against a reference table, then counted days twice. Python splits the calendar at every boundary. A separate SQL query enumerates all 10,957 dates.</p>
+ <p data-s="limit">The two languages are editions of the same decision. The sample covers three officeholders and does not establish an error rate for other institutions. This is an independent, AI-assisted study.</p>
+ </div>
+ <aside>
+  <a class="download" href="appointment-audit.zip" download><span data-s="bundle">Data, code &amp; tests</span><span aria-hidden="true">↓</span></a>
+  <a href="methods.txt" data-s="codebook">Methods and codebook</a>
+  <a href="results.json" data-s="json">Results in JSON</a>
+ </aside>
+</section>
+</article>
+</main>
+<footer><span data-s="footer">Independent work by Yiping Su</span><a href="#" data-s="back">Back to top ↑</a></footer>
+</body>
+</html>
