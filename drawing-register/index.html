@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f8f7f2">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="A fictional printworks drawing register. See how Python checks pricing sheets, flags mismatched revisions and tests a small language model. By Yiping Su.">
+<meta property="og:title" content="Malt Yard · Drawing register">
+<meta property="og:description" content="The draft shows four windows. The pricing issue shows five. Trace the difference back to the drawing.">
+<meta property="og:image" content="https://muguett-dby.github.io/bellfall-reel/drawing-register/page-03.png">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; font-src 'self'; script-src 'self'; style-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none';">
+<title>Malt Yard · Drawing register by Yiping Su</title>
+<link rel="icon" href="yard.svg" type="image/svg+xml">
+<link rel="preload" href="archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="yard.css">
+<script src="results.js" defer></script>
+<script src="desk.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#work">Skip to drawings</a>
+<svg width="0" height="0" aria-hidden="true" class="defs" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="down" viewBox="0 0 20 20"><path d="M10 2v11m-4.5-4.5L10 13l4.5-4.5M3 13.5v3.2h14v-3.2"/></symbol>
+  <symbol id="across" viewBox="0 0 20 20"><path d="M3 10h14m-6-6 6 6-6 6"/></symbol>
+  <symbol id="open" viewBox="0 0 20 20"><path d="M5 15 15 5M5.8 5H15v9.2"/></symbol>
+  <symbol id="zoom" viewBox="0 0 20 20"><circle cx="8.5" cy="8.5" r="5.7"/><path d="m13 13 4.5 4.5M5.5 8.5h6m-3-3v6"/></symbol>
+</svg>
+<header class="bar span">
+  <a class="logo" href="#top"><img width="40" height="27" src="yard.svg" alt="">Yiping Su</a>
+  <nav aria-label="Project"><a href="#method">Method</a><a href="#tests">Test log</a><a href="malt-yard-checks.zip" class="download" download>Source <span>ZIP</span><svg class="i" aria-hidden="true"><use href="#down"/></svg></a></nav>
+</header>
+<main id="top" class="span">
+  <div class="headline">
+    <div>
+      <p class="over">Print room refurbishment <span>/</span> Fictional project</p>
+      <h1>Malt Yard</h1>
+    </div>
+    <div class="lead">
+      <h2>Drawing register</h2>
+      <p>Which drawings can go into a quote? Three match the register. Two need a decision from the issuer.</p>
+    </div>
+  </div>
+  <noscript>This viewer needs JavaScript. <a href="MY-07.pdf">Open the 11-page PDF</a> or <a href="register-check.csv">read the checked register</a>.</noscript>
+  <section class="work" id="work" aria-label="Check the pricing pack">
+    <div class="aside">
+      <div class="issue"><span>Issue 07</span><time datetime="2026-10-14">14 Oct 2026</time></div>
+      <div id="items" role="group" aria-label="Choose a drawing"></div>
+      <div class="smallselect"><label for="choose">Drawing</label><select id="choose" aria-label="Choose drawing"></select><div class="arrows"><button type="button" id="prev" aria-label="Previous drawing"><svg class="i back" aria-hidden="true"><use href="#across"/></svg></button><button type="button" id="next" aria-label="Next drawing"><svg class="i" aria-hidden="true"><use href="#across"/></svg></button></div></div>
+      <div class="key"><span><i class="ok"></i>3 checked</span><span><i class="warn"></i>2 on hold</span></div>
+      <div class="files">
+        <a href="MY-07.pdf" target="_blank" rel="noopener">Original PDF <span>11 pp.</span><svg class="i" aria-hidden="true"><use href="#open"/></svg></a>
+        <a href="register-check.csv" download>Checked CSV <span>5 rows</span><svg class="i" aria-hidden="true"><use href="#down"/></svg></a>
+      </div>
+    </div>
+    <div class="bench">
+      <div class="toolbar">
+        <div class="tabs" role="group" aria-label="Choose source sheet" id="pages"></div>
+        <button id="enlarge" class="enlarge" type="button" aria-label="Enlarge selected sheet"><svg class="i" aria-hidden="true"><use href="#zoom"/></svg><span>Inspect</span></button>
+      </div>
+      <div class="bed" id="drawing"><button type="button" id="paper" aria-label="Open a larger view of this drawing"><img id="plate" src="page-03.png" width="1620" height="1146" alt="A-211 courtyard windows, revision P03, page 3. Five windows and one infilled bay."></button></div>
+      <div class="foot"><span id="filepage">MY-07.pdf · Page 3 of 11</span><a id="pdf" href="MY-07.pdf#page=3" target="_blank" rel="noopener">Open page<svg class="i" aria-hidden="true"><use href="#open"/></svg></a></div>
+    </div>
+    <article id="outcome" class="outcome" aria-label="Decision" aria-live="polite" aria-atomic="true">
+      <div class="ruling"><span id="status"></span><span id="req"></span></div>
+      <h3 id="verdict"></h3>
+      <p id="why"></p>
+      <dl id="fields"></dl>
+      <div class="context"><h4>On the desk</h4><p id="seen"></p></div>
+      <button id="compare" class="arrowlink" type="button"><span>See the draft</span><svg class="i" aria-hidden="true"><use href="#across"/></svg></button>
+    </article>
+  </section>
+  <section class="method" id="method" aria-label="Method">
+    <div><p class="over">Method</p><h2>Read the issue first.</h2></div>
+    <div class="reason"><p>The register on page 1 lists the drawings requested for pricing. Python compares it with a separate CSV, then reads each PDF title block. A later date cannot override that list.</p>
+    <p>The loading doors appear twice. Pages 6 and 11 have identical drawing streams in this template, so they count once. The two sign sheets share a revision but specify different paints. Both the quantity and the finish stay blank in the export.</p>
+    <p>This example uses one text-based template with shared fonts. Scans, different title blocks and arbitrary third-party PDFs would need their own checks. The register records document status only. It provides no authority to build or order materials.</p></div>
+  </section>
+  <section class="tests" id="tests" aria-label="Test log">
+    <div class="test-title"><p class="over">72 recorded questions</p><h2>Where the model helps</h2>
+      <p>Choose a question to replay a recorded result. All computations ran locally in Python. This page makes no model calls.</p>
+    </div>
+    <div class="audit">
+      <div class="auditbar"><label for="set">Question set</label><select id="set"><option value="direct">Explicit fields · 24</option><option value="holdout">Further checks · 12</option><option value="cards-phrasing">Indirect wording · 12</option><option value="cards-extra">More descriptions · 12</option><option value="cards-fresh">New descriptions · 12</option></select></div>
+      <div class="qlist"><label for="question">Question</label><select id="question"></select></div>
+      <div id="decision" aria-live="polite" aria-atomic="true">
+        <p class="query" id="query"></p><p id="replay"></p><p id="expected"></p>
+      </div>
+      <div class="controls"><button id="inspect" type="button" class="arrowlink"><span>See drawing</span><svg class="i" aria-hidden="true"><use href="#across"/></svg></button><button id="failure" type="button" class="arrowlink">Show a missed match</button></div>
+    </div>
+    <div class="results">
+      <h3>Two mistakes changed the workflow.</h3>
+      <p>A local Qwen3.5 2B model twice read a request for the revision as a request for the finish. A cross-check stopped both values. The revised workflow looks up clear questions directly with SQLite. All 36 direct tests matched the expected answer or hold.</p>
+      <p>For indirect questions, the model can suggest a source for a person to check. A one-line description per drawing raised agreement from 13 to 20 of 24 on the development set. On the next 12, it matched 10. One suggestion pointed to the garden gate for a goods entrance. All indirect questions stayed on hold.</p>
+      <p>These small, hand-written sets include expected refusals. They measure this example only. <a href="malt-yard-checks.zip" download>Get the inputs, Python and run logs</a>.</p>
+    </div>
+  </section>
+</main>
+<footer class="span"><span>Independent work by Yiping Su. Made with AI-assisted scripting.</span><a href="OFL.txt">Archivo licence</a></footer>
+<dialog id="viewer" aria-label="Enlarged drawing"><div class="dialogbar"><span id="sheetname"></span><button type="button" id="dismiss" autofocus>Close ×</button></div><div id="canvas" tabindex="0" role="region" aria-label="Full sheet, scroll to inspect"><img id="big" alt="" width="1620" height="1146"></div></dialog>
+</body></html>

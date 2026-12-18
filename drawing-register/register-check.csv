@@ -1,0 +1,6 @@
+drawing,title,revision,state,units,finish,pages,excluded
+A-211,Courtyard windows,P03,match,5,Graphite,3,2 4
+A-312,Loading doors,P02,repeat,3,Cobalt,6 11,5
+A-411,Hanging sign,P02,conflict,,,7 8,
+A-513,Garden gate,P02,missing,,,,9
+A-608,Paper racks,P01,match,3,Chalk,10,
