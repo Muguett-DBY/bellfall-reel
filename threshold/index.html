@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f7f4ed">
+  <title>Threshold | Stealth animation by Yiping Su</title>
+  <meta name="description" content="A courier hears the night watch and steps over a low wall. Inspect four contact poses from a 60 Hz game animation and watch the GLB in Three.js.">
+  <meta property="og:title" content="Threshold · Yiping Su">
+  <meta property="og:type" content="video.other">
+  <meta property="og:image" content="https://muguett-dby.github.io/bellfall-reel/threshold/Arcade.jpg">
+  <meta property="og:url" content="https://muguett-dby.github.io/bellfall-reel/threshold/">
+  <link rel="icon" type="image/svg+xml" href="arc.svg">
+  <link rel="stylesheet" href="gallery.css">
+  <script defer src="review.js"></script>
+</head>
+<body>
+  <header>
+    <div class="identity"><img src="arc.svg" alt="" width="37" height="37"><b>Yiping Su</b><span>Character animation</span></div>
+    <a class="other" href="https://muguett-dby.github.io/bellfall-reel/kiln/">Combat reel <span aria-hidden="true">↗</span></a>
+  </header>
+  <main>
+    <div class="intro">
+      <h1>Threshold</h1>
+      <p>A courier hears the night watch.</p>
+      <span class="spec">Blender &amp; Three.js</span>
+    </div>
+    <div class="desk">
+      <section aria-label="Animation reel">
+        <div class="screen">
+          <video preload="metadata" controls playsinline width="1280" height="720" poster="Arcade.jpg" aria-label="Threshold, 22-second movement study">
+            <source src="Threshold.mp4" type="video/mp4">
+            <track label="English" srclang="en" kind="captions" src="Threshold.en.vtt">
+            <a href="Threshold.mp4">Watch Threshold</a>
+          </video>
+          <button type="button" hidden id="play"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 20 20"><path fill="currentColor" d="M4 1 19 10 4 19Z"/></svg><span>Play reel</span><small>00:22</small></button>
+        </div>
+        <div class="shuttle" hidden>
+          <button id="toggle" aria-label="Play" title="Play or pause"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 20 20"><path id="icon" fill="currentColor" d="M4 1 19 10 4 19Z"/></svg></button>
+          <button id="back" aria-label="Previous frame" title="Previous frame (comma)"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 16 16" fill="currentColor"><path d="M1 2h2v12H1zM15 2 4 8l11 6Z"/></svg></button>
+          <button id="forward" aria-label="Next frame" title="Next frame (period)"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 16 16" fill="currentColor"><path d="M13 2h2v12h-2zM1 2l11 6-11 6Z"/></svg></button>
+          <span class="film">Film <span id="clock">00:00:00</span> <span class="hz">/ 30 fps</span></span>
+          <button id="slow" aria-pressed="false" title="Toggle half speed" aria-label="Half speed">½ speed</button>
+        </div>
+        <nav hidden aria-label="Play a chapter">
+          <button data-key="sneak" data-frame="36"><span>01</span>Sneak</button>
+          <button data-key="listen" data-frame="84"><span>02</span>Listen</button>
+          <button data-key="vault" data-frame="150"><span>03</span>Vault</button>
+          <button data-key="replay" data-frame="294"><span>04</span>Replay</button>
+          <button data-key="rig" data-frame="402"><span>05</span>GLB</button>
+        </nav>
+        <p id="error" hidden role="status">This browser couldn’t play the embedded film. <a href="Threshold.mp4">Open the MP4</a></p>
+      </section>
+      <section class="inspect" hidden aria-labelledby="poses">
+        <div class="title"><h2 id="poses">Step vault</h2><span class="hz">60 Hz</span></div>
+        <p>Pause on a pose from the 2.4 s clip.</p>
+        <div class="markers">
+          <button id="hand" data-key="hand" data-frame="193"><!--38--><svg class="pose" aria-hidden="true" viewBox="0 0 211 200" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M152.4 189v-54h34v54" stroke="#6b7c96" stroke-width="5" fill="#dadce3"/><path stroke="#6b7c96" stroke-width="4" d="M8 189h187"/><polyline points="98,116 97,115 118,80 133,117 144,127" stroke="#6b7c96" stroke-width="11"/><polyline points="114,98 133,80 118,92 115,72" stroke="#6b7c96" stroke-width="10"/><polyline points="98,116 103,107 114,98 133,83 141,67" stroke="currentColor" stroke-width="21"/><circle cx="141" cy="67" r="16" stroke="none" fill="currentColor"/><polyline points="98,116 99,117 119,156 81,176 94,183" stroke="currentColor" stroke-width="11"/><polyline points="114,98 127,95 145,112 163,131" stroke="currentColor" stroke-width="10"/><circle cx="163" cy="131" r="11" stroke="none" fill="#be471a"/></svg><!--/38--><span><strong>Palm plants</strong><small>Right hand</small></span><em>f038</em></button>
+          <button id="foot" data-key="foot" data-frame="200"><!--52--><svg class="pose" aria-hidden="true" viewBox="0 0 211 200" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M126.6 189v-54h34v54" stroke="#6b7c96" stroke-width="5" fill="#dadce3"/><path stroke="#6b7c96" stroke-width="4" d="M8 189h187"/><polyline points="98,90 97,88 133,81 138,123 151,130" stroke="#6b7c96" stroke-width="11"/><polyline points="117,76 140,61 123,73 115,57" stroke="#6b7c96" stroke-width="10"/><polyline points="98,90 105,82 117,76 141,70 149,54" stroke="currentColor" stroke-width="21"/><circle cx="149" cy="54" r="16" stroke="none" fill="currentColor"/><polyline points="98,90 99,92 111,134 72,150 76,164" stroke="currentColor" stroke-width="11"/><polyline points="117,76 132,81 133,105 138,131" stroke="currentColor" stroke-width="10"/><circle cx="138" cy="123" r="11" stroke="none" fill="#be471a"/></svg><!--/52--><span><strong>Boot settles</strong><small>Left sole</small></span><em>f052</em></button>
+          <button id="over" data-key="over" data-frame="210"><!--72--><svg class="pose" aria-hidden="true" viewBox="0 0 211 200" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M84.0 189v-54h34v54" stroke="#6b7c96" stroke-width="5" fill="#dadce3"/><path stroke="#6b7c96" stroke-width="4" d="M8 189h187"/><polyline points="98,69 99,68 121,90 95,123 108,130" stroke="#6b7c96" stroke-width="11"/><polyline points="117,54 137,39 122,51 119,30" stroke="#6b7c96" stroke-width="10"/><polyline points="98,69 104,60 117,54 140,45 148,29" stroke="currentColor" stroke-width="21"/><circle cx="148" cy="29" r="16" stroke="none" fill="currentColor"/><polyline points="98,69 97,71 134,96 93,105 104,114" stroke="currentColor" stroke-width="11"/><polyline points="117,54 138,52 115,70 118,95" stroke="currentColor" stroke-width="10"/><circle cx="98" cy="69" r="11" stroke="none" fill="#be471a"/></svg><!--/72--><span><strong>Hips pass</strong><small>Above the sill</small></span><em>f072</em></button>
+          <button id="land" data-key="land" data-frame="225"><!--102--><svg class="pose" aria-hidden="true" viewBox="0 0 211 200" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M17.1 189v-54h34v54" stroke="#6b7c96" stroke-width="5" fill="#dadce3"/><path stroke="#6b7c96" stroke-width="4" d="M8 189h187"/><polyline points="98,109 98,109 117,118 77,128 85,140" stroke="#6b7c96" stroke-width="11"/><polyline points="109,87 121,73 117,89 143,81" stroke="#6b7c96" stroke-width="10"/><polyline points="98,109 101,98 109,87 123,66 129,49" stroke="currentColor" stroke-width="21"/><circle cx="129" cy="49" r="16" stroke="none" fill="currentColor"/><polyline points="98,109 98,108 135,133 141,175 153,183" stroke="currentColor" stroke-width="11"/><polyline points="109,87 121,66 96,81 122,89" stroke="currentColor" stroke-width="10"/><circle cx="153" cy="183" r="11" stroke="none" fill="#be471a"/></svg><!--/102--><span><strong>Toe lands</strong><small>Right foot</small></span><em>f102</em></button>
+        </div>
+        <div class="measure"><span>54 cm high</span><span>2.54 m travel</span></div>
+      </section>
+    </div>
+    <details>
+      <summary>How the three clips connect</summary>
+      <div class="notes">
+        <div><h3>Feet first</h3><p>The sneak loop covers two steps in 1.6 s. It plays in place while the game moves the courier at 0.75 m/s. The listening pose starts and ends at the same double support.</p></div>
+        <div><h3>Changing feet</h3><p>The vault begins halfway through the loop. The right palm stays on the stone as the left sole lands. The right foot takes the first step down and the sneak cycle resumes at frame zero.</p></div>
+        <div><h3>Playback check</h3><p>At 13.4 s the scene switches to the exported GLB running in Three.js. Both GLB and FBX were compared to the source transforms at 60 Hz. No Unreal import test yet.</p></div>
+      </div>
+    </details>
+  </main>
+  <footer><span>Yiping Su · Independent study with AI-assisted scripting</span><a href="Threshold.mp4">Open MP4 <span aria-hidden="true">↗</span></a></footer>
+</body>
+</html>
