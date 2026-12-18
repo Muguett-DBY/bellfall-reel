@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#fffdf9">
+<title>Why did trial conversion drop from 40% to 22%? | Yiping Su</title>
+<meta name="description" content="Change the cutoff on 300 fictional software trials, then use Python to count first payments within ten days. Includes a CSV and 20 tests.">
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="print.css">
+<script src="series.js" defer></script>
+<script src="clock.js" defer></script>
+</head>
+<body>
+<header class="top">
+  <a class="name" href="https://github.com/Muguett-DBY"><img src="mark.svg" width="35" height="35" alt=""> Yiping Su</a>
+  <span>Product analytics</span>
+  <a class="skip" href="#python">Try the Python example <span aria-hidden="true">↓</span></a>
+</header>
+<main>
+  <div class="lead">
+    <h1>Why did trial conversion<br class="wide"> fall from <i>40%</i> to <i>22%</i>?</h1>
+    <p>The team wants to undo a new paywall. Before changing it, check how long each customer had to pay.</p>
+  </div>
+
+  <figure aria-labelledby="chart-title">
+    <div class="chart-title">
+      <h2 id="chart-title">Two batches of trials on the new paywall</h2>
+      <span class="tag">Simulated data</span>
+    </div>
+    <div class="controls" hidden>
+      <label for="day">Count events before <output id="date" for="day">24 Apr</output></label>
+      <div class="scrub">
+        <span>20 Apr</span>
+        <input type="range" id="day" min="20" max="29" step="1" value="24" aria-describedby="zone">
+        <span>29 Apr</span>
+      </div>
+      <button class="jump" type="button" id="end">See 29 Apr <span aria-hidden="true">→</span></button>
+    </div>
+    <div class="layout">
+      <div class="plots" hidden>
+        <section class="group" id="early">
+          <h3>Started 12 Apr</h3>
+          <svg aria-hidden="true" viewBox="0 0 200 200"></svg>
+          <p class="status"></p>
+          <p class="note"></p>
+        </section>
+        <section class="group" id="late">
+          <h3>Started 19 Apr</h3>
+          <svg aria-hidden="true" viewBox="0 0 200 200"></svg>
+          <p class="status"></p>
+          <p class="note"></p>
+        </section>
+      </div>
+      <section class="readout" aria-label="New paywall results" aria-live="polite" aria-atomic="true">
+        <div><h3>All trials so far</h3><p class="metric"><strong id="raw">22%</strong><span id="all">44 of 200 paid</span></p></div>
+        <div><h3>Full ten days observed</h3><p class="metric"><strong id="rate">40%</strong><span id="done">40 of 100 paid</span></p></div>
+        <p class="conclusion" id="take">Only the first batch has had ten days. The later 100 still have five days to go.</p>
+      </section>
+      <div class="key" hidden>
+        <span><b class="solid"></b>Paid</span>
+        <span><b class="open"></b>Still waiting</span>
+        <span><b class="closed"></b>Time ran out</span>
+      </div>
+    </div>
+    <div class="whatif" hidden>
+      <fieldset>
+        <legend>What if the last batch finishes at…</legend>
+        <div class="options">
+          <label><input type="radio" name="final" value="10"><span>10%</span></label>
+          <label><input type="radio" name="final" value="40" checked><span>40%</span></label>
+          <label><input type="radio" name="final" value="70"><span>70%</span></label>
+        </div>
+      </fieldset>
+      <p id="story">All three endings look identical on 24 April. Move the date forward to see them diverge.</p>
+    </div>
+    <figcaption id="zone">Each mark represents one trial. Dates are in April 2026, with a cutoff at midnight UTC at the start of the selected day. The earlier paywall had 40 payments from 100 trials, all observed for ten days.</figcaption>
+    <noscript><p>At the start of 24 April, the two groups had paid 40 and 4 times. For the interactive comparison, enable JavaScript or run the Python example below.</p></noscript>
+  </figure>
+
+  <article>
+    <div class="margin">01 &nbsp; / &nbsp; The decision</div>
+    <div class="copy">
+      <h2>Four customers paid early. Where do they go?</h2>
+      <p>Keep them in the live count. Leave them out of the ten-day comparison until their entire batch has had the same opportunity to pay.</p>
+      <p>In this example a subscription app lets people upgrade early. We count a trial once if its first successful charge arrives within 240 hours of signup. At the start of 24 April, the first 100 trials on the new paywall are twelve days old. The next 100 are only five days old.</p>
+      <p>The live count adds 40 and 4, then divides by 200. That gives <strong>22%</strong>. Dropping the new arrivals from the denominator alone would give 44 out of 100. That figure sneaks four successes into a group they never belonged to.</p>
+      <p>With the same rule on both sides of the fraction, the fully observed group sits at <strong>40 out of 100</strong>. It matches the old paywall’s result. We still know very little about the second batch.</p>
+      <div class="decision" role="note"><strong>What I’d tell the team</strong><p>Keep the paywall decision open. Check the data again on 29 April, after the last batch has had ten days and the payment events have arrived. In the three scenarios above, the final rate lands at 25%, 40% or 55%.</p></div>
+      <p>Even a complete count leaves a question about who signed up. A new acquisition channel, for instance, could change the mix of customers. This example compares two groups over time. To measure the paywall’s effect, plan a controlled experiment.</p>
+    </div>
+    <div class="margin">02 &nbsp; / &nbsp; The code</div>
+    <div class="copy" id="python">
+      <h2>Give each trial its own clock</h2>
+      <p>Start with one row per trial. Keep the trial ID, the campaign, the start time and the first successful payment time, if any. Use timestamps with a UTC offset. The example rejects duplicate trial IDs, payments before signup and timestamps with no offset.</p>
+      <p>The loop below works in UTC. In the <a href="trial_clock.py" download>full program</a>, <code>WINDOW</code> is <code>timedelta(days=10)</code>. Each campaign gets a <code>Counts</code> record with four counters that start at zero. The report includes events strictly before the cutoff. A charge exactly ten days after signup falls outside the window.</p>
+      <pre aria-label="Counting trials in Python" tabindex="0"><code><span>if</span> start &gt;= before:
+    <span>continue</span>
+
+end = start + WINDOW
+converted = paid is not None and paid &lt; min(before, end)
+counts = result.setdefault(trial.campaign, Counts())
+counts.started += 1
+counts.paid_so_far += int(converted)
+
+<span>if</span> end &lt;= before:
+    counts.finished += 1
+    counts.paid_in_finished += int(converted)</code></pre>
+      <p>The final condition includes a window that ends exactly at the report cutoff. Once the clock reaches that moment, every eligible instant has passed. If no trial has had all ten days, show <em>too soon</em>. A zero would say that a group finished with no payments.</p>
+      <h3>Run the example</h3>
+      <p>Save the three files below in one folder. Use Python 3.11 or later. The script and tests use the standard library and run locally. In the example data, A denotes the earlier paywall and B the new one.</p>
+      <ul class="files">
+        <li><a href="trial_clock.py" download>trial_clock.py</a><span>Counter and sample generator</span></li>
+        <li><a href="test_trial_clock.py" download>test_trial_clock.py</a><span>20 unit tests</span></li>
+        <li><a href="trials.csv" download>trials.csv</a><span>300 fictional trials, 40% ending</span></li>
+      </ul>
+      <div class="snippet"><pre tabindex="0" aria-label="Terminal commands"><code id="run">python trial_clock.py --csv trials.csv
+python trial_clock.py --before 2026-04-29T00:00:00Z --last-paid 10
+python -m unittest test_trial_clock</code></pre>
+      <button type="button" hidden id="copy">Copy commands</button><span role="status" id="copied"></span></div>
+      <p>The first run reads the CSV. Look for <code>44/200</code> and <code>40/100</code> on the line for B. The second generates a different ending. Ten customers in the last batch pay, bringing B to 50 out of 200, or 25%. Change <code>10</code> to <code>70</code> and try again.</p>
+      <p>For a useful boundary test, create a trial with a payment one microsecond before the end. It should count. Move the payment forward by one microsecond and the result should flip.</p>
+    </div>
+
+    <div class="margin">03 &nbsp; / &nbsp; Scope</div>
+    <div class="copy">
+      <h2>When the dashboard disagrees</h2>
+      <p>Check which event starts the clock. <a href="https://www.revenuecat.com/docs/dashboard-and-metrics/charts/trial-conversion-chart">RevenueCat’s trial conversion chart</a> groups customers by a customer cohort date. <a href="https://adapty.io/docs/analytics-conversion">Adapty’s conversion view</a> groups users by the first event in the selected pair. Here the unit is an individual trial and the clock starts at signup for that trial.</p>
+      <p>The ten-day limit is a choice for this exercise. Our data assumes charges appear immediately. If payment events arrive late, pick a cutoff through which the log is complete. For more on reporting delays and unfinished groups, see <a href="https://www.revenuecat.com/docs/dashboard-and-metrics/charts/charts-feature-incomplete-periods">incomplete periods</a>.</p>
+      <p class="proof">The chart uses Python results checked against SQLite at 2,271 cutoffs across the three scenarios. See the Python guides to <a href="https://docs.python.org/3/library/datetime.html#aware-and-naive-objects">timestamps and offsets</a> and <a href="https://docs.python.org/3/library/unittest.html">unit tests</a>.</p>
+    </div>
+  </article>
+</main>
+<footer><span>Yiping Su · Independent example made with Codex for writing, code and tests.</span><a href="https://muguett-dby.github.io/bellfall-reel/first-run/">Next · Testing a Flask tutorial ↗</a></footer>
+</body>
+</html>
