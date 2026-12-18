@@ -1,0 +1,352 @@
+{
+  "title": "Odile / Last Admission",
+  "credit": "Yiping Su. Independent study using AI-assisted scripts for the model, animation, staging and verification.",
+  "test_scope": "The preview is video and individual frames. The GLB and production files are held offline. No physical phone, facial tracking, speech recognition, or VRM runtime tests.",
+  "source": {
+    "file": "Odile.blend",
+    "version": "4.5.17 LTS",
+    "sha256": "0ab32233500969e44249dbdc5014711124937fd9496d33de4949accdbb2c9641",
+    "bytes": 7480188,
+    "embedded_maps": {
+      "reel.png": [
+        512,
+        512
+      ],
+      "twill.png": [
+        256,
+        256
+      ]
+    },
+    "scripts": 0,
+    "linked_files": 0
+  },
+  "model": {
+    "file": "Odile.glb",
+    "bytes": 4049760,
+    "sha256": "c2ee7a053c8613b1cba1d6f30d4cf34fb70650e8f08ad3fdf7e0583ec3871493",
+    "meshes": 9,
+    "materials": 7,
+    "bones": [
+      "hips",
+      "spine",
+      "chest",
+      "upperChest",
+      "neck",
+      "head",
+      "leftShoulder",
+      "leftUpperArm",
+      "leftLowerArm",
+      "leftHand",
+      "leftThumbMetacarpal",
+      "leftThumbProximal",
+      "leftThumbDistal",
+      "leftIndexProximal",
+      "leftIndexIntermediate",
+      "leftIndexDistal",
+      "leftMiddleProximal",
+      "leftMiddleIntermediate",
+      "leftMiddleDistal",
+      "leftRingProximal",
+      "leftRingIntermediate",
+      "leftRingDistal",
+      "leftLittleProximal",
+      "leftLittleIntermediate",
+      "leftLittleDistal",
+      "leftUpperLeg",
+      "leftLowerLeg",
+      "leftFoot",
+      "leftToes",
+      "rightShoulder",
+      "rightUpperArm",
+      "rightLowerArm",
+      "rightHand",
+      "rightThumbMetacarpal",
+      "rightThumbProximal",
+      "rightThumbDistal",
+      "rightIndexProximal",
+      "rightIndexIntermediate",
+      "rightIndexDistal",
+      "rightMiddleProximal",
+      "rightMiddleIntermediate",
+      "rightMiddleDistal",
+      "rightRingProximal",
+      "rightRingIntermediate",
+      "rightRingDistal",
+      "rightLittleProximal",
+      "rightLittleIntermediate",
+      "rightLittleDistal",
+      "rightUpperLeg",
+      "rightLowerLeg",
+      "rightFoot",
+      "rightToes"
+    ],
+    "weight_labels": [
+      "browDownLeft",
+      "browDownRight",
+      "browInnerUp",
+      "browOuterUpLeft",
+      "browOuterUpRight",
+      "cheekPuff",
+      "cheekSquintLeft",
+      "cheekSquintRight",
+      "eyeBlinkLeft",
+      "eyeBlinkRight",
+      "eyeLookDownLeft",
+      "eyeLookDownRight",
+      "eyeLookInLeft",
+      "eyeLookInRight",
+      "eyeLookOutLeft",
+      "eyeLookOutRight",
+      "eyeLookUpLeft",
+      "eyeLookUpRight",
+      "eyeSquintLeft",
+      "eyeSquintRight",
+      "eyeWideLeft",
+      "eyeWideRight",
+      "jawForward",
+      "jawLeft",
+      "jawOpen",
+      "jawRight",
+      "mouthClose",
+      "mouthDimpleLeft",
+      "mouthDimpleRight",
+      "mouthFrownLeft",
+      "mouthFrownRight",
+      "mouthFunnel",
+      "mouthLeft",
+      "mouthLowerDownLeft",
+      "mouthLowerDownRight",
+      "mouthPressLeft",
+      "mouthPressRight",
+      "mouthPucker",
+      "mouthRight",
+      "mouthRollLower",
+      "mouthRollUpper",
+      "mouthShrugLower",
+      "mouthShrugUpper",
+      "mouthSmileLeft",
+      "mouthSmileRight",
+      "mouthStretchLeft",
+      "mouthStretchRight",
+      "mouthUpperUpLeft",
+      "mouthUpperUpRight",
+      "noseSneerLeft",
+      "noseSneerRight",
+      "tongueOut",
+      "viseme_sil",
+      "viseme_PP",
+      "viseme_FF",
+      "viseme_TH",
+      "viseme_DD",
+      "viseme_kk",
+      "viseme_CH",
+      "viseme_SS",
+      "viseme_nn",
+      "viseme_RR",
+      "viseme_aa",
+      "viseme_E",
+      "viseme_ih",
+      "viseme_oh",
+      "viseme_ou"
+    ],
+    "sparse_accessors": 134,
+    "durations": {
+      "Pause": 6,
+      "Range": 12,
+      "Hello": 3,
+      "Yes": 2.5,
+      "OverHere": 3.5,
+      "Encore": 3,
+      "CloseUp": 8
+    }
+  },
+  "positions": 15348,
+  "triangles": 28744,
+  "validator": {
+    "tool": "Khronos glTF Validator",
+    "version": "2.0.0-dev.3.10",
+    "findings": {
+      "numErrors": 0,
+      "numWarnings": 0,
+      "numInfos": 0,
+      "numHints": 0
+    }
+  },
+  "loop_test": {
+    "Pause": {
+      "samples_with_endpoint": 145,
+      "max_closure_mm": 0.0
+    },
+    "Range": {
+      "samples_with_endpoint": 289,
+      "max_closure_mm": 0.0
+    },
+    "Hello": {
+      "samples_with_endpoint": 73,
+      "max_closure_mm": 0.0
+    },
+    "Yes": {
+      "samples_with_endpoint": 61,
+      "max_closure_mm": 0.0
+    },
+    "OverHere": {
+      "samples_with_endpoint": 85,
+      "max_closure_mm": 0.0
+    },
+    "Encore": {
+      "samples_with_endpoint": 73,
+      "max_closure_mm": 0.0
+    },
+    "CloseUp": {
+      "samples_with_endpoint": 193,
+      "max_closure_mm": 0.0
+    }
+  },
+  "vertex_test": {
+    "method": "Compare corresponding mesh vertices after skinning and morphs, using the reopened Blender actions and Three.js GLTFLoader separately. Sample at 24 Hz with the closing pose included for each action.",
+    "revision": "187",
+    "vertices_compared": 14104812,
+    "clips": {
+      "Pause": {
+        "poses": 145,
+        "maximum_mm": 0.001621213848870768
+      },
+      "Range": {
+        "poses": 289,
+        "maximum_mm": 0.002229559334365966
+      },
+      "Hello": {
+        "poses": 73,
+        "maximum_mm": 0.0017112539548114435
+      },
+      "Yes": {
+        "poses": 61,
+        "maximum_mm": 0.001635941823501748
+      },
+      "OverHere": {
+        "poses": 85,
+        "maximum_mm": 0.0016603662290326723
+      },
+      "Encore": {
+        "poses": 73,
+        "maximum_mm": 0.0017893790805901047
+      },
+      "CloseUp": {
+        "poses": 193,
+        "maximum_mm": 0.0016267623002424584
+      }
+    },
+    "maximum_mm": 0.002229559334365966,
+    "rms_mm": 0.00013283135378997507,
+    "worst": [
+      "Range",
+      62,
+      "Coverall",
+      2090
+    ],
+    "lowest_mm": 0.5851246742951384
+  },
+  "selected_contact_test": {
+    "method": "Evaluate the source motion at 96 Hz. Check the hands and distal forearms against each other, the central outfit and the waistband region with BVH intersections. No claim about other surface pairs or all interpolated times.",
+    "total_samples": 3655,
+    "by_action": {
+      "Pause": {
+        "count": 577,
+        "intersections_by_pair": {}
+      },
+      "Range": {
+        "count": 1153,
+        "intersections_by_pair": {}
+      },
+      "Hello": {
+        "count": 289,
+        "intersections_by_pair": {}
+      },
+      "Yes": {
+        "count": 241,
+        "intersections_by_pair": {}
+      },
+      "OverHere": {
+        "count": 337,
+        "intersections_by_pair": {}
+      },
+      "Encore": {
+        "count": 289,
+        "intersections_by_pair": {}
+      },
+      "CloseUp": {
+        "count": 769,
+        "intersections_by_pair": {}
+      }
+    }
+  },
+  "browser_test": [
+    {
+      "three": "187",
+      "renderer": "Chrome, WebGL 2 / SwiftShader",
+      "webgl2": true,
+      "width": 390,
+      "height": 844,
+      "mobileViewport": true,
+      "physicalDevice": false
+    },
+    {
+      "three": "187",
+      "renderer": "Chrome, WebGL 2 / SwiftShader",
+      "webgl2": true,
+      "width": 820,
+      "height": 1180,
+      "mobileViewport": true,
+      "physicalDevice": false
+    },
+    {
+      "three": "187",
+      "renderer": "Chrome, WebGL 2 / SwiftShader",
+      "webgl2": true,
+      "width": 1440,
+      "height": 900,
+      "mobileViewport": false,
+      "physicalDevice": false
+    }
+  ],
+  "theatre_edit": {
+    "frames": 408,
+    "shots": 6,
+    "max_vertex_difference_against_source_actions_mm": 0.0,
+    "scripts": 0,
+    "linked_files": 0
+  },
+  "single_target_captures": {
+    "count": 68,
+    "unique_files": 68,
+    "weight": 1.0,
+    "first": "Neutral",
+    "following": "In weight_labels order"
+  },
+  "previews": [
+    {
+      "file": "last-admission.mp4",
+      "sha256": "6efa70d0acbcf22e2ddf445350b61eeb73748e6b83f9a1f4c8ee7854a31d4e3e",
+      "bytes": 4645146,
+      "fps": 24,
+      "seconds": 17.0,
+      "width": 1280,
+      "height": 720,
+      "frames": 408,
+      "distinct_pixels": 408,
+      "sound": true
+    },
+    {
+      "file": "inspection.mp4",
+      "sha256": "b817cc876484ef7542ce14794dac6274f9bed7d2d8aff831e8016f53db6c91f8",
+      "bytes": 7121242,
+      "fps": 24,
+      "seconds": 38.0,
+      "width": 800,
+      "height": 960,
+      "frames": 912,
+      "distinct_pixels": 912,
+      "sound": false
+    }
+  ]
+}

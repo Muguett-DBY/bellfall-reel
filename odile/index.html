@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#270f17">
+<meta name="description" content="Odile, a cinema projectionist by Yiping Su. A 17-second film, seven character actions in Three.js and 67 facial poses to compare.">
+<meta property="og:title" content="Odile at the Starling · Yiping Su">
+<meta property="og:image" content="https://muguett-dby.github.io/bellfall-reel/odile/hello.jpg">
+<meta property="og:description" content="A little cinema, its last customer and a projectionist who likes a full house. An original 3D character study.">
+<title>Odile at the Starling · Yiping Su</title>
+<link rel="icon" href="mark.svg">
+<link rel="preload" href="besley-it.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="house.css">
+<script src="booth.js" defer></script>
+</head>
+<body id="top">
+<a href="#film" class="skip">Skip to film</a>
+<header class="wrap">
+ <a class="brand" href="#top"><img src="mark.svg" width="32" height="32" alt="">Yiping Su</a>
+ <nav aria-label="Programme"><a href="#motion">Movement</a><a href="#faces">Face rig</a><a href="#notes">Build notes</a></nav>
+</header>
+<main>
+<section class="lobby" aria-labelledby="name">
+ <div class="title wrap"><span class="feature">The Starling<br>Picture House</span>
+  <h1 id="name">Odile</h1>
+  <span class="feature edition">Character study <br>Blender &amp; Three.js</span>
+ </div>
+ <div class="cinema">
+  <div class="column" aria-hidden="true"><i></i></div>
+  <video id="film" aria-label="Last Admission, a short film with instrumental music" aria-describedby="story" controls playsinline preload="none" poster="poster.jpg" width="1280" height="720">
+   <source src="last-admission.mp4" type="video/mp4">
+   <track kind="captions" srclang="en" label="Music and effects" src="film.vtt">
+   <a href="last-admission.mp4">Watch the film</a>
+  </video>
+  <div class="column" aria-hidden="true"><i></i></div>
+ </div>
+ <div class="byline"><h2>Last Admission</h2><span>00:17 &nbsp; / &nbsp; Stereo</span><a href="last-admission.mp4">Open film <b aria-hidden="true">↗</b></a></div>
+ <p id="story" class="logline">The last customer has nearly missed the show. Odile, the projectionist, spots them in the doorway. A wave, a nod, then a curl of her fingers. There’s a seat down front.</p>
+</section>
+<section id="motion" class="paper" aria-labelledby="matinee">
+ <div class="wrap rehearsal">
+  <div class="text">
+   <p class="cue">01 &nbsp;&nbsp; Rehearsal</p>
+   <h2 id="matinee">Behind the <i>gesture</i></h2>
+   <p>In the back view, watch where the fingertips finish. The hands pass at slightly different depths so the wrists can settle behind the belt.</p>
+   <p class="fine">Seven actions recorded from the exported GLB in Three.js. Select a cue to play from that point. The three marked poses can also be held for inspection.</p>
+   <div id="queue" role="group" aria-label="Playback cues"></div>
+   <div class="direct"><span>00:38 &nbsp; / &nbsp; Silent</span><a href="inspection.mp4">Open recording <b aria-hidden="true">↗</b></a></div>
+  </div>
+  <div class="screen">
+   <video id="proof" aria-label="Movement tests recorded from the Three.js viewer" controls playsinline preload="none" poster="inspection.jpg" width="800" height="960">
+    <source src="inspection.mp4" type="video/mp4">
+    <a href="inspection.mp4">Watch the movement tests</a>
+   </video>
+   <p id="notice" role="status" class="fine">Full body, hands and facial motion · 24 fps</p>
+  </div>
+ </div>
+</section>
+<section id="faces" class="wrap detail" aria-labelledby="faceTitle">
+ <div class="faceCopy">
+  <p class="cue">02 &nbsp;&nbsp; Expression test</p>
+  <h2 id="faceTitle">One small <i>change</i></h2>
+  <p>Each frame starts from the same neutral face and moves a single control to full strength. Look at one cheek, blink a single eye or check a mouth shape.</p>
+  <p class="fine">52 controls named for ARKit, plus 15 speech poses. Left and right are Odile’s. The stills come from the browser render.</p>
+ </div>
+ <figure>
+  <div class="plate">
+   <img id="target" src="face-09.webp" width="642" height="642" alt="Odile with her left eye closed" loading="lazy">
+   <img id="neutral" src="face-00.webp" width="642" height="642" alt="Neutral face" loading="lazy" hidden>
+  </div>
+  <figcaption><span id="tag" role="status">eyeBlinkLeft</span><span id="framecount">09 / 67</span></figcaption>
+ </figure>
+ <div class="deck">
+  <label for="shape">Select a control</label>
+  <div class="selector"><button type="button" id="prev" aria-label="Previous control">←</button>
+   <select id="shape"></select>
+   <button type="button" id="next" aria-label="Next control">→</button>
+  </div>
+  <button type="button" id="flip" aria-pressed="false">Compare with neutral</button>
+  <div class="hot" role="group" aria-label="Face shortcuts">
+   <button type="button" data-frame="9">Blink</button>
+   <button type="button" data-frame="6">Cheeks</button>
+   <button type="button" data-frame="44">Half smile</button>
+   <button type="button" data-frame="25">Jaw</button>
+   <button type="button" data-frame="63">Ah</button>
+   <button type="button" data-frame="67">Oo</button>
+  </div>
+  <noscript><p><a href="face-00.webp">See the neutral pose</a>. The selector requires JavaScript.</p></noscript>
+ </div>
+</section>
+<section id="notes" class="paper credits" aria-labelledby="notesTitle">
+ <div class="wrap">
+  <div class="notesIntro">
+   <p class="cue">03 &nbsp;&nbsp; Production notes</p>
+   <h2 id="notesTitle">From stage <i>to screen</i></h2>
+  </div>
+  <dl class="numbers">
+   <div><dt>Triangles</dt><dd>28,744</dd></div><div><dt>Joints</dt><dd>52</dd></div>
+   <div><dt>Mesh objects</dt><dd>9</dd></div><div><dt>GLB size</dt><dd>4.05 MB</dd></div>
+  </dl>
+  <div class="drawing">
+   <div role="group" aria-label="Three.js views" class="views">
+    <button type="button" data-set="0" aria-pressed="true">Turnaround</button>
+    <button type="button" data-set="1" aria-pressed="false">Skeleton</button>
+    <button type="button" data-set="2" aria-pressed="false">Face mesh</button>
+   </div>
+   <div id="cards">
+    <a href="view-0.webp"><img width="756" height="1080" loading="lazy" src="view-0.webp" alt="Odile from the front"></a>
+    <a href="view-1.webp"><img width="756" height="1080" loading="lazy" src="view-1.webp" alt="Odile in profile"></a>
+    <a href="view-2.webp"><img width="756" height="1080" loading="lazy" src="view-2.webp" alt="Odile from behind"></a>
+   </div>
+   <p class="fine" id="decktext" role="status">Three views of the same pose. Select an image for the full frame.</p>
+  </div>
+  <div class="spread">
+   <div>
+    <h3>The projectionist</h3>
+    <p>Odile’s uniform carries a ticket in the pocket and a film reel on the sleeve. Her hair is pinned up to keep the silhouette clear when she looks over her shoulder.</p>
+    <p>The body, clothes and features were built from scratch with scripted geometry. Two packed maps, 512 and 256 pixels square, carry the reel and the twill. The rig includes a three-part spine, collarbones, articulated fingers and toes.</p>
+   </div>
+   <div>
+    <h3>The export</h3>
+    <p>The Blender and Three.js poses were compared at 24 frames per second, including each closing pose. Across 919 samples the largest difference between corresponding vertices was under 0.0023 mm.</p>
+    <p>The GLB passed the Khronos validator with zero errors or warnings. The browser test used Chrome with WebGL 2 at three viewport sizes. Physical phone performance and live face tracking remain untested.</p>
+    <a class="link" href="checks.json">Read the test data <b aria-hidden="true">↗</b></a>
+   </div>
+  </div>
+  <img class="endframe" loading="lazy" src="auditorium.jpg" width="1280" height="720" alt="Odile stands in an aisle between rows of red seats in the empty Starling cinema.">
+  <div class="colophon">
+   <p>Independent study by Yiping Su. I used Codex to generate and run scripts for the character, performance, theatre, score and tests. The previews are recorded. The editable files stay offline.</p>
+   <p>Technical references &nbsp; <a href="https://developer.apple.com/documentation/arkit/arfaceanchor/blendshapelocation">Apple facial controls</a> · <a href="https://developers.meta.com/vr/documentation/unreal/audio-ovrlipsync-viseme-reference/">Meta speech poses</a> · <a href="https://threejs.org/docs/pages/GLTFLoader.html">Three.js</a> · <a href="https://github.com/vrm-c/vrm-specification/blob/master/specification/VRMC_vrm-1.0/humanoid.md">Joint names</a></p>
+  </div>
+ </div>
+</section>
+</main>
+<footer class="wrap"><a href="https://github.com/Muguett-DBY">Yiping Su <b aria-hidden="true">↗</b></a><a href="OFL.txt">Type licences</a><a href="#top">Back to the film ↑</a></footer>
+</body>
+</html>
