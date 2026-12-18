@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#e6ebee">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="A 42-second film about a fictional wristwatch. See the assembly, the seconds hand and the same watch in two finishes. An independent Blender study by Yiping Su.">
+<meta property="og:title" content="Sounding | A product film by Yiping Su">
+<meta property="og:image" content="https://muguett-dby.github.io/bellfall-reel/sounding/04-Face.jpg">
+<meta property="og:description" content="Watch the pieces lift apart. Compare the midnight and copper dials under the same light.">
+<title>Sounding | A watch film by Yiping Su</title>
+<link rel="icon" href="wing.svg" type="image/svg+xml">
+<link rel="stylesheet" href="pier.css">
+<script defer src="pier.js"></script>
+</head>
+<body>
+<a class="skip" href="#compare">Skip to the finishes</a>
+<header>
+  <div class="signature">
+    <svg viewBox="0 0 76 36" aria-hidden="true"><path d="M32 18 0 0 14 26 32 36zm12 0 32-18-14 26-18 10z"/></svg>
+    <h1>Sounding</h1>
+  </div>
+  <p>A watch film by <a href="https://github.com/Muguett-DBY">Yiping Su</a></p>
+</header>
+<main>
+<section class="projection" id="film" aria-label="Product film">
+  <div class="frame">
+    <video tabindex="0" id="movie" playsinline controls preload="metadata" poster="04-Face.jpg" width="1280" height="720" aria-label="Sounding, a 42-second product film with original sound">
+      <source src="Sounding.mp4" type="video/mp4">
+      <track kind="captions" data-src="Sounding.en.vtt" srclang="en" label="English">
+      <a href="Sounding.mp4">Play the film</a>
+    </video>
+    <button id="watch" class="start" type="button" hidden>
+      <svg viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="35"/><path d="M30 24v24l19-12z"/></svg>
+      <span>Play film</span>
+    </button>
+  </div>
+  <div class="cue">
+    <div class="clock">
+      <svg id="dial" viewBox="0 0 100 100" aria-hidden="true">
+        <circle cx="50" cy="50" r="48" fill="#12243b"/>
+        <g id="marks"></g>
+        <line id="hand" x1="50" y1="60" x2="50" y2="12" stroke="#ff7543" stroke-width="2.4"/>
+        <circle cx="50" cy="50" r="3.6" fill="#ff7543"/><circle cx="50" cy="50" r="1.45" fill="white"/>
+      </svg>
+      <div class="time" aria-hidden="true"><span id="tc">00:00</span><span class="total"> / 00:42</span></div>
+    </div>
+    <nav id="cuts" aria-label="Jump to a shot" hidden>
+      <button type="button" data-t="0" aria-current="true"><time datetime="PT0S">00:00</time>Bezel</button>
+      <button type="button" data-t="4"><time datetime="PT4S">00:04</time>Crown</button>
+      <button type="button" data-t="8"><time datetime="PT8S">00:08</time>Dial</button>
+      <button type="button" data-t="13"><time datetime="PT13S">00:13</time>Face</button>
+      <button type="button" data-t="17"><time datetime="PT17S">00:17</time>Assembly</button>
+      <button type="button" data-t="24"><time datetime="PT24S">00:24</time>Weave</button>
+      <button type="button" data-t="28"><time datetime="PT28S">00:28</time>After dark</button>
+      <button type="button" data-t="33.75"><time datetime="PT34S">00:34</time>Profile</button>
+    </nav>
+    <p><a href="Sounding.mp4">Open MP4</a> <span class="sep">/</span> <a href="#notes">Film notes</a></p>
+  </div>
+</section>
+<p id="notice" role="status"></p>
+<section id="compare" aria-labelledby="finishes">
+  <div class="lead"><h2 id="finishes">Two finishes</h2>
+    <p>Slide across the dial to compare the colours. The lens, lighting and hands stay in place.</p>
+  </div>
+  <figure>
+    <div class="divide">
+      <img width="1440" height="810" src="07-Copper.jpg" alt="A copper face with amber markings and brown fabric">
+      <img width="1440" height="810" class="blue" src="04-Face.jpg" alt="The midnight blue variant with an orange hand and woven navy strap">
+      <div class="guide" aria-hidden="true">
+        <svg viewBox="0 0 50 50"><circle fill="#fff" cx="25" cy="25" r="24"/><path d="m18 19-6 6 6 6m14-12 6 6-6 6" stroke="#12243b" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke-width="2.7"/></svg>
+      </div>
+      <input id="slider" aria-label="Midnight finish coverage" type="range" min="0" max="100" value="50">
+    </div>
+    <figcaption class="swatches">
+      <button data-value="100" type="button"><i aria-hidden="true"></i>Midnight</button>
+      <button data-value="50" type="button">Split view</button>
+      <button data-value="0" type="button"><i aria-hidden="true"></i>Copper</button>
+    </figcaption>
+  </figure>
+</section>
+<section id="notes" aria-labelledby="notesTitle">
+  <div class="lead">
+    <h2 id="notesTitle">From the bench</h2>
+    <p>I built this fictional watch in Blender. At 17 seconds the bezel and crystal rise, leaving the three hands suspended above the face. A few seconds later the markers catch the last of the light.</p>
+  </div>
+  <ul class="proof">
+    <li><a href="01-Rim.jpg"><img src="01-Rim.jpg" width="960" height="540" alt="The raised timing ring, in side light">Bezel</a></li>
+    <li><a href="02-Crown.jpg"><img src="02-Crown.jpg" width="960" height="540" alt="Detail of the enamelled winding crown">Crown</a></li>
+    <li><a href="05-Layers.jpg"><img src="05-Layers.jpg" width="960" height="540" alt="An exploded view of the dial, hands, glass and bezel">Assembly</a></li>
+    <li><a href="06-Tape.jpg"><img src="06-Tape.jpg" width="960" height="540" alt="Raised weft and orange tracer next to the lug">Woven strap</a></li>
+  </ul>
+  <div class="method">
+    <p>This independent study uses nine camera setups and a synthesised score. I used Python and Codex to build the watch, animate it and check all 1,008 frames. These are preview copies. The 1080p master and seven 4K stills are held separately.</p>
+    <details><summary>Film description</summary><p>A light crosses the minute marks and the ridges of a crown. The hand sweeps across a blue dial. The watch opens in layers and closes to a series of clicks. The camera follows the threads of the strap. Pale blue marks glow in the dark. The watch turns and the final title reads “Sounding Nº 04 / Midnight”. There is music and no speech.</p></details>
+  </div>
+</section>
+</main>
+<footer><span>Yiping Su</span><a href="https://muguett-dby.github.io/bellfall-reel/kiln/">Character reel</a><a href="https://muguett-dby.github.io/bellfall-reel/afterlight/">Short film</a><a href="#film">Back to film</a></footer>
+</body></html>
