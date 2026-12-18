@@ -1,0 +1,172 @@
+{
+  "runtime": "v24.24.0",
+  "tool": "n8n",
+  "version": "2.50.16",
+  "scriptLanguage": "JavaScript",
+  "name": "Visit Ledger • manual fixture",
+  "sha256": "d1dbf71bf337a0edc1de4d7b20374b7dd115deba220424ef52bac4549d3a3745",
+  "mode": "manual",
+  "active": false,
+  "started": "2026-12-18T17:20:04.613Z",
+  "finished": "2026-12-18T17:20:05.884Z",
+  "steps": [
+    {
+      "label": "Run local fixture",
+      "outputItems": 1
+    },
+    {
+      "label": "Five synthetic cases",
+      "outputItems": 5
+    },
+    {
+      "label": "Project current drafts",
+      "outputItems": 5
+    },
+    {
+      "label": "Check every step",
+      "outputItems": 5
+    }
+  ],
+  "traces": [
+    {
+      "slug": "stop",
+      "decisions": [
+        "opened",
+        "opened",
+        "stop",
+        "updated",
+        "opened"
+      ],
+      "drafts": [
+        1,
+        2,
+        0,
+        0,
+        0
+      ],
+      "final": [
+        {
+          "job": "J-418",
+          "revision": 4,
+          "state": "stopped",
+          "intent": null
+        },
+        {
+          "job": "J-419",
+          "revision": 1,
+          "state": "stopped",
+          "intent": null
+        },
+        {
+          "job": "J-420",
+          "revision": 1,
+          "state": "stopped",
+          "intent": null
+        }
+      ],
+      "match": true
+    },
+    {
+      "slug": "replay",
+      "decisions": [
+        "opened",
+        "updated",
+        "updated",
+        "duplicate",
+        "repeat",
+        "updated"
+      ],
+      "drafts": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "final": [
+        {
+          "job": "J-418",
+          "revision": 4,
+          "state": "draft",
+          "intent": "Visit reminder"
+        }
+      ],
+      "match": true
+    },
+    {
+      "slug": "late",
+      "decisions": [
+        "opened",
+        "updated",
+        "updated",
+        "stale"
+      ],
+      "drafts": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "final": [
+        {
+          "job": "J-418",
+          "revision": 5,
+          "state": "cancelled",
+          "intent": null
+        }
+      ],
+      "match": true
+    },
+    {
+      "slug": "hold",
+      "decisions": [
+        "opened",
+        "revision conflict",
+        "repeat",
+        "reconciled"
+      ],
+      "drafts": [
+        1,
+        0,
+        0,
+        1
+      ],
+      "final": [
+        {
+          "job": "J-418",
+          "revision": 4,
+          "state": "draft",
+          "intent": "Visit reminder"
+        }
+      ],
+      "match": true
+    },
+    {
+      "slug": "done",
+      "decisions": [
+        "opened",
+        "updated",
+        "updated",
+        "updated",
+        "stop"
+      ],
+      "drafts": [
+        1,
+        1,
+        1,
+        1,
+        0
+      ],
+      "final": [
+        {
+          "job": "J-418",
+          "revision": 5,
+          "state": "stopped",
+          "intent": null
+        }
+      ],
+      "match": true
+    }
+  ]
+}

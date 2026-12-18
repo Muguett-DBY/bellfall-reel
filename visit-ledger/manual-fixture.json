@@ -1,0 +1,103 @@
+{
+  "name": "Visit Ledger • manual fixture",
+  "active": false,
+  "nodes": [
+    {
+      "id": "20261218-0000-4000-8000-000000000310",
+      "name": "Run local fixture",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        160
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "20261218-0000-4000-8000-000000000311",
+      "name": "Five synthetic cases",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        272,
+        160
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const examples = [\n  {\n    \"slug\": \"stop\",\n    \"events\": [\n      {\n        \"shop\": \"S-01\",\n        \"event\": \"E-103\",\n        \"contact\": \"C-19\",\n        \"type\": \"snapshot\",\n        \"job\": \"J-418\",\n        \"rev\": 3,\n        \"stage\": \"booked\",\n        \"slot\": \"2027-02-17T10:00Z\",\n        \"allowed\": true\n      },\n      {\n        \"shop\": \"S-01\",\n        \"event\": \"E-106\",\n        \"contact\": \"C-19\",\n        \"type\": \"snapshot\",\n        \"job\": \"J-419\",\n        \"rev\": 1,\n        \"stage\": \"quoted\",\n        \"slot\": null,\n        \"allowed\": true\n      },\n      {\n        \"shop\": \"S-01\",\n        \"event\": \"E-104\",\n        \"contact\": \"C-19\",\n        \"type\": \"stop\"\n      },\n      {\n        \"shop\": \"S-01\",\n        \"event\": \"E-105\",\n        \"contact\": \"C-19\",\n        \"type\": \"snapshot\",\n        \"job\": \"J-418\",\n        \"rev\": 4,\n        \"stage\": \"booked\",\n        \"slot\": \"2027-02-17T14:30Z\",\n        \"allowed\": true\n      },\n      {\n        \"shop\": \"S-01\",\n        \"event\": \"E-108\",\n        \"contact\": \"C-19\",\n        \"type\": \"snapshot\",\n        \"job\": \"J-420\",\n        \"rev\": 1,\n        \"stage\": \"booked\",\n        \"slot\": \"2027-02-17T14:30Z\",\n        \"allowed\": true\n      }\n    ]\n  },\n  {\n    \"slug\": \"replay\",\n    \"events\": [\n      {\n        \"shop\": \"S-01\",\n        \"event\": \"E-101\",\n        \"contact\": \"C-19\",\n        \"type\": \"snapshot\",\n        \"job\": \"J-418\",\n        \"rev\": 1,\n        \"stage\": \"enquiry\",\n        \"slot\": null,\n        \"allowed\": true\n      },\n      {\n        \"shop\": \"S-01\",\n        \"event\": \"E-102\",\n        \"contact\": \"C-19\",\n        \"type\": \"snapshot\",\n        \"job\": \"J-418\",\n        \"rev\": 2,\n        \"stage\": \"quoted\",\n        \"slot\": null,\n        \"allowed\": true\n      },\n      {\n        \"shop\": \"S-01\",\n        \"event\": \"E-103\",\n        \"contact\": \"C-19\",\n        \"type\": \"snapshot\",\n        \"job\": \"J-418\",\n        \"rev\": 3,\n        \"stage\": \"booked\",\n        \"slot\": \"2027-02-17T10:00Z\",\n        \"allowed\": true\n      },\n      {\n        \"shop\": \"S-01\",\n        \"event\": \"E-103\",\n        \"contact\": \"C-19\",\n        \"type\": \"snapshot\",\n        \"job\": \"J-418\",\n        \"rev\": 3,\n        \"stage\": \"booked\",\n        \"slot\": \"2027-02-17T10:00Z\",\n        \"allowed\": true\n      },\n      {\n        \"shop\": \"S-01\",\n        \"event\": \"E-110\",\n        \"contact\": \"C-19\",\n        \"type\": \"snapshot\",\n        \"job\": \"J-418\",\n        \"rev\": 3,\n        \"stage\": \"booked\",\n        \"slot\": \"2027-02-17T10:00Z\",\n        \"allowed\": true\n      },\n      {\n        \"shop\": \"S-01\",\n        \"event\": \"E-105\",\n        \"contact\": \"C-19\",\n        \"type\": \"snapshot\",\n        \"job\": \"J-418\",\n        \"rev\": 4,\n        \"stage\": \"booked\",\n        \"slot\": \"2027-02-17T14:30Z\",\n        \"allowed\": true\n      }\n    ]\n  },\n  {\n    \"slug\": \"late\",\n    \"events\": [\n      {\n        \"shop\": \"S-01\",\n        \"event\": \"E-103\",\n        \"contact\": \"C-19\",\n        \"type\": \"snapshot\",\n        \"job\": \"J-418\",\n        \"rev\": 3,\n        \"stage\": \"booked\",\n        \"slot\": \"2027-02-17T10:00Z\",\n        \"allowed\": true\n      },\n      {\n        \"shop\": \"S-01\",\n        \"event\": \"E-105\",\n        \"contact\": \"C-19\",\n        \"type\": \"snapshot\",\n        \"job\": \"J-418\",\n        \"rev\": 4,\n        \"stage\": \"booked\",\n        \"slot\": \"2027-02-17T14:30Z\",\n        \"allowed\": true\n      },\n      {\n        \"shop\": \"S-01\",\n        \"event\": \"E-107\",\n        \"contact\": \"C-19\",\n        \"type\": \"snapshot\",\n        \"job\": \"J-418\",\n        \"rev\": 5,\n        \"stage\": \"cancelled\",\n        \"slot\": null,\n        \"allowed\": true\n      },\n      {\n        \"shop\": \"S-01\",\n        \"event\": \"E-111\",\n        \"contact\": \"C-19\",\n        \"type\": \"snapshot\",\n        \"job\": \"J-418\",\n        \"rev\": 3,\n        \"stage\": \"booked\",\n        \"slot\": \"2027-02-17T10:00Z\",\n        \"allowed\": true\n      }\n    ]\n  },\n  {\n    \"slug\": \"hold\",\n    \"events\": [\n      {\n        \"shop\": \"S-01\",\n        \"event\": \"E-103\",\n        \"contact\": \"C-19\",\n        \"type\": \"snapshot\",\n        \"job\": \"J-418\",\n        \"rev\": 3,\n        \"stage\": \"booked\",\n        \"slot\": \"2027-02-17T10:00Z\",\n        \"allowed\": true\n      },\n      {\n        \"shop\": \"S-01\",\n        \"event\": \"E-112\",\n        \"contact\": \"C-19\",\n        \"type\": \"snapshot\",\n        \"job\": \"J-418\",\n        \"rev\": 3,\n        \"stage\": \"booked\",\n        \"slot\": \"2027-02-17T14:30Z\",\n        \"allowed\": true\n      },\n      {\n        \"shop\": \"S-01\",\n        \"event\": \"E-113\",\n        \"contact\": \"C-19\",\n        \"type\": \"snapshot\",\n        \"job\": \"J-418\",\n        \"rev\": 3,\n        \"stage\": \"booked\",\n        \"slot\": \"2027-02-17T10:00Z\",\n        \"allowed\": true\n      },\n      {\n        \"shop\": \"S-01\",\n        \"event\": \"E-105\",\n        \"contact\": \"C-19\",\n        \"type\": \"snapshot\",\n        \"job\": \"J-418\",\n        \"rev\": 4,\n        \"stage\": \"booked\",\n        \"slot\": \"2027-02-17T14:30Z\",\n        \"allowed\": true\n      }\n    ]\n  },\n  {\n    \"slug\": \"done\",\n    \"events\": [\n      {\n        \"shop\": \"S-01\",\n        \"event\": \"E-101\",\n        \"contact\": \"C-19\",\n        \"type\": \"snapshot\",\n        \"job\": \"J-418\",\n        \"rev\": 1,\n        \"stage\": \"enquiry\",\n        \"slot\": null,\n        \"allowed\": true\n      },\n      {\n        \"shop\": \"S-01\",\n        \"event\": \"E-102\",\n        \"contact\": \"C-19\",\n        \"type\": \"snapshot\",\n        \"job\": \"J-418\",\n        \"rev\": 2,\n        \"stage\": \"quoted\",\n        \"slot\": null,\n        \"allowed\": true\n      },\n      {\n        \"shop\": \"S-01\",\n        \"event\": \"E-103\",\n        \"contact\": \"C-19\",\n        \"type\": \"snapshot\",\n        \"job\": \"J-418\",\n        \"rev\": 3,\n        \"stage\": \"booked\",\n        \"slot\": \"2027-02-17T10:00Z\",\n        \"allowed\": true\n      },\n      {\n        \"shop\": \"S-01\",\n        \"event\": \"E-109\",\n        \"contact\": \"C-19\",\n        \"type\": \"snapshot\",\n        \"job\": \"J-418\",\n        \"rev\": 5,\n        \"stage\": \"complete\",\n        \"slot\": null,\n        \"allowed\": true\n      },\n      {\n        \"shop\": \"S-01\",\n        \"event\": \"E-104\",\n        \"contact\": \"C-19\",\n        \"type\": \"stop\"\n      }\n    ]\n  }\n]\nreturn examples.map(json=>({json}))"
+      }
+    },
+    {
+      "id": "20261218-0000-4000-8000-000000000312",
+      "name": "Project current drafts",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        544,
+        160
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "function buildLedger() {\n  'use strict'\n  const types = Object.freeze({\n    enquiry: 'Acknowledge enquiry', quoted: 'Quote follow-up',\n    booked: 'Visit reminder', complete: 'Ask for honest feedback', cancelled: ''\n  })\n  const stages = Object.keys(types)\n  const plain = x => !!x && typeof x === 'object' && !Array.isArray(x)\n  const code = (v, prefix) => typeof v === 'string' && new RegExp('^' + prefix + '-[0-9]{2,6}$').test(v)\n  const date = v => {\n    if (typeof v !== 'string' || !/^20\\d\\d-\\d\\d-\\d\\dT\\d\\d:\\d\\dZ$/.test(v)) return false\n    const t = new Date(v)\n    return Number.isFinite(t.valueOf()) && t.toISOString().slice(0,16) === v.slice(0,16)\n  }\n  const exact = (obj, list) => Object.keys(obj).length === list.length && list.every(k => Object.hasOwn(obj,k))\n  function parse(e) {\n    if (!plain(e)) return null\n    const keys = ['shop','event','contact','type']\n    const {shop,event,contact,type} = e\n    if (!code(shop,'S') || !code(event,'E') || !code(contact,'C')) return null\n    if (type === 'stop') return exact(e,keys) ? {shop,event,contact,type} : null\n    if (type !== 'snapshot' || !exact(e,keys.concat('job','rev','stage','slot','allowed'))) return null\n    const {job,rev,stage,slot,allowed} = e\n    if (!code(job,'J') || !Number.isSafeInteger(rev) || rev < 1 || rev > 999999999) return null\n    if (!stages.includes(stage) || (stage === 'booked' ? !date(slot) : slot !== null)) return null\n    if (typeof allowed !== 'boolean') return null\n    return {shop,event,contact,type,job,rev,stage,slot,allowed}\n  }\n  const blank = () => ({seen:{}, jobs:{}, stopped:{}})\n  const pair = (x,y) => x + '/' + y\n  const fingerprint = s => JSON.stringify([s.contact,s.job,s.rev,s.stage,s.slot,s.allowed])\n  function reason(s, book) {\n    if (book.stopped[pair(s.shop,s.contact)]) return 'stopped'\n    if (s.hold) return 'review'\n    if (s.stage === 'cancelled') return 'cancelled'\n    if (!s.allowed) return 'no permission'\n    return 'draft'\n  }\n  // Recalculate on every read so STOP covers all open and future jobs for this contact.\n  function view(book, shop) {\n    return Object.values(book.jobs).filter(j => !shop || shop === j.shop)\n      .sort((a,b) => pair(a.shop,a.job).localeCompare(pair(b.shop,b.job),'en'))\n      .map(s => {\n        const state = reason(s,book)\n        const intent = state === 'draft' ? types[s.stage] : ''\n        return {...s,state,intent,key:intent ? [s.shop,s.job,s.rev,s.stage].join('/') : null}\n      })\n  }\n  function quarantine(current, rev) {\n    current.hold = true\n    current.holdUntil = Math.max(current.holdUntil || current.rev, rev)\n  }\n  // Only the in-flight copy is mutated. Caller serializes and commits successful writes.\n  function apply(book, input) {\n    const e = parse(input)\n    if (!e) return {code:'invalid', change:false}\n    const stamp = pair(e.shop,e.event)\n    const prior = book.seen[stamp]\n    const canonical = JSON.stringify(e)\n    if (prior === canonical) return {code:'duplicate',change:false}\n    const ck = pair(e.shop,e.contact)\n    if (e.type === 'stop') {\n      const already = !!book.stopped[ck]\n      book.stopped[ck] = true\n      if (!prior) book.seen[stamp] = canonical\n      return {code:prior ? 'stop collision' : already ? 'already stopped' : 'stop', change:!prior || !already}\n    }\n    const id = pair(e.shop,e.job)\n    const cur = book.jobs[id]\n    // An id reused by a different snapshot is rejected, never treated as a successful retry.\n    if (prior) {\n      if (cur && e.rev >= cur.rev && fingerprint(e) !== fingerprint(cur)) quarantine(cur, e.rev)\n      return {code:'id collision', change:!!(cur && cur.hold)}\n    }\n    book.seen[stamp] = canonical\n    if (cur && e.rev < cur.rev) return {code:'stale',change:true}\n    if (cur && e.rev === cur.rev && fingerprint(e) === fingerprint(cur)) return {code:'repeat',change:true}\n    if (cur && (e.contact !== cur.contact || e.rev === cur.rev)) {\n      quarantine(cur, e.rev)\n      return {code:e.contact !== cur.contact ? 'contact conflict' : 'revision conflict',change:true}\n    }\n    if (cur && cur.hold && e.rev <= cur.holdUntil) return {code:'awaiting correction',change:true}\n    // A terminal ticket must be reopened under a new job id. Quarantine regressions.\n    if (cur && ((cur.stage === 'cancelled' || cur.stage === 'complete') && cur.stage !== e.stage ||\n        stages.indexOf(e.stage) < stages.indexOf(cur.stage))) {\n      quarantine(cur, e.rev)\n      return {code:'stage conflict',change:true}\n    }\n    const {shop,contact,job,rev,stage,slot,allowed} = e\n    book.jobs[id] = {shop,contact,job,rev,stage,slot,allowed,hold:false}\n    return {code:cur ? cur.hold ? 'reconciled' : 'updated' : 'opened',change:true}\n  }\n  function run(events, shop) {\n    const book = blank(), history = []\n    for (const input of events) {\n      const out = apply(book,input)\n      const rows = view(book,shop)\n      history.push({code:out.code,keys:rows.map(x=>x.key).filter(Boolean)})\n    }\n    return {history,rows:view(book,shop)}\n  }\n  return Object.freeze({blank, parse, apply, view, run})\n}\nconst rules = buildLedger()\nreturn $input.all().map(({json:{slug,events}},item)=>{\n  const {history,rows} = rules.run(events,\"S-01\")\n  return {json:{slug,history,rows},pairedItem:{item}}\n})"
+      }
+    },
+    {
+      "id": "20261218-0000-4000-8000-000000000313",
+      "name": "Check every step",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        816,
+        160
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const cases=$input.all()\nconst counts={stop:[1,2,0,0,0],replay:[1,1,1,1,1,1],late:[1,1,0,0],hold:[1,0,0,1],done:[1,1,1,1,0]}\nif(cases.length!==5 || new Set(cases.map(x=>x.json.slug)).size!==5) throw Error('Expected five different cases')\nreturn cases.map(({json},item)=>{\n  const expected=counts[json.slug]\n  if(!Array.isArray(expected) || expected.length!==json.history.length) throw Error('Case changed')\n  for(const [i,h] of json.history.entries()){\n    if(expected[i]!==h.keys.length || new Set(h.keys).size!==h.keys.length) throw Error(json.slug+' at input '+(i+1))\n  }\n  return {json:{...json,checked:true},pairedItem:{item}}\n})"
+      }
+    }
+  ],
+  "connections": {
+    "Run local fixture": {
+      "main": [
+        [
+          {
+            "node": "Five synthetic cases",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Five synthetic cases": {
+      "main": [
+        [
+          {
+            "node": "Project current drafts",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Project current drafts": {
+      "main": [
+        [
+          {
+            "node": "Check every step",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataErrorExecution": "none",
+    "saveDataSuccessExecution": "none",
+    "saveManualExecutions": false
+  }
+}

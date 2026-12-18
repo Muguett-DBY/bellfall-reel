@@ -1,0 +1,44 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:02.480
+One customer has two pending drafts.
+
+00:00:02.500 --> 00:00:05.670
+One STOP removes both.
+
+00:00:05.700 --> 00:00:08.200
+Moving the visit keeps the block.
+
+00:00:08.233 --> 00:00:10.450
+A booking is retried.
+
+00:00:10.466 --> 00:00:14.420
+Even with a new event ID, the same
+booking still has one reminder.
+
+00:00:14.433 --> 00:00:17.110
+Only the new time remains.
+
+00:00:17.133 --> 00:00:19.240
+Same visit, two proposed times.
+
+00:00:19.266 --> 00:00:22.510
+The times disagree at revision 3.
+The reminder is paused.
+
+00:00:22.533 --> 00:00:24.740
+A repeated time leaves it on hold.
+
+00:00:24.766 --> 00:00:28.040
+The shop confirms 14:30 at revision 4.
+The corrected reminder is ready.
+
+00:00:28.066 --> 00:00:30.560
+The customer cancels the visit.
+
+00:00:30.600 --> 00:00:32.930
+No reminder remains.
+
+00:00:32.966 --> 00:00:36.000
+An old booking arrives.
+The ticket stays cancelled.

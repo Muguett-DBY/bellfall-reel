@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f6f4ee">
+<meta name="description" content="See a customer opt out, a repeated booking, a disputed time and an old event after cancellation.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; img-src 'self'; style-src 'self'; font-src 'self'; media-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<title>36-second desk tour · Visit Ledger</title>
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="preload" href="BarlowUI.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="desk.css">
+</head>
+<body>
+<a href="#content" class="skip">Skip to the cases</a>
+<header class="width mast">
+  <a class="brand" href="index.html"><img src="mark.svg" alt="" width="38" height="38">Visit Ledger</a>
+  <nav aria-label="Project"><a href="index.html">Try a case</a><a href="handoff.html">Handoff <span aria-hidden="true">↗</span></a></nav>
+</header>
+<main id="content" class="width paper">
+<p class="kicker">Screen recording &nbsp; / &nbsp; 36 seconds</p>
+<h1>Four calls at the repair desk</h1>
+<video controls preload="metadata" playsinline aria-label="Visit Ledger screen recording" poster="poster.jpg" width="1440" height="810" aria-describedby="note">
+<source src="tour.mp4" type="video/mp4">
+<track kind="captions" label="English" srclang="en" src="tour.vtt">
+<a href="tour.mp4">Download the recording</a>
+</video>
+<p id="note">Silent recording of the interactive demo. Captions and text summary below.</p>
+<section><h2>What happens</h2><dl class="tour">
+<dt>00:00</dt><dd>One customer has a washer visit and a dryer quote. Applying STOP removes both drafts. Moving the visit later does not restore either one.</dd>
+<dt>00:08</dt><dd>The calendar retries a booking twice, once with a different event ID. The queue keeps one reminder. Rescheduling replaces the time.</dd>
+<dt>00:17</dt><dd>Two updates have the same revision but disagree on the time. The dispatcher pauses the reminder until a newer confirmed record arrives.</dd>
+<dt>00:28</dt><dd>A visit is cancelled. An old booking arrives late and is ignored. The ticket stays closed.</dd>
+</dl></section>
+<p class="endlinks"><a href="index.html">Try a case</a><a href="handoff.html">Read the handoff</a><a href="tour.mp4" download>Save video</a></p>
+</main>
+<footer class="width"><span>Independent study by Yiping Su</span><a href="ledger.js">Read the rules</a></footer>
+</body>
+</html>

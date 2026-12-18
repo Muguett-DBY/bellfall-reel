@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f6f4ee">
+<meta name="description" content="What the repair desk saves, when to pause and how to replay the synthetic n8n example.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; img-src 'self'; style-src 'self'; font-src 'self'; media-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<title>Repair desk handoff · Visit Ledger</title>
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="preload" href="BarlowUI.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="desk.css">
+</head>
+<body>
+<a href="#content" class="skip">Skip to the cases</a>
+<header class="width mast">
+  <a class="brand" href="index.html"><img src="mark.svg" alt="" width="38" height="38">Visit Ledger</a>
+  <nav aria-label="Project"><a href="tour.html" id="film"><svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18"><circle cx="10" cy="10" r="9" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="m8 5.8 6.4 4.2L8 14.2z" fill="currentColor"/></svg>Watch demo</a><a href="index.html">Try a case</a></nav>
+</header>
+<main id="content" class="width paper">
+<p class="kicker">Operator notes &nbsp; / &nbsp; 01</p>
+<h1>Which draft can stay?</h1>
+<p class="lead">Check the customer first. A STOP applies to every current and future job for that customer at the same shop. The work remains on the calendar. The messages disappear.</p>
+<section><h2>On a busy day</h2>
+<dl>
+<dt>Two reminders for the same slot</dt><dd>Look up the job number and revision. The same booking can arrive with two event IDs. Keep one draft. A new time replaces it.</dd>
+<dt>A time is disputed</dt><dd>Leave the draft on hold. Confirm the slot with the dispatcher. Ask the source system for a full snapshot with a higher revision than the disputed versions. Repeating either time won’t clear the hold.</dd>
+<dt>A cancellation comes in</dt><dd>Check that the job shows Cancelled and has zero drafts. Older events stay in the history. If the customer rebooks after cancellation, use a new job number.</dd>
+<dt>A job is marked complete</dt><dd>Only prepare the same neutral question for customers with permission. An opt-out still withdraws it. There is no rating filter or automatic delivery.</dd>
+</dl></section>
+<section><h2>Check a run</h2>
+<p>The figures below count current drafts after each input. The counts include the setup events that the browser loads for you. All dates, events and IDs are fictional.</p>
+<div class="tablewrap"><table><caption>Expected results for 24 events</caption><thead><tr><th scope="col">Case</th><th scope="col">Drafts in order</th><th scope="col">Final check</th></tr></thead>
+<tbody><tr><th scope="row">Opt out</th><td>1, 2, 0, 0, 0</td><td>All three jobs blocked</td></tr>
+<tr><th scope="row">Retry</th><td>1, 1, 1, 1, 1, 1</td><td>One reminder at 14:30</td></tr>
+<tr><th scope="row">Cancel</th><td>1, 1, 0, 0</td><td>Revision 5 is still cancelled</td></tr>
+<tr><th scope="row">Conflict</th><td>1, 0, 0, 1</td><td>Revision 4 clears the hold</td></tr>
+<tr><th scope="row">Complete</th><td>1, 1, 1, 1, 0</td><td>Feedback draft withdrawn</td></tr>
+</tbody></table></div>
+</section>
+<section><h2>Replay in n8n</h2>
+<p>The example is an inactive manual workflow. It has no credentials, external calls, storage nodes or schedule. Use a disposable local workspace and review its three JavaScript nodes before running it.</p>
+<ol class="steps">
+<li>Save the <a href="manual-fixture.json" download>workflow JSON</a>. Import it from a file into a new workflow. Keep it inactive.</li>
+<li>Execute it once. The first Code node builds five cases. The next applies the <a href="ledger.js">same rules</a> as the browser, in memory, separately for each case.</li>
+<li>Inspect <strong>Check every step</strong>. Expect five outputs with <code>checked</code> set to <code>true</code>. Compare draft counts and final revisions with the table or <a href="proof.json">the recorded results</a>.</li>
+<li>If a count fails, inspect the first failing input. Compare its shop, job, revision, contact and event ID with the <a href="cases.js">fixture</a>. Keep outbound connections disabled.</li>
+</ol>
+</section>
+<section><h2>What was tested</h2>
+<p>I ran the fixture on n8n 2.50.16 with Node.js 24.24.0. The event decisions and draft keys matched a separate local SQLite store at each step. Both use the same JavaScript rules. The expected counts in the last node were specified separately.</p>
+<p>In local tests, eight SQLite connections submitted 200 transactions across six distinct events. Of those submissions, 194 were duplicates. All three jobs remained blocked. I also forced one insert to fail midway and checked that the prior job and draft were restored together.</p>
+<p>Another test checked all 720 orderings of the same six inputs. Each ended with the first job cancelled and all three blocked.</p>
+</section>
+<section><h2>Before using customer data</h2>
+<p>This is an independent, AI-assisted exercise by Yiping Su. The browser resets when you reload. The n8n example checks a batch in memory. The separate SQLite build is a local test harness for small datasets.</p>
+<p>The rules assume trusted, complete snapshots and stable customer IDs. Unexpected fields are rejected. A production integration needs verified sources, access controls, a defined retention period and a documented process to correct identity or consent records.</p>
+<p>A draft key only describes eligibility at the moment of the read. A real sender would need a final permission check, a delivery log, retry controls and a response to provider failures. Nothing here sends a message.</p>
+</section>
+<p class="endlinks"><a href="index.html">Try the five cases</a><a href="tour.html">Watch the 36-second demo</a></p>
+</main>
+<footer class="width"><span>Independent study by Yiping Su</span><a href="ledger.js">Read the rules</a></footer>
+</body>
+</html>

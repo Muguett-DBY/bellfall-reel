@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f6f4ee">
+<meta name="description" content="Run five appliance repair scenarios. Watch reminders disappear when a customer opts out and see how disputed bookings are held for review. A local demo by Yiping Su.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; img-src 'self'; style-src 'self'; font-src 'self'; media-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+<title>Visit Ledger · A repair shop’s follow-ups</title>
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="preload" href="BarlowUI.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="desk.css">
+<script defer src="ledger.js"></script>
+<script defer src="cases.js"></script>
+<script defer src="desk.js"></script>
+</head>
+<body>
+<a href="#demo" class="skip">Skip to the cases</a>
+<header class="width mast">
+  <div class="brand"><img src="mark.svg" alt="" width="38" height="38">Visit Ledger</div>
+  <nav aria-label="Project"><a href="tour.html" id="film"><svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18"><circle cx="10" cy="10" r="9" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="m8 5.8 6.4 4.2L8 14.2z" fill="currentColor"/></svg>Watch demo</a><a href="handoff.html">Handoff <span aria-hidden="true">↗</span></a></nav>
+</header>
+<main id="demo" class="width">
+  <div class="bar">
+    <p class="barlabel"><span class="signal"></span>Try a case</p>
+    <div id="choices" role="group" aria-label="Choose a repair scenario"></div>
+  </div>
+  <div class="spread">
+    <section class="story" aria-labelledby="title">
+      <div class="entry">
+        <p class="kicker" id="kicker">APPLIANCE REPAIR</p>
+        <h1 id="title">Follow the visit.</h1>
+        <p class="lede" id="context">A local demonstration of how a repair shop handles bookings and follow-up messages.</p>
+      </div>
+      <div class="controls">
+        <div class="actions">
+          <button id="act" type="button"><span id="verb">Start</span><svg aria-hidden="true" width="23" height="21" viewBox="0 0 24 21" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 10.5h19m-8-8 8 8-8 8"/></svg></button>
+          <button type="button" id="undo" disabled><svg aria-hidden="true" width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 7h8a5 5 0 1 1 0 10H8M8 2 3 7l5 5"/></svg>Back</button>
+        </div>
+        <div class="progress"><span id="step"></span><div id="dashes" aria-hidden="true"></div><button id="restart" type="button">Reset case</button></div>
+      </div>
+      <p class="disclaimer">Fictional records. Nothing is sent or saved.</p>
+    </section>
+    <section class="board" aria-label="Repair shop desk">
+      <div class="receipt">
+        <div class="shopline"><span>Service desk</span><span>SHOP 01</span></div>
+        <div class="pair"><h2>Follow-ups</h2><div class="count" id="count"></div></div>
+        <div id="jobs"></div>
+        <div class="footline"><span id="contact">Customer 19</span><span id="status"></span></div>
+      </div>
+      <span class="corner">WED &nbsp; 17 FEB 2027 &nbsp; / &nbsp; UTC</span>
+    </section>
+  </div>
+  <p id="announce" class="sr" role="status" aria-atomic="true"></p>
+  <details id="history" open>
+    <summary>Event history <span id="size"></span><span aria-hidden="true" class="pm"></span></summary>
+    <ol id="events" reversed></ol>
+  </details>
+  <aside class="under">
+   <div><h2>Reproduce the decisions</h2><p>Review the rules, the edge cases and the test results. The manual n8n example uses the same fictional records as this page.</p></div>
+   <a href="handoff.html" class="outline">Read the handoff <span aria-hidden="true">↗</span></a>
+  </aside>
+  <noscript>This simulation needs JavaScript. The <a href="handoff.html">handoff</a> explains each result without running the demo.</noscript>
+</main>
+<footer class="width"><span>Independent study by Yiping Su</span><a href="ledger.js">Read the rules</a></footer>
+</body>
+</html>
