@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f8f2e7">
+<meta name="description" content="A 20-second puppet film about a very literal carrier pigeon. Watch the same cut in three framings, then try the working demo. A personal project by Yiping Su.">
+<meta property="og:title" content="Post Haste · Yiping Su">
+<meta property="og:description" content="Two letters, one reply and a rather confused carrier pigeon.">
+<meta property="og:image" content="https://muguett-dby.github.io/bellfall-reel/post-haste/wide.jpg">
+<meta property="og:image:width" content="1280"><meta property="og:image:height" content="720">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; media-src 'self' blob:; font-src 'self'; frame-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>Post Haste · Yiping Su</title>
+<link rel="icon" type="image/svg+xml" href="post.svg">
+<link rel="preload" href="besley-it.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="desk.css">
+<script defer src="projection.js"></script>
+</head>
+<body data-shape="portrait">
+<a class="skip" href="#film" data-zh="直接看片">Skip to the film</a>
+<header class="spread mast">
+  <a class="word" href="https://github.com/Muguett-DBY"><img src="post.svg" alt="" width="32" height="32">Yiping Su</a>
+  <p class="issue" data-zh="角色动画与产品演示">Character animation &amp; product films</p>
+  <nav><a href="#cuts" data-zh="分镜">Shot notes</a><button type="button" lang="zh-Hans" id="lang" hidden>中文</button></nav>
+</header>
+<main>
+<section class="spread hero" aria-labelledby="title">
+<div class="card">
+  <p class="label"><span data-zh="独立短片">Independent short</span><svg width="28" height="10" viewBox="0 0 28 10" fill="none" stroke="currentColor" aria-hidden="true"><path d="M0 3Q5 0 13 3T28 3M0 7Q5 4 13 7T28 7"/></svg><span>00:20</span></p>
+  <h1 id="title" lang="en">Post <em>Haste</em></h1>
+  <p class="lead" data-zh="两封信还没寄出，客户就回了一句 STOP。邮差该拿那张预约单怎么办？">Two letters are ready to go when the customer texts STOP. What happens to the appointment?</p>
+</div>
+<div class="booth" id="film">
+  <div class="mount">
+    <div class="perf">
+      <div class="screen">
+        <video id="v" src="portrait.mp4" playsinline preload="metadata" controls poster="portrait.jpg" aria-label="Post Haste" aria-describedby="about">
+          <track kind="captions" srclang="en" src="en.vtt" label="English">
+          <track kind="subtitles" srclang="zh" src="zh.vtt" label="简体中文">
+        </video>
+        <button hidden type="button" id="play" aria-label="Play Post Haste" class="play">
+          <svg viewBox="0 0 27 32" width="22" height="26" aria-hidden="true"><path d="M3 2 Q3 0 5 1 L25 14 Q28 16 25 18 L5 31 Q3 32 3 29 Z" fill="currentColor"/></svg>
+        </button>
+      </div>
+    </div>
+    <span class="slug" aria-hidden="true">AVERY &nbsp; / &nbsp; 24 FPS</span>
+    <span id="time" aria-hidden="true">00:00:00</span>
+  </div>
+  <p id="failure" role="status" hidden data-zh="浏览器没能打开影片。可用下面的 MP4 链接打开，或查看下方的四个镜头。">This browser couldn’t play the film. Try the MP4 link or see the four stills below.</p>
+</div>
+<div class="menu">
+  <div class="format" id="formats" role="group" aria-label="Framing">
+    <button data-format="portrait" type="button" aria-pressed="true"><i aria-hidden="true"></i>9:16</button>
+    <button data-format="square" type="button" aria-pressed="false"><i aria-hidden="true"></i>1:1</button>
+    <button data-format="wide" type="button" aria-pressed="false"><i aria-hidden="true"></i>16:9</button>
+  </div>
+  <p id="about" data-zh="切换画幅时，播放器会保留进度。横屏和方屏重新取景，界面也单独编排。">Switch formats at the same point in the story. Each has its own framing and screen layout.</p>
+  <div class="links">
+    <a id="demo" href="https://muguett-dby.github.io/bellfall-reel/visit-ledger/"><span data-zh="自己操作预约页">Try the booking demo</span><span aria-hidden="true">↗</span></a>
+    <a id="direct" href="portrait.mp4"><span data-zh="打开 MP4">Open MP4</span><span aria-hidden="true">↗</span></a>
+  </div>
+  <p id="announce" class="sr" role="status"></p>
+  <noscript>Other cuts <a href="wide.mp4">16:9</a> · <a href="square.mp4">1:1</a></noscript>
+</div>
+</section>
+<section id="cuts" class="spread notes" aria-labelledby="notes">
+<div class="sectiontop"><h2 id="notes" data-zh="从出发到收信">Avery’s rounds</h2>
+<p data-zh="点任一镜头，从那里看片。">Choose a shot to play from there.</p></div>
+<div class="stills">
+  <a href="portrait.mp4#t=0" data-frame="1">
+    <img src="counter.webp" width="640" height="640" loading="lazy" alt="">
+    <time>00:00</time><strong data-zh="两封待寄的信">Two drafts</strong>
+    <span data-zh="一条上门提醒，一条报价跟进。">One visit reminder and one quote follow-up.</span>
+  </a>
+  <a href="portrait.mp4#t=2.625" data-frame="64">
+    <img src="hold.webp" width="640" height="640" loading="lazy" alt="">
+    <time>00:02</time><strong data-zh="刚要起飞">Hold it</strong>
+    <span data-zh="客户要求停发。邮差愣住，眼珠先往上看。">A buzz stops the takeoff. His eyes move first.</span>
+  </a>
+  <a href="portrait.mp4#t=9.375" data-frame="226">
+    <img src="paper.webp" width="640" height="640" loading="lazy" alt="">
+    <time>00:09</time><strong data-zh="一封也不发">Nothing sent</strong>
+    <span data-zh="两封信落进托盘，预约牌留在桌上。">Both letters land in the tray. The booking stays put.</span>
+  </a>
+  <a href="portrait.mp4#t=16.33" data-frame="393">
+    <img src="ring.webp" width="640" height="640" loading="lazy" alt="">
+    <time>00:16</time><strong data-zh="响铃收工">One last ding</strong>
+    <span data-zh="改约到 14:30，仍然停发消息。">A new time, 14:30. The customer is still opted out.</span>
+  </a>
+</div>
+<details id="read">
+<summary data-zh="制作说明与文字版">Production notes and transcript</summary>
+<div class="columns">
+<div>
+<p data-zh="这是苏一平的独立练习，邮差、布景和测试数据都是为演示创作的。角色在 Blender 中用分层控制器制作，眼皮、帽子、翅膀和信封分别打关键帧。铃声、纸声和配乐都由程序合成。">A personal project by Yiping Su. Avery is an original Blender puppet. Separate controls move his eyelids, cap, wings and letters. The score, paper rustle and desk bell were synthesised for the edit.</p>
+<p data-zh="屏幕取自本地运行的 Visit Ledger。两次点击前后截取了真实的工单卡片和按钮，再按不同画幅单独排版，加上点击提示。所有记录都是虚构的，系统不会发信。">The job cards and buttons come from a working copy of Visit Ledger. I captured the states before and after each click, then composed them separately with a tap indicator for each frame size. The records are fictional. The demo can’t send messages.</p>
+<p data-zh="制作时使用了 Codex 来编写和运行建模、动作、界面截取、后期、音效及核验脚本。">I used Codex to write and run scripts for modelling, animation, screen capture, editing, sound and checks.</p>
+</div>
+<div>
+<p data-zh="短片没有对白。拨弦乐中，邮差衔着给同一位客户的两封信。手机一响，客户回了 STOP。他收拢翅膀。">There is no dialogue. Over plucked strings, Avery holds two letters for the same customer. A buzz. The customer has texted STOP. He folds his wings.</p>
+<p data-zh="店员点下 Apply STOP。草稿从两条变成零条，10 点的预约保留。纸张沙沙作响，两封信都落进未发信件盘。">The operator taps Apply STOP. The draft count drops from two to zero. The 10:00 booking stays. With a rustle, both letters fall into the unsent tray.</p>
+<p data-zh="点 Move the visit 改到 14:30，草稿仍是零条。桌上的预约牌同步换了时间。邮差按铃，眨一下眼。">The operator taps Move the visit. The repair moves to 14:30 with zero drafts. The calendar changes. Avery rings the bell and winks.</p>
+</div>
+</div>
+</details>
+</section>
+</main>
+<footer class="spread"><span>Yiping Su &nbsp; 2026</span><div>
+<a href="https://muguett-dby.github.io/bellfall-reel/odile/" data-zh="放映员 Odile  ↗">Odile, the projectionist ↗</a>
+<a href="https://muguett-dby.github.io/bellfall-reel/cuts/" data-zh="产品广告  ↗">Product reel ↗</a>
+</div></footer>
+</body>
+</html>
