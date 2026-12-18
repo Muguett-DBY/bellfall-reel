@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#eee7da">
+<title>Lantern Wake — Yiping Su</title>
+<meta name="description" content="A 24-second point-light film over an imaginary harbour. Compare the 100, 200, 300 and 500-light drawings side by side.">
+<meta property="og:title" content="Lantern Wake · 300 lights over the harbour">
+<meta property="og:image" content="https://muguett-dby.github.io/bellfall-reel/lantern-wake/v300-2.webp">
+<link rel="icon" href="flag.svg">
+<link rel="stylesheet" href="wake.css">
+<script defer src="watch.js"></script>
+</head>
+<body>
+<header>
+ <a href="#film" class="signature"><img src="flag.svg" alt="" width="30" height="32"> Yiping Su</a>
+ <a href="#drawings" class="link">Compare drawings <span aria-hidden="true">↓</span></a>
+</header>
+<main>
+<section id="film" aria-labelledby="heading">
+ <div class="info">
+  <p class="index">Light studies &nbsp; / &nbsp; 01</p>
+  <h1 id="heading">Lantern<br>Wake</h1>
+  <p class="intro">A lighthouse sweeps the harbour. A boat, a whale and a clock made of stars follow the beam.</p>
+  <p class="meta">300 lights<br>24 seconds &nbsp; · &nbsp; stereo</p>
+  <a class="link" href="wake.mp4">Open film <span aria-hidden="true">↗</span></a>
+ </div>
+ <div class="film">
+  <video id="video" controls playsinline preload="metadata" width="1280" height="720" poster="v300-2.webp" aria-label="Lantern Wake, a virtual harbour animation with instrumental sound">
+   <source src="wake.mp4" type="video/mp4">
+   <track kind="captions" label="English" srclang="en" src="cue.vtt">
+   <a href="wake.mp4">Play the film</a>
+  </video>
+  <div class="cuts" role="group" aria-label="Play from a scene">
+   <button type="button" data-cut="0" aria-current="true"><span>00:00</span>Beacon</button>
+   <button type="button" data-cut="6"><span>00:06</span>Passage</button>
+   <button type="button" data-cut="12"><span>00:12</span>Sounding</button>
+   <button type="button" data-cut="18"><span>00:18</span>Orrery</button>
+  </div>
+ </div>
+</section>
+<section id="drawings" aria-labelledby="drawTitle">
+ <div class="line">
+  <div><p class="index">Four studies &nbsp; / &nbsp; Sixteen drawings</p><h2 id="drawTitle">What stays in the dark?</h2></div>
+  <p>At 100 lights the whale needs a tail, a sweeping back and a single bright eye. At 500 there’s room for the folds underneath its jaw.</p>
+ </div>
+ <div class="choice" role="group" aria-label="Compare one drawing">
+  <button type="button" data-scene="0"><span>01</span> Beacon</button>
+  <button type="button" data-scene="1"><span>02</span> Passage</button>
+  <button type="button" data-scene="2" aria-pressed="true"><span>03</span> Sounding</button>
+  <button type="button" data-scene="3"><span>04</span> Orrery</button>
+ </div>
+ <div class="plates">
+  <figure>
+   <figcaption><label for="a">Drawing A</label><select id="a" aria-label="Drawing A light count"><option value="100">100 lights</option><option value="200">200 lights</option><option value="300">300 lights</option><option value="500">500 lights</option></select></figcaption>
+   <a id="leftLink" href="v100-2.webp"><img src="v100-2.webp" width="1360" height="765" alt="100-light whale above the water" id="left"></a>
+  </figure>
+  <figure>
+   <figcaption><label for="b">Drawing B</label><select id="b" aria-label="Drawing B light count"><option value="100">100 lights</option><option value="200">200 lights</option><option value="300">300 lights</option><option value="500" selected>500 lights</option></select></figcaption>
+   <a id="rightLink" href="v500-2.webp"><img src="v500-2.webp" width="1360" height="765" alt="500-light whale above the water" id="right"></a>
+  </figure>
+ </div>
+ <p id="changes" role="status">The smaller drawing keeps the eye and tail. The larger one picks out the fin, jaw and two stars.</p>
+</section>
+<section class="notes" aria-labelledby="credit">
+ <h2 id="credit">Behind the lights</h2>
+ <div>
+  <p>Each drawing begins with curves in three dimensions. I gave the outline and a few landmarks first choice of the available lights. Points spread across the remaining gaps. The water and the harbour sit on a separate layer.</p>
+  <p>I made this independent study with Codex-assisted Python, OpenGL and an original synthesized score. The images show a simulated light display. They contain no flight instructions or site measurements.</p>
+ </div>
+</section>
+</main>
+<footer><span>Yiping Su &nbsp; / &nbsp; 2026</span><a class="link" href="https://muguett-dby.github.io/bellfall-reel/orrery/">Five-screen film <span aria-hidden="true">↗</span></a></footer>
+</body></html>
