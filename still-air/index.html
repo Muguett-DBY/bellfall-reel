@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#21171a">
+<meta name="description" content="A silent 40-second macro animation of a magnolia, and six stills from a separate ten-minute Blender timeline by Yiping Su.">
+<meta property="og:title" content="Still Air · Yiping Su">
+<meta property="og:description" content="A magnolia opens five times. A silent loop in Blender.">
+<meta property="og:image" content="https://muguett-dby.github.io/bellfall-reel/still-air/share.jpg">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; img-src 'self'; font-src 'self'; media-src 'self'; script-src 'self'; style-src 'self'; connect-src 'none'">
+<title>Still Air · A magnolia study by Yiping Su</title>
+<link rel="icon" href="mark.svg"><link rel="preload" as="font" type="font/woff2" href="besley-it.woff2" crossorigin>
+<link rel="stylesheet" href="rose.css">
+<script defer src="timing.js"></script><script defer src="air.js"></script>
+</head><body>
+<header class="wrap">
+ <div class="name"><img src="mark.svg" width="33" height="33" alt=""><span>Yiping Su</span></div>
+ <nav aria-label="Chapters"><a href="#longer">Ten-minute study</a><a href="#making">Process</a></nav>
+</header>
+<main>
+<section class="wrap film" aria-labelledby="title">
+ <div class="heading"><h1 id="title">Still <i>Air</i></h1><p>A magnolia in five breaths<br><span>Silent loop &nbsp; / &nbsp; 00:40</span></p></div>
+ <div class="frame">
+  <video id="reel" width="1280" height="720" controls playsinline loop muted preload="none" poster="cover.webp" src="still-air.mp4" aria-label="Still Air, silent animation" aria-describedby="description"><a href="still-air.mp4">Watch the film</a></video>
+  <button id="go" type="button" aria-label="Play Still Air" aria-controls="reel" hidden><svg viewBox="0 0 22 24" width="20" height="22" fill="currentColor" aria-hidden="true"><path d="M2 1 21 12 2 23Z"/></svg>Play film</button>
+ </div>
+ <p id="description" class="sr">A small amber cone rises at the centre of a pink magnolia. Nine pale tepals open and settle five times. As the camera drifts closer, veins and tiny beads of water come in and out of focus. The scene returns to its start. This film is silent.</p>
+ <div class="score" hidden>
+  <div class="scale"><span>Opening</span><span id="elapsed">00:00</span></div>
+  <div class="trace">
+   <svg viewBox="0 0 960 60" aria-hidden="true" preserveAspectRatio="none">
+   <path id="signal" fill="none" stroke="currentColor" stroke-width="1.5" vector-effect="non-scaling-stroke"></path>
+   <path id="needle" d="M0 0 V60" fill="none" stroke="#fff8d9" stroke-width="2" vector-effect="non-scaling-stroke"></path>
+   <circle id="dot" cx="0" cy="55" r="4" fill="#fff8d9"></circle></svg>
+   <input type="range" min="0" max="959" value="0" step="1" aria-label="Move through the film, one frame per step" id="cursor" aria-controls="reel">
+  </div>
+  <div class="beats" role="group" aria-label="Jump to a peak">
+   <button type="button" aria-controls="reel"><span>I</span><small></small></button><button type="button" aria-controls="reel"><span>II</span><small></small></button><button type="button" aria-controls="reel"><span>III</span><small></small></button><button type="button" aria-controls="reel"><span>IV</span><small></small></button><button type="button" aria-controls="reel"><span>V</span><small></small></button>
+  </div>
+ </div>
+ <div class="hint"><p>Drag along the curve or choose a crest to see the flower open.</p><a href="still-air.mp4">Open MP4 ↗</a></div>
+</section>
+<section id="longer" aria-labelledby="long-title">
+ <div class="wrap">
+  <div class="long-intro">
+   <div><p class="eyebrow">A separate timeline &nbsp; / &nbsp; 10:00</p><h2 id="long-title">A slower <i>return</i></h2></div>
+   <p>Over ten minutes, the flower opens 75 times. One movement takes just over six seconds. Another lasts more than ten. The light follows a different rhythm. These six stills come from the extended Blender scene.</p>
+  </div>
+  <div id="overview" hidden>
+   <svg viewBox="0 0 1440 63" preserveAspectRatio="none" aria-hidden="true">
+    <path id="pattern" fill="none" stroke="currentColor" stroke-width="1.3" vector-effect="non-scaling-stroke"></path>
+    <path d="M0 0 V63" id="instant" fill="none" stroke="#30161b" stroke-width="2.7" vector-effect="non-scaling-stroke"></path>
+   </svg>
+   <div class="scale"><span>00:00</span><span>75 movements</span><span>10:00</span></div>
+  </div>
+  <div class="plates">
+   <figure id="chosen"><img src="bloom-1.webp" alt="The magnolia at the start of the long study." width="1248" height="702" loading="lazy">
+    <figcaption aria-live="polite"><span id="position">00:00</span><span id="phase">Movement 1 of 75</span></figcaption>
+   </figure>
+   <div class="shelf" aria-label="Six views of the longer timeline" role="group">
+   <a class="plate" href="bloom-1.webp"><img width="1248" height="702" loading="lazy" src="bloom-1.webp" alt=""><span>00:00</span></a>
+   <a class="plate" href="bloom-2.webp"><img width="1248" height="702" loading="lazy" src="bloom-2.webp" alt=""><span>01:51</span></a>
+   <a class="plate" href="bloom-3.webp"><img width="1248" height="702" loading="lazy" src="bloom-3.webp" alt=""><span>03:44</span></a>
+   <a class="plate" href="bloom-4.webp"><img width="1248" height="702" loading="lazy" src="bloom-4.webp" alt=""><span>05:44</span></a>
+   <a class="plate" href="bloom-5.webp"><img width="1248" height="702" loading="lazy" src="bloom-5.webp" alt=""><span>07:42</span></a>
+   <a class="plate" href="bloom-6.webp"><img width="1248" height="702" loading="lazy" src="bloom-6.webp" alt=""><span>09:48</span></a>
+   </div>
+  </div>
+ </div>
+</section>
+<section id="making" class="wrap" aria-labelledby="process">
+ <h2 id="process">In the <i>folds</i></h2>
+ <div>
+ <p>Each of the nine tepals has its own bend and twist. A slight delay between them carries the movement around the flower. The 138 drops follow the surfaces as they turn.</p>
+ <p>Two editable Blender scenes hold the short and long versions. I rendered the full 40-second loop at 24 frames per second and sampled six views from the ten-minute scene. The web copy of the loop is 720p.</p>
+ <p>Independent work by Yiping Su. I used Codex to generate and run the Python scripts for geometry, lighting, motion and testing. This is a digital study. It has not been tested on a physical projection surface.</p>
+ </div>
+</section>
+</main>
+<footer class="wrap"><span>Still Air &nbsp; / &nbsp; Yiping Su</span><a href="OFL.txt">Type licences</a><a href="#title">Back to film ↑</a></footer>
+</body></html>
