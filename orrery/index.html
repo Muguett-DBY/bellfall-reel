@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Orrery · A five-screen score by Yiping Su</title>
+<meta name="description" content="An eclipse seen from inside a mechanical clock. Explore a 36-second film and the five panels of an original 10,240-pixel moving image.">
+<meta name="theme-color" content="#101016">
+<meta name="color-scheme" content="dark">
+<meta property="og:title" content="Orrery · Yiping Su">
+<meta property="og:description" content="Five folded screens, a 120 BPM score and one passing shadow. A virtual exhibition study.">
+<meta property="og:image" content="https://muguett-dby.github.io/bellfall-reel/orrery/room.webp">
+<link rel="icon" href="orbit.svg" type="image/svg+xml">
+<link rel="stylesheet" href="house.css">
+<script src="cues.js" defer></script>
+</head>
+<body>
+<header>
+ <a class="brand" href="#film" aria-label="Orrery, back to the film"><img width="33" height="33" src="orbit.svg" alt=""> Yiping Su</a>
+ <a href="#plates">Panel studies <span aria-hidden="true">↓</span></a>
+</header>
+<main>
+ <section id="film" aria-labelledby="title">
+  <div class="title">
+   <h1 id="title">Orrery</h1>
+   <p class="deck">A score for five screens</p>
+   <p class="time">Room study <span aria-hidden="true">/</span> 00:36</p>
+  </div>
+  <div class="stage">
+   <video id="short" controls playsinline preload="none" poster="room.webp" width="1280" height="720" aria-label="36-second exhibition film with original instrumental music" aria-describedby="outline">
+    <source src="orrery.mp4" type="video/mp4">
+    <track kind="captions" label="English" srclang="en" src="music.vtt">
+    <a href="orrery.mp4">Open the 36-second film</a>
+   </video>
+  </div>
+  <div class="rail" role="group" aria-label="Play from a movement">
+   <button type="button" data-start="0" aria-current="true"><small>00:00</small><span>First light</span></button>
+   <button type="button" data-start="8"><small>00:08</small><span>Mechanism</span></button>
+   <button type="button" data-start="16"><small>00:16</small><span>Meridian</span></button>
+   <button type="button" data-start="24"><small>00:24</small><span>Transit</span></button>
+   <button type="button" data-start="32"><small>00:32</small><span>Afterglow</span></button>
+  </div>
+  <p class="openlink"><a href="orrery.mp4">Open the film directly <span aria-hidden="true">↗</span></a></p>
+ </section>
+ <section id="plates" aria-labelledby="study">
+  <div class="lead">
+   <h2 id="study">Across the fold</h2>
+   <p id="outline">Four clocks flank a brass sun. As the rings turn, a shadow crosses the room. The film moves between the artwork and a virtual audience looking up at six-metre walls.</p>
+  </div>
+  <div class="panorama" id="band">
+   <img id="wall" src="wall1.webp" alt="All five screens at first light. Brass clockwork glows against a blue sky." width="5120" height="576">
+   <div role="group" aria-label="Inspect one of the five screens" class="pick">
+    <button type="button" aria-label="Inspect screen 1, west moon" data-view="0"></button>
+    <button type="button" aria-label="Inspect screen 2, flood tide" data-view="1"></button>
+    <button type="button" aria-label="Inspect screen 3, sun" data-view="2" aria-pressed="true"></button>
+    <button type="button" aria-label="Inspect screen 4, ebb tide" data-view="3"></button>
+    <button type="button" aria-label="Inspect screen 5, east moon" data-view="4"></button>
+   </div>
+  </div>
+  <div class="detail">
+   <div class="caption">
+    <p class="kicker">Full wall <span aria-hidden="true">/</span> 80∶9</p>
+    <h3 id="movement">First light</h3>
+    <p id="note">The first blue hour. A pulse of light leaves the sun and travels to the outer clocks.</p>
+    <div class="choose" role="group" aria-label="Choose a still from the master">
+     <button type="button" data-photo="0" aria-label="First light" aria-pressed="true">I</button>
+     <button type="button" data-photo="1" aria-label="Mechanism">II</button>
+     <button type="button" data-photo="2" aria-label="Meridian">III</button>
+     <button type="button" data-photo="3" aria-label="Transit">IV</button>
+     <button type="button" data-photo="4" aria-label="Afterglow">V</button>
+    </div>
+    <p class="guide">Pick a movement, then a screen on the strip above.</p>
+   </div>
+   <figure>
+    <div class="zoom"><img id="crop" src="wall1.webp" width="5120" height="576" alt="Detail of the brass sun and its nested rings."></div>
+    <figcaption><button type="button" id="back" aria-label="Previous panel">←</button><span id="panel" role="status" aria-live="polite">03 &nbsp; Sun</span><button type="button" id="forward" aria-label="Next panel">→</button></figcaption>
+   </figure>
+  </div>
+ </section>
+ <section class="credit" aria-labelledby="build">
+  <h2 id="build">Making the piece</h2>
+  <div>
+   <p>One image spans 10,240 × 1,152 pixels. I split each finished frame into five equal feeds so a moving line can leave one screen and enter the next on the same beat.</p>
+   <p>Blender and a custom OpenGL renderer share the geometry and motion of 32 parts. The score layers synthesized bells, strings and small mechanical clicks at 120 BPM. The short film uses one continuous passage from the score.</p>
+   <p>This independent study uses Codex-assisted Python and shader code. The room, lighting and visitors are a digital simulation.</p>
+   <dl>
+    <div><dt>Full piece</dt><dd>05:20 · 24 fps</dd></div>
+    <div><dt>Each feed</dt><dd>2,048 × 1,152</dd></div>
+    <div><dt>Sound</dt><dd>48 kHz stereo</dd></div>
+   </dl>
+  </div>
+ </section>
+</main>
+<footer><span>Yiping Su &nbsp; / &nbsp; 2026</span><a href="https://muguett-dby.github.io/bellfall-reel/cuts/">Product films <span aria-hidden="true">↗</span></a></footer>
+</body></html>
