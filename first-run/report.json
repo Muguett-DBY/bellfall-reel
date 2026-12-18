@@ -1,0 +1,64 @@
+{
+  "python": "3.12.16",
+  "installed": {
+    "flask": "3.1.3",
+    "psycopg2-binary": "2.9.13"
+  },
+  "first_failure": "ModuleNotFoundError: No module named 'flask_sqlalchemy'",
+  "extensions": {
+    "Flask-SQLAlchemy": "3.1.1",
+    "SQLAlchemy": "2.1.10"
+  },
+  "server": "postgres (PostgreSQL) 17.12",
+  "platform": "Windows",
+  "driver": "ModuleNotFoundError: No module named 'psycopg'",
+  "register": "RuntimeError: A 'SQLAlchemy' instance has already been registered on this Flask app. Import and use that instance instead.",
+  "outside": "RuntimeError: Working outside of application context.",
+  "scheme": {
+    "tls": false,
+    "reason": "WRONG_VERSION_NUMBER"
+  },
+  "http": {
+    "browser": "159.0.8154.108",
+    "viewport": [
+      1920,
+      1080
+    ],
+    "deviceScaleFactor": 2,
+    "records": [
+      "GET 200",
+      "POST 303",
+      "GET 200",
+      "GET 200"
+    ],
+    "afterReload": 1,
+    "invalid": 400,
+    "afterSecondEntry": 2,
+    "unicode": true,
+    "narrowWidth": [
+      375,
+      375
+    ],
+    "snaps": [
+      {
+        "file": "before-save.png",
+        "bytes": 92250,
+        "size": [
+          3840,
+          2160
+        ]
+      },
+      {
+        "file": "after-reload.png",
+        "bytes": 95444,
+        "size": [
+          3840,
+          2160
+        ]
+      }
+    ]
+  },
+  "secondAppCount": 2,
+  "dbStopped": true,
+  "externalNeonConnection": false
+}
