@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Change the distance to an object and watch the lens refocus in an interactive cutaway. A short film and ray tracing study by Yiping Su.">
+<meta name="theme-color" content="#f7f3eb">
+<meta name="referrer" content="no-referrer">
+<meta property="og:title" content="Near Point · An interactive study of the eye">
+<meta property="og:description" content="How the lens brings a nearby point of light into focus. A 3D cutaway, a 24-second film and a measured ray diagram.">
+<meta property="og:image" content="https://muguett-dby.github.io/bellfall-reel/near-point/cover.jpg">
+<meta property="og:type" content="website">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' data:; script-src 'self'; style-src 'self'; font-src 'self'; object-src 'none'; connect-src 'self'; media-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Near Point · The eye in focus · Yiping Su</title>
+<link rel="icon" href="eye-mark.svg" type="image/svg+xml">
+<link rel="preload" as="font" type="font/ttf" href="reader.ttf" crossorigin>
+<link rel="stylesheet" href="print.css">
+<script src="samples.js" defer></script>
+<script src="lesson.js" defer></script>
+</head>
+<body>
+<a href="#control" class="skip" data-zh="跳至调焦控件">Skip to focus controls</a>
+<div class="wrap">
+  <header class="top">
+    <a class="sign" href="#study"><img src="eye-mark.svg" width="33" height="33" alt="">Yiping Su</a>
+    <nav aria-label="Page" data-aria="页面">
+      <a href="#film" class="film-link"><svg viewBox="0 0 14 15" width="12" height="14" aria-hidden="true"><path fill="currentColor" d="M1 1L13 7.5L1 14Z"/></svg><span data-zh="短片">Film</span> <span class="runtime">0:24</span></a>
+      <a href="#model" data-zh="计算与来源">Methods</a>
+      <a href="?lang=zh" id="lang" lang="zh-Hans">中文</a>
+    </nav>
+  </header>
+  <main>
+    <section id="study" aria-labelledby="title">
+      <div class="intro">
+        <div class="title-group"><p class="eyebrow" data-zh="眼的调节">Accommodation</p><h1 id="title" data-zh="近处的焦点">Near Point</h1></div>
+        <p class="deck" data-zh="从远方移开视线，看向手里的书。眼睛怎样把书页上的一个点看清？">Look up at the horizon, then down at a book. How does your eye bring a point on the page into focus?</p>
+      </div>
+      <div id="bench">
+        <div class="plate">
+          <div class="plate-head">
+            <div class="view" role="group" aria-label="View" data-aria="视图">
+              <button type="button" data-view="0" aria-pressed="true" data-zh="全眼">Whole eye</button>
+              <button type="button" data-view="1" aria-pressed="false" data-zh="晶状体">Lens</button>
+              <button type="button" data-view="2" aria-pressed="false" data-zh="悬韧带">Fibres</button>
+            </div>
+            <button id="light" aria-pressed="true" type="button">
+              <svg aria-hidden="true" viewBox="0 0 26 18" width="25" height="18" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M1 2L25 9L1 16M1 9H24"/></svg><span data-zh="光线">Rays</span>
+            </button>
+          </div>
+          <div id="stage" role="img" aria-label="A cutaway of an eye with the cornea on the left and the retina on the right" data-aria="眼球剖面，角膜在左，视网膜在右">
+            <canvas id="gl" aria-hidden="true"></canvas><canvas id="ink" aria-hidden="true"></canvas>
+            <noscript><img src="section.jpg" width="1200" height="675" alt="Light travels through the lens to the back of the eye."></noscript>
+          </div>
+          <div class="plate-foot">
+            <div class="mode"><span id="mode">Section</span><span id="drag"></span></div>
+            <div class="angles" role="group" aria-label="Rotate the model" data-aria="旋转模型" hidden>
+              <button type="button" id="turnLeft" aria-label="Turn left" data-aria="向左转"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 8a7.5 7.5 0 1 1 1.5 7M2 2v6h6"/></svg></button>
+              <button type="button" id="resetView" data-zh="正侧位">Side view</button>
+              <button type="button" id="turnRight" aria-label="Turn right" data-aria="向右转"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M18 8a7.5 7.5 0 1 0-1.5 7M18 2v6h-6"/></svg></button>
+            </div>
+          </div>
+        </div>
+        <div class="desk" id="control" tabindex="-1">
+          <fieldset><legend data-zh="物体距离">Object distance</legend>
+            <div class="options">
+              <button id="far" type="button" aria-pressed="false" data-zh="远处 · ∞">Far · ∞</button>
+              <button id="near" type="button" aria-pressed="true" data-zh="近处 · 25 cm">Near · 25 cm</button>
+            </div>
+          </fieldset>
+          <div class="adjust">
+            <div><label for="focus" data-zh="调节量">Lens setting</label><output id="amount" for="focus" aria-live="off">0.0 D</output></div>
+            <input type="range" id="focus" min="0" max="40" step="1" value="0" aria-describedby="endnames">
+            <div id="endnames"><span data-zh="放松">Relaxed</span><span data-zh="调节至近处">Accommodated</span></div>
+          </div>
+          <button type="button" id="match"><span data-zh="对焦到 25 厘米">Focus at 25 cm</span>
+              <svg width="28" height="20" viewBox="0 0 28 20" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M1 10H26M17 1L26 10L17 19"/></svg>
+          </button>
+          <div class="focus-chart">
+            <div class="answer"><span id="reading">1.56 mm</span> <span id="rel" data-zh="在视网膜后方">behind the retina</span></div>
+            <svg id="scale" width="352" height="94" viewBox="0 0 352 94" aria-hidden="true">
+              <path d="M7 39H345" stroke="#b8ab9e" stroke-width="1.2"/>
+              <path id="incident" stroke="#b0551c" fill="none" stroke-width="2"/>
+              <path id="dotted" stroke="#b0551c" stroke-dasharray="4 4" fill="none" stroke-width="2"/>
+              <path d="M165 5V70" fill="none" stroke="#202339" stroke-width="2.6"/>
+              <circle cx="294" cy="39" r="5.9" fill="#9a341f" stroke="#faf6ee" stroke-width="1.8" id="crossing"/>
+              <text x="165" y="90" text-anchor="middle" data-zh="视网膜">Retina</text>
+            </svg>
+            <p id="help" data-zh="圆点表示近轴焦点。虚线表示延长线。">Dot = paraxial focus. Dashes extend the rays.</p>
+          </div>
+          <div id="speak" role="status" class="sr" aria-atomic="true"></div>
+        </div>
+      </div>
+      <dl id="numbers">
+        <div><dt data-zh="晶状体厚度">Lens thickness</dt><dd id="thick">4.00 mm</dd></div>
+        <div><dt data-zh="前表面曲率半径">Front radius</dt><dd id="radius">10.20 mm</dd></div>
+        <div><dt data-zh="全眼屈光力">Eye power</dt><dd id="pwr">60.42 D</dd></div>
+        <div><dt data-zh="瞳孔直径（固定）">Fixed pupil</dt><dd>3.40 mm</dd></div>
+      </dl>
+    </section>
+    <section id="film" class="film" aria-labelledby="movieTitle">
+      <div class="story">
+        <p class="eyebrow" data-zh="动画短片  /  24 秒">A film in 24 seconds</p>
+        <h2 id="movieTitle" data-zh="放松的纤维">The pull on the lens</h2>
+        <p data-zh="看晶状体边缘的浅色纤维。睫状肌收缩时，这些纤维的拉力减小，晶状体变厚，前表面更弯。">Look for the pale fibres at the edge of the lens. As the ciliary muscle contracts, those fibres pull less tightly. The lens thickens and its front surface curves more sharply.</p>
+        <div class="chapters" role="group" aria-label="Film chapters" data-aria="短片章节">
+          <button type="button" data-sec="3"><span>0:03</span><span data-zh="远处的光点">A distant point</span></button>
+          <button type="button" data-sec="7.59"><span>0:08</span><span data-zh="视线转向书页">A nearer object</span></button>
+          <button type="button" data-sec="11.67"><span>0:12</span><span data-zh="睫状肌与悬韧带">Muscle and fibres</span></button>
+          <button type="button" data-sec="18.92"><span>0:19</span><span data-zh="近距离对焦">Near focus</span></button>
+        </div>
+        <a href="near-point.mp4" class="direct" data-zh="直接打开 MP4 ↗">Open the MP4 ↗</a>
+      </div>
+      <div>
+        <video id="movie" width="1280" height="720" controls playsinline preload="none" poster="cover.jpg" aria-label="Near Point. Music with on-screen explanations." data-aria="《近处的焦点》，配乐和屏幕文字说明">
+          <source src="near-point.mp4" type="video/mp4">
+          <track kind="captions" srclang="en" label="English" src="english.vtt">
+          <track kind="subtitles" srclang="zh" label="简体中文" src="chinese.vtt">
+        </video>
+        <details id="transcript">
+          <summary data-zh="短片文字说明">Film transcript</summary>
+          <p data-zh="配乐响起。镜头从虹膜转到眼球剖面。来自远处一点的平行光经过角膜和晶状体折射，在视网膜附近会聚。">Soft music. A close-up of an iris gives way to a cutaway. Parallel rays from a distant point bend at the cornea and the lens, converging near the retina.</p>
+          <p data-zh="物体移到距角膜 25 厘米处。如果晶状体保持放松，光线的延长线将在视网膜后方约 1.56 毫米处相交。">The object moves to 25 cm from the cornea. With the lens relaxed, the projected paraxial focus falls about 1.56 mm behind the retina.</p>
+          <p data-zh="睫状肌收缩，悬韧带张力降低。晶状体变厚，前表面更加弯曲。调节量达到 4 屈光度时，模型中的近轴焦点位于视网膜后方约 0.03 毫米。配乐结束。">The ciliary muscle contracts and tension on the zonules falls. The lens thickens and its front surface becomes steeper. At a setting of four dioptres, the model places the paraxial focus about 0.03 mm behind the retina. The music fades.</p>
+        </details>
+      </div>
+    </section>
+    <section id="model" class="notes" aria-labelledby="modelTitle">
+      <div class="story">
+        <p class="eyebrow" data-zh="计算与来源">Methods</p>
+        <h2 id="modelTitle" data-zh="这个模型怎么算">Inside the model</h2>
+        <a class="direct" href="rays.csv" download data-zh="下载 574 条光线路径 · CSV ↓">574 ray paths · CSV ↓</a>
+      </div>
+      <div class="body">
+        <h3 data-zh="如何阅读焦点图">Reading the focus diagram</h3>
+        <p data-zh="每个状态都从同一个轴上物点追踪七条光线。在完整剖面中，它们依次通过角膜和晶状体的前后表面，终止于距角膜顶点 24 毫米的平面。数字读数是近轴近似下的轴向偏移，靠近瞳孔边缘的光线会在不同位置相交。">Each view traces seven rays from one point on the optical axis. They cross the front and back surfaces of the cornea and lens and stop at a plane 24 mm from the front of the eye. The readout gives the focus offset in the paraxial limit. Rays near the pupil’s edge can cross the axis elsewhere.</p>
+        <p data-zh="焦点图放大了垂直方向的间距。虚线是数学延长线。单位 D 是屈光度，相当于每米。物体离角膜 0.25 米，对应的调节需求为 4 D。">The smaller diagram expands the vertical scale. Dashes show where light would travel if extended past the retina. D stands for dioptres, or inverse metres. An object 0.25 metres away sets a demand of 4 D.</p>
+        <details open>
+          <summary data-zh="近距离对焦的生理过程">How accommodation works</summary>
+          <p data-zh="看近物时，睫状肌收缩，悬韧带对晶状体的牵拉减小。为单独演示晶状体的变化，这里固定瞳孔直径，也没有展示双眼会聚。25 厘米是选定的示例距离。">As the ciliary muscle contracts, the zonules exert less tension on the lens. The pupil stays fixed here to isolate the change in the lens. A real near response also involves smaller pupils and convergence of the eyes. The distance of 25 cm is an example.</p>
+          <ul class="refs">
+            <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3018825/">Ciliary Body and Ciliary Epithelium</a></li>
+            <li><a href="https://www.ncbi.nlm.nih.gov/sites/books/NBK542189/?report=reader">Physiology, Accommodation</a></li>
+            <li><a href="https://www.nei.nih.gov/eye-health-information/healthy-vision/how-eyes-work">National Eye Institute · How the Eyes Work</a></li>
+          </ul>
+        </details>
+        <details>
+          <summary data-zh="处方参数与计算核验">Optical prescription and checks</summary>
+          <p data-zh="中央光学面由 Navarro 等人在 1985 年论文中表 1、4 和 5 的参数确定。角膜折射率采用 Langenbucher 等人表 1 的 1.376。1985 年表 1 印为 1.367。两种取值下模型放松时的全眼屈光力分别是 60.416 D 和 60.596 D。">The central surfaces follow Tables 1, 4 and 5 in Navarro and colleagues’ 1985 paper. The corneal index here is 1.376, following Table 1 in Langenbucher and colleagues. The 1985 table prints 1.367. In this implementation, those values give relaxed powers of 60.416 D and 60.596 D, respectively.</p>
+          <p data-zh="我使用斯涅尔定律逐面折射，再用独立的二分求交与角度计算复核了 6,888 个参数组合。晶状体采用等效均匀折射率，图中的晶状体核轮廓只作示意。">I used Snell’s law at four surfaces and checked 6,888 combinations against a separate calculation using interval bisection and angles. The lens has one effective refractive index. Its inner contours are illustrative.</p>
+          <ul class="refs">
+            <li><a href="https://opg.optica.org/josaa/abstract.cfm?uri=josaa-2-8-1273">Navarro, Santamaría &amp; Bescós · 1985</a></li>
+            <li><a href="https://onlinelibrary.wiley.com/doi/full/10.1111/opo.12861">Langenbucher and colleagues · 2021</a></li>
+          </ul>
+        </details>
+        <details>
+          <summary data-zh="制作说明与局限">Credits and limits</summary>
+          <p data-zh="Yiping Su 独立制作。建模、动画、音轨、计算与测试脚本有 Codex 协助。使用 Blender、Python、Three.js 和 FFmpeg。浏览器使用较轻的模型，细节与短片有别。">An independent project by Yiping Su. I used Codex to help script the modelling, animation, score, calculations and tests. Made with Blender, Python, Three.js and FFmpeg. The browser uses a lighter mesh than the film.</p>
+          <p data-zh="这是单眼光学教学示意。血管、组织边缘、韧带和肌肉位移均经简化，光线绘制速度仅为演示。模型不代表个人视力、近点或验光结果。未经临床审查。">This is a teaching model of one eye. Vessels, peripheral anatomy, muscle movement and zonular fibres are stylised. Light paths are drawn slowly for visibility. The example cannot determine anyone’s near point or prescription and has had no clinical review.</p>
+          <p class="lic"><a href="Three-LICENSE.txt">Three.js</a> · <a href="Newsreader-OFL.txt">Newsreader</a> · <a href="SourceSans-OFL.txt">Source Sans 3</a></p>
+        </details>
+      </div>
+    </section>
+  </main>
+  <footer><span>Yiping Su · 2026</span><a href="#study" data-zh="回到调焦实验 ↑">Back to the eye ↑</a></footer>
+</div>
+</body>
+</html>
