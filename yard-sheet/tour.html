@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; media-src 'self'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#141c2c">
+  <title>Yard Sheet · A smaller workshop</title>
+  <link rel="icon" href="data:,">
+  <style>
+    *{box-sizing:border-box}
+    html{background:#141c2c;color:#f7f6ef;font:16px Arial,sans-serif}
+    body{margin:auto;padding:19px 0 30px;width:92%;max-width:1240px}
+    header,footer{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+    h1{font:normal clamp(29px,3.2vw,48px)/1.1 Georgia,serif;margin:5px 0;letter-spacing:-.045em}
+    a{color:inherit;text-underline-offset:4px}
+    header a{padding:14px 18px;background:#ffb184;color:#141c2c;font-weight:600;text-decoration:none}
+    header a:hover{text-decoration:underline}
+    a:focus-visible,video:focus-visible,summary:focus-visible{outline:2px solid #ffb184;outline-offset:4px}
+    video{display:block;width:100%;max-height:74vh;aspect-ratio:16/9;margin:20px auto;border:1px solid #424d61;background:#141c2c}
+    footer,details{font-size:14px;line-height:1.65;color:#c1ccdf}
+    footer span{max-width:870px}
+    details{margin-top:18px;border-top:1px solid #424d61;padding-top:12px}
+    summary{cursor:pointer;width:fit-content;color:#f7f6ef}
+    p{max-width:73ch}
+    @media(max-width:680px){header a{font-size:14px;padding:11px 14px}footer{gap:7px}header{gap:8px}}
+  </style>
+</head>
+<body>
+  <header><h1>A smaller workshop</h1><a href="./index.html">Try Yard Sheet →</a></header>
+  <main>
+    <video controls playsinline preload="metadata" poster="./tour.jpg" aria-label="A 24.5 second leasing workflow with an instrumental soundtrack">
+      <source src="./walkthrough.mp4" type="video/mp4">
+      <track kind="captions" src="./guide.vtt" label="English" srclang="en">
+      <a href="./walkthrough.mp4">Download the walkthrough</a>
+    </video>
+    <footer>
+      <span>Yiping Su · 24.5 seconds · Captured from a local ZJDCRM test. The interactive sample stores changes in your tab.</span>
+      <a href="./walkthrough.mp4">Open MP4</a>
+    </footer>
+    <details><summary>Transcript and production notes</summary>
+      <p>A workshop has moved its packing line off site. A leasing agent changes the minimum area from 800 m² to 420 m² and sets a monthly ceiling of £5,500. Two bays meet both limits.</p>
+      <p>N1 offers north lights. S2 has a loading ramp, 80 m² more floor space and £1,200 lower annual rent. The agent keeps both for a visit. On reloading the record, the new shortlist is still there. A one-page printout gives the rents and a space for notes.</p>
+      <p>The client and premises are fictional. I built the interface in React and TypeScript, connected a test build to the <a href="https://github.com/Muguett-DBY/ZJDCRM">ZJDCRM</a> API, and edited browser captures with a drawn pointer and original sound. Codex assisted with the code and tests. No production records were used.</p>
+    </details>
+  </main>
+</body></html>
