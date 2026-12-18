@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Can an image encoder distinguish the amount on a bottle? Inspect 48 controlled renders, two versions of CLIP and the exact scores. An independent study by Yiping Su.">
+<meta name="theme-color" content="#f9f7f1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'self';script-src 'self';img-src 'self';font-src 'self';base-uri 'none';form-action 'none';object-src 'none'">
+<title>The label test · Yiping Su</title>
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="type.css">
+<script src="results.js" defer></script>
+<script src="pair.js" defer></script>
+</head>
+<body>
+<header class="wrap">
+  <a href="#experiment" id="skip" class="skip" data-k="skip">Skip to the comparison</a>
+  <div class="logo"><img width="25" height="25" src="mark.svg" alt=""><b data-k="heading">The label test</b></div>
+  <span class="edition" data-k="stamp">Image evaluation  /  01</span>
+  <nav aria-label="Language" id="languages"><a data-lang="en" href="?lang=en" lang="en">English</a><a data-lang="zh" href="?lang=zh" lang="zh-Hans">中文</a></nav>
+</header>
+<main class="wrap">
+<section class="intro">
+  <div>
+    <h1 data-k="title">Which bottle says <i>30 mL?</i></h1>
+    <p class="by" data-k="by">Yiping Su &nbsp; / &nbsp; December 2026 &nbsp; / &nbsp; Independent study</p>
+  </div>
+  <p class="lead" data-k="lead">CLIP scores put 23 of 24 label pairs in the right order. Judged individually, only 25 of the 48 labels got the right amount.</p>
+</section>
+<noscript>Enable JavaScript to compare the image pairs, or download the analysis below.</noscript>
+<section id="experiment" aria-labelledby="compare">
+  <div class="board">
+    <div class="boardtop">
+      <h2 id="compare" data-k="compare">Inspect a pair</h2>
+      <div class="arrows">
+        <button id="prev" aria-label="Previous view">←</button>
+        <span id="scene"></span>
+        <button id="next" aria-label="Next view">→</button>
+      </div>
+    </div>
+    <div class="photos">
+      <figure>
+        <div class="picture"><img alt="Gold collar with 30 mL printed" id="photo1" src="c01-1.webp" width="768" height="768"></div>
+        <figcaption><span data-k="actual">Label</span><strong id="real1">30 mL</strong><span data-k="choice">CLIP</span><b id="pick1">50 mL</b><span data-k="delta">Margin</span><code id="score1"></code></figcaption>
+      </figure>
+      <figure>
+        <div class="picture"><img alt="Gold collar with 50 mL printed" id="photo2" src="c01-2.webp" width="768" height="768"></div>
+        <figcaption><span data-k="actual">Label</span><strong id="real2">50 mL</strong><span data-k="choice">CLIP</span><b id="pick2">50 mL</b><span data-k="delta">Margin</span><code id="score2"></code></figcaption>
+      </figure>
+    </div>
+    <div class="summary" aria-live="polite" aria-atomic="true">
+      <b id="judgment"></b>
+      <p id="explain"></p>
+    </div>
+  </div>
+  <div class="settings">
+    <h2 data-k="adjust">Change the test</h2>
+    <div class="choices" id="opts"></div>
+    <div class="index">
+      <div class="striphead"><b data-k="scenes">Camera and light</b><code id="angle"></code></div>
+      <div id="picks"></div>
+    </div>
+    <details id="math"><summary data-k="how">How to read the margin</summary><p id="margins"></p><p id="calc"></p></details>
+  </div>
+</section>
+<section class="findings">
+  <div>
+    <h2 data-k="all">All 48 images</h2>
+    <p data-k="design">Twelve views of one made-up product. Each view contains all four combinations of two printed amounts and two cap finishes. The glass and fill never change.</p>
+    <p data-k="plan">To compare amounts, keep the cap and camera fixed. To compare finishes, keep the amount and camera fixed. Each task yields 24 pairs.</p>
+  </div>
+  <div class="tab">
+    <table>
+      <caption data-k="tab">Correct pairs and individual choices</caption>
+      <thead><tr><th scope="col" data-k="weights">Model</th><th scope="col" data-k="attr">Field</th><th scope="col" data-k="input">Input</th><th scope="col" data-k="wins">Pairs</th><th scope="col" data-k="hits">Singles</th></tr></thead>
+      <tbody id="numbers"></tbody>
+    </table>
+    <p class="fine" data-k="fine">The highlighted row follows the settings above. Counts cover every view. No ties occurred.</p>
+  </div>
+</section>
+<section class="notes">
+  <article><h2 data-k="first">What changed?</h2><p data-k="result">In the float model, cropping the amount raised the pair score from 15 to 23 of 24. It added only one correct single choice. Changing to quantized weights flipped 5 of the 24 cropped pair results.</p></article>
+  <article><h2 data-k="second">Block the print</h2><p data-k="check">In a follow-up, I blanked the same area of the standardized input tensor on each label crop. Correct ordering fell to 13 of 24 with float weights and 10 with quantized weights. The block also covers nearby detail.</p></article>
+  <article><h2 data-k="third">A limit on use</h2><p data-k="caution">The model chose between two phrases. A retail listing needs the exact text. Test a text reader against manually checked photos from unseen brands before trusting a match to approve a listing.</p></article>
+</section>
+<section class="repro">
+  <div>
+    <h2 data-k="files">Recount the scores</h2>
+    <p data-k="blurb">Includes all 48 inputs, raw similarities, paired differences, prompts, Python scripts and a second calculation in SQLite. Recount offline with the standard library.</p>
+    <a class="download" href="label-test.zip" download><span data-k="zip">Get data and code</span> <span>ZIP · 2.3 MB ↓</span></a>
+  </div>
+  <div class="folds">
+    <details><summary data-k="details">Inputs and scoring rules</summary><p data-k="inputs">Blender Cycles produced separate renders. A finish change alters colour, roughness and reflectance. Noise, compression or reflections may differ outside the target. Crops use fixed rectangles in a 768 × 768 image. Only the region before resizing is displayed above. Each model received one normalized 224 × 224 RGB input at a time.</p><p data-k="scoring">Cosine similarities use CLIP ViT-B/32. Exact equalities on a single image and absolute pair gaps at or below 0.000001 each earn half. Both model runs reproduced all recorded scores to 12 decimal places in reverse order on the same computer.</p></details>
+    <details><summary data-k="phrases">Four fixed prompts</summary><ul id="prompts" lang="en"></ul></details>
+    <details><summary data-k="limits">Limits and sources</summary><p data-k="scope">The views share one design and are not independent products. These counts describe a single synthetic example. I used AI assistance to build the Blender scene and analysis scripts. The scores come from local ONNX Runtime inference.</p><p><a href="https://github.com/openai/CLIP/blob/main/model-card.md" lang="en">OpenAI CLIP</a> &nbsp;·&nbsp; <a href="https://huggingface.co/Xenova/clip-vit-base-patch32/tree/6b7c523703ae26e39be4b03774966f8571c7f523" lang="en">Xenova ONNX</a></p></details>
+  </div>
+</section>
+</main>
+<footer class="wrap"><span>Yiping Su · 2026</span><a href="#experiment" data-k="back">Back to comparison ↑</a></footer>
+</body></html>
