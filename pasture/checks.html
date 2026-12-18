@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en-CA"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#f8f5ee">
+<meta name="robots" content="noindex, nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'; font-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'none'">
+<title>A WordPress migration study | Yiping Su</title>
+<meta name="description" content="Six pages, thirty-seven local requests and three browser runs.">
+<link rel="canonical" href="https://muguett-dby.github.io/bellfall-reel/pasture/checks.html">
+<link rel="icon" href="post.svg">
+<meta property="og:title" content="A WordPress migration study | Yiping Su">
+<meta property="og:image" content="https://muguett-dby.github.io/bellfall-reel/pasture/picket.webp">
+<link rel="preload" href="besley.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="notes">
+<div class="notice"><div class="page"><span>Field notes by Yiping Su</span><a href="index.html">Open the sample ↗</a></div></div>
+<main class="page report">
+<section class="about-grid">
+ <div><p class="tag">WordPress / PHP</p>
+ <h1>Does the request survive a redesign?</h1></div>
+ <div><p>Open <a href="orchard-road.html">Orchard Road</a>, switch from privacy panels to pickets, then start a request. Both the neighbourhood and the new style should already be there.</p>
+ <p>This public version is a static export. It previews your choices in the browser. I tested the actual form separately in a private WordPress installation.</p></div>
+</section>
+<section class="section">
+ <h2>Six pages carried over</h2>
+ <p>The same six WordPress pages ran first with Twenty Twenty-Five, then with my Pasture theme. Each title, description, canonical URL and HTTP status matched. This checks continuity on a sample site. It does not predict search rankings.</p>
+ <div class="table" role="region" aria-label="Page comparison" tabindex="0">
+ <table><thead><tr><th scope="col">Local page</th><th scope="col">Title before site name</th><th scope="col">HTTP</th><th scope="col">Result</th></tr></thead><tbody><tr><th scope="row"><a href="index.html">/</a></th><td>Picket &amp; privacy fencing</td><td>200</td><td>Matched</td></tr><tr><th scope="row"><a href="maple-bay.html">/maple-bay/</a></th><td>Vinyl fences in Maple Bay</td><td>200</td><td>Matched</td></tr><tr><th scope="row"><a href="orchard-road.html">/orchard-road/</a></th><td>Privacy fences on Orchard Road</td><td>200</td><td>Matched</td></tr><tr><th scope="row"><a href="garden-gates.html">/garden-gates/</a></th><td>Walk gates &amp; hardware</td><td>200</td><td>Matched</td></tr><tr><th scope="row"><a href="porch-project.html">/porch-project/</a></th><td>Front walk project study</td><td>200</td><td>Matched</td></tr><tr><th scope="row"><a href="request.html">/request/</a></th><td>Sample estimate request</td><td>200</td><td>Matched</td></tr></tbody></table>
+ </div>
+ <p>The old path <code>/quote-me/</code> and its spelling without the final slash each returned one 301 to <code>/request/</code>. The area, panel and gate choices survived. An unknown path returned 404.</p>
+</section>
+<section class="section">
+ <h2>Thirty-seven form submissions</h2>
+ <p>A visitor can tap twice when reception is poor. I replayed eight successful submissions with the same details. Each returned to its confirmation screen without adding a second message to the local inbox.</p>
+ <div class="flow">
+ <div><h3>11 accepted</h3><p>Eight combinations of neighbourhood, style and gate, plus both length limits and one successful retry.</p></div>
+ <div><h3>8 repeat taps</h3><p>The same request ID and selections produced no extra message. A changed replay returned a conflict.</p></div>
+ <div><h3>18 held back</h3><p>Fourteen field errors, one changed replay, two missing form values used for verification and one simulated inbox failure.</p></div>
+ </div>
+ <p>The inbox failure returned HTTP 503. All choices remained in the form and the same request worked on retry. The local mail sink intercepted the WordPress mail call. Deliverability to an external inbox was outside this test.</p>
+ <details><summary>View the PHP field checks</summary><pre tabindex="0" aria-label="PHP validation function"><code>function pf_quote_shape(array $raw, bool $strict=false): array {
+ $state=[&#x27;area&#x27;=&gt;&#x27;&#x27;,&#x27;style&#x27;=&gt;&#x27;picket&#x27;,&#x27;gate&#x27;=&gt;&#x27;yes&#x27;,&#x27;length&#x27;=&gt;&#x27;54&#x27;];
+ $errors=[];
+ foreach(pf_values() as $key=&gt;$labels){
+  $value=$raw[$key]??null;
+  if(is_string($value)&amp;&amp;isset($labels[$value]))$state[$key]=$value;
+  elseif($strict){$errors[$key]=[&#x27;area&#x27;=&gt;&#x27;Choose a neighbourhood.&#x27;,&#x27;style&#x27;=&gt;&#x27;Choose a fence style.&#x27;,&#x27;gate&#x27;=&gt;&#x27;Choose whether to include a gate.&#x27;][$key];}
+ }
+ $size=$raw[&#x27;length&#x27;]??null;
+ if(is_string($size)&amp;&amp;preg_match(&#x27;/^[1-9][0-9]{0,2}$/D&#x27;,$size)&amp;&amp;(int)$size&gt;=8&amp;&amp;(int)$size&lt;=600)$state[&#x27;length&#x27;]=$size;
+ elseif($strict){
+  $state[&#x27;length&#x27;]=is_string($size)&amp;&amp;strlen($size)&lt;8?sanitize_text_field($size):&#x27;&#x27;;
+  $errors[&#x27;length&#x27;]=&#x27;Enter 8 to 600 feet in whole numbers.&#x27;;
+ }
+ return [$state,$errors];
+}</code></pre></details>
+</section>
+<section class="section">
+ <h2>Three browser runs</h2>
+ <p>Chrome, Firefox and Playwright WebKit each ran a separate local test. Start in Orchard Road, change to pickets, set 72 feet and remove the gate. Submit, refresh the preview, then edit. Each pass created one local message and preserved all four values. The browser tests are separate from the 37 direct requests above.</p>
+ <p>WordPress 7.2, PHP 8.4.29 and MariaDB 11.4.14 ran on a private Windows test instance. This is an independent portfolio exercise. I used Codex to build the theme and form, script four Blender views and run the checks.</p>
+ <a href="results.json" class="main-cta" download>Get the test log <span aria-hidden="true">↓</span></a>
+</section></main>
+<footer class="page"><p>Pasture Fence Works · Sample data only</p><div><a href="index.html">Back to the yard</a><a href="OFL.txt">Font licences</a></div></footer>
+</body>
+</html>

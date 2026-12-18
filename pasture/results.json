@@ -1,0 +1,322 @@
+{
+  "baseline": {
+    "theme": "Twenty Twenty-Five",
+    "rows": [
+      {
+        "url": "/",
+        "status": 200,
+        "title": "Picket & privacy fencing | Pasture Fence Works",
+        "canonical": "/",
+        "description": "Compare a picket fence with solid vinyl panels and plan a walk gate."
+      },
+      {
+        "url": "/maple-bay/",
+        "status": 200,
+        "title": "Vinyl fences in Maple Bay | Pasture Fence Works",
+        "canonical": "/maple-bay/",
+        "description": "Explore a front path with white pickets, a single hinged gate and a clear view of the porch in Maple Bay."
+      },
+      {
+        "url": "/orchard-road/",
+        "status": 200,
+        "title": "Privacy fences on Orchard Road | Pasture Fence Works",
+        "canonical": "/orchard-road/",
+        "description": "Compare solid vinyl and picket panels for a garden or side path on Orchard Road."
+      },
+      {
+        "url": "/garden-gates/",
+        "status": 200,
+        "title": "Walk gates & hardware | Pasture Fence Works",
+        "canonical": "/garden-gates/",
+        "description": "Inspect a close view of walk gate hardware and compare it with a full panel from the street."
+      },
+      {
+        "url": "/porch-project/",
+        "status": 200,
+        "title": "Front walk project study | Pasture Fence Works",
+        "canonical": "/porch-project/",
+        "description": "A residential concept with an open picket run and a taller solid-panel option, seen from the same spot."
+      },
+      {
+        "url": "/request/",
+        "status": 200,
+        "title": "Sample estimate request | Pasture Fence Works",
+        "canonical": "/request/",
+        "description": "Review a sample fence request with its area, panel style and walk gate."
+      }
+    ]
+  },
+  "routes": {
+    "source": "Twenty Twenty-Five",
+    "theme": "Pasture",
+    "matches": [
+      {
+        "url": "/",
+        "status": 200,
+        "title": "Picket & privacy fencing | Pasture Fence Works",
+        "canonical": "/",
+        "description": "Compare a picket fence with solid vinyl panels and plan a walk gate."
+      },
+      {
+        "url": "/maple-bay/",
+        "status": 200,
+        "title": "Vinyl fences in Maple Bay | Pasture Fence Works",
+        "canonical": "/maple-bay/",
+        "description": "Explore a front path with white pickets, a single hinged gate and a clear view of the porch in Maple Bay."
+      },
+      {
+        "url": "/orchard-road/",
+        "status": 200,
+        "title": "Privacy fences on Orchard Road | Pasture Fence Works",
+        "canonical": "/orchard-road/",
+        "description": "Compare solid vinyl and picket panels for a garden or side path on Orchard Road."
+      },
+      {
+        "url": "/garden-gates/",
+        "status": 200,
+        "title": "Walk gates & hardware | Pasture Fence Works",
+        "canonical": "/garden-gates/",
+        "description": "Inspect a close view of walk gate hardware and compare it with a full panel from the street."
+      },
+      {
+        "url": "/porch-project/",
+        "status": 200,
+        "title": "Front walk project study | Pasture Fence Works",
+        "canonical": "/porch-project/",
+        "description": "A residential concept with an open picket run and a taller solid-panel option, seen from the same spot."
+      },
+      {
+        "url": "/request/",
+        "status": 200,
+        "title": "Sample estimate request | Pasture Fence Works",
+        "canonical": "/request/",
+        "description": "Review a sample fence request with its area, panel style and walk gate."
+      }
+    ],
+    "redirects": [
+      "/quote-me/",
+      "/quote-me"
+    ],
+    "unknown": 404
+  },
+  "form-tests": {
+    "local_only": true,
+    "accepted": 11,
+    "checks": [
+      {
+        "check": "maple-bay picket yes",
+        "status": 303,
+        "new_local_messages": 1
+      },
+      {
+        "check": "repeat maple-bay picket yes",
+        "status": 303,
+        "new_local_messages": 0
+      },
+      {
+        "check": "maple-bay picket no",
+        "status": 303,
+        "new_local_messages": 1
+      },
+      {
+        "check": "repeat maple-bay picket no",
+        "status": 303,
+        "new_local_messages": 0
+      },
+      {
+        "check": "maple-bay privacy yes",
+        "status": 303,
+        "new_local_messages": 1
+      },
+      {
+        "check": "repeat maple-bay privacy yes",
+        "status": 303,
+        "new_local_messages": 0
+      },
+      {
+        "check": "maple-bay privacy no",
+        "status": 303,
+        "new_local_messages": 1
+      },
+      {
+        "check": "repeat maple-bay privacy no",
+        "status": 303,
+        "new_local_messages": 0
+      },
+      {
+        "check": "orchard-road picket yes",
+        "status": 303,
+        "new_local_messages": 1
+      },
+      {
+        "check": "repeat orchard-road picket yes",
+        "status": 303,
+        "new_local_messages": 0
+      },
+      {
+        "check": "orchard-road picket no",
+        "status": 303,
+        "new_local_messages": 1
+      },
+      {
+        "check": "repeat orchard-road picket no",
+        "status": 303,
+        "new_local_messages": 0
+      },
+      {
+        "check": "orchard-road privacy yes",
+        "status": 303,
+        "new_local_messages": 1
+      },
+      {
+        "check": "repeat orchard-road privacy yes",
+        "status": 303,
+        "new_local_messages": 0
+      },
+      {
+        "check": "orchard-road privacy no",
+        "status": 303,
+        "new_local_messages": 1
+      },
+      {
+        "check": "repeat orchard-road privacy no",
+        "status": 303,
+        "new_local_messages": 0
+      },
+      {
+        "check": "changed repeat",
+        "status": 409,
+        "new_local_messages": 0
+      },
+      {
+        "check": "boundary 8",
+        "status": 303,
+        "new_local_messages": 1
+      },
+      {
+        "check": "boundary 600",
+        "status": 303,
+        "new_local_messages": 1
+      },
+      {
+        "check": "bad area (empty)",
+        "status": 422,
+        "new_local_messages": 0
+      },
+      {
+        "check": "bad area elsewhere",
+        "status": 422,
+        "new_local_messages": 0
+      },
+      {
+        "check": "bad style other",
+        "status": 422,
+        "new_local_messages": 0
+      },
+      {
+        "check": "bad style (empty)",
+        "status": 422,
+        "new_local_messages": 0
+      },
+      {
+        "check": "bad gate (empty)",
+        "status": 422,
+        "new_local_messages": 0
+      },
+      {
+        "check": "bad gate Y",
+        "status": 422,
+        "new_local_messages": 0
+      },
+      {
+        "check": "bad length (empty)",
+        "status": 422,
+        "new_local_messages": 0
+      },
+      {
+        "check": "bad length 7",
+        "status": 422,
+        "new_local_messages": 0
+      },
+      {
+        "check": "bad length 601",
+        "status": 422,
+        "new_local_messages": 0
+      },
+      {
+        "check": "bad length 4.5",
+        "status": 422,
+        "new_local_messages": 0
+      },
+      {
+        "check": "bad length 1e2",
+        "status": 422,
+        "new_local_messages": 0
+      },
+      {
+        "check": "bad length -4",
+        "status": 422,
+        "new_local_messages": 0
+      },
+      {
+        "check": "bad length 3O",
+        "status": 422,
+        "new_local_messages": 0
+      },
+      {
+        "check": "bad length 00065",
+        "status": 422,
+        "new_local_messages": 0
+      },
+      {
+        "check": "missing form proof",
+        "status": 403,
+        "new_local_messages": 0
+      },
+      {
+        "check": "missing request ID",
+        "status": 403,
+        "new_local_messages": 0
+      },
+      {
+        "check": "local inbox unavailable",
+        "status": 503,
+        "new_local_messages": 0
+      },
+      {
+        "check": "recover from local inbox outage",
+        "status": 303,
+        "new_local_messages": 1
+      }
+    ]
+  },
+  "browsers-wp": {
+    "errors": [],
+    "flows": [
+      {
+        "browser": "chromium",
+        "width": 1320,
+        "start": "Orchard Road",
+        "change": "Privacy to pickets",
+        "result": "Orchard Road / Open pickets / 72 ft / No gate",
+        "added": 1
+      },
+      {
+        "browser": "firefox",
+        "width": 360,
+        "start": "Orchard Road",
+        "change": "Privacy to pickets",
+        "result": "Orchard Road / Open pickets / 72 ft / No gate",
+        "added": 1
+      },
+      {
+        "browser": "webkit",
+        "width": 1320,
+        "start": "Orchard Road",
+        "change": "Privacy to pickets",
+        "result": "Orchard Road / Open pickets / 72 ft / No gate",
+        "added": 1
+      }
+    ]
+  }
+}
