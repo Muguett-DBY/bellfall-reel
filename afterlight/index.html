@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#11101a">
+<title>Afterlight · A 34-second animated short by Yiping Su</title>
+<meta name="description" content="A meteor flashes above an observatory. Pip hears only a ticking clock. An independent 3D animation by Yiping Su.">
+<meta property="og:type" content="video.other">
+<meta property="og:url" content="https://muguett-dby.github.io/bellfall-reel/afterlight/">
+<meta property="og:title" content="Afterlight | Yiping Su">
+<meta property="og:description" content="Where’s the boom? A short film about a very patient cat.">
+<meta property="og:image" content="https://muguett-dby.github.io/bellfall-reel/afterlight/Pip.jpg">
+<link rel="icon" href="spark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="screen.css">
+</head>
+<body>
+<main>
+ <article aria-label="Afterlight animated short">
+  <header>
+   <p class="by"><img src="spark.svg" alt="" width="24" height="24"> Yiping Su</p>
+   <h1>Afterlight</h1>
+   <p class="dek">A meteor lights up the window. All Pip can hear is the clock.</p>
+  </header>
+  <figure>
+   <div class="projection">
+    <video width="720" height="1280" poster="Pip.jpg" controls playsinline preload="metadata" aria-label="Play Afterlight, a 34-second short" aria-describedby="sound">
+     <source src="Afterlight.mp4" type="video/mp4">
+     <track src="Afterlight.en.vtt" kind="captions" srclang="en" label="English">
+     <a href="Afterlight.mp4">Open the film</a>
+    </video>
+    <button type="button" aria-label="Play Afterlight with sound" hidden><svg aria-hidden="true" viewBox="0 0 26 30"><path d="M2 3Q2 0 5 2L25 14Q27 15 25 16L5 28Q2 30 2 27Z"/></svg></button>
+   </div>
+   <figcaption><span id="sound">00:34 &nbsp; · &nbsp; Music &amp; effects</span> <a href="Afterlight.mp4">Open MP4 <span aria-hidden="true">↗</span></a></figcaption>
+  </figure>
+  <section aria-label="Film notes">
+   <div class="ruler" aria-hidden="true"><i></i><i></i><i></i></div>
+   <p class="note">I tied the clock and the expanding wave to the same timer. The second hand has to go around twice before the glass can break.</p>
+   <p class="note">I built Pip and the observatory in Blender and wrote the score and sound effects in Python. I used Codex to help write and test the code.</p>
+   <details>
+    <summary>The science</summary>
+    <p>In this fictional scene a meteor bursts 40&nbsp;km from Pip. Light covers that distance in about 0.13 milliseconds. At roughly 20&nbsp;km a minute, sound takes about two minutes. Air temperature, wind and the strength of the shock can change the timing. The broken pane is an illustration of a strong pressure wave.</p>
+    <p><a href="https://www.amsmeteors.org/fireballs/faqf/" rel="noreferrer">American Meteor Society</a><br><a href="https://www.nasa.gov/solar-system/five-years-after-the-chelyabinsk-meteor-nasa-leads-efforts-in-planetary-defense/" rel="noreferrer">NASA on the Chelyabinsk airburst</a></p>
+   </details>
+   <details>
+    <summary>Read the film</summary>
+    <p>A streak of white fire crosses a mountain sky. A flare fills the window. Pip, a copper-spotted cat, squeezes his eyes shut, then looks at the ticking alarm clock. Where’s the boom?</p>
+    <p>The meteor burst 40 km away. On a star chart, light races along a line to the observatory in about 0.13 milliseconds. A circle of sound travels at about 20 km a minute. The clock speeds up. One minute in, there are still 20 km to go.</p>
+    <p>Two minutes after the flash, the wave reaches the observatory. A boom shakes the room. A window shatters. Papers fly and Pip ducks. When he peeks up, the clock is still ticking.</p>
+   </details>
+   <small>Independent animation &nbsp; · &nbsp; © 2026 Yiping Su</small>
+  </section>
+ </article>
+</main>
+<script>
+const v=document.querySelector('video'), b=document.querySelector('button')
+function hide(){b.hidden=true;v.controls=true}
+v.controls=false
+b.hidden=false
+v.addEventListener('click',()=>{if(!v.controls)b.click()})
+b.addEventListener('click',async()=>{
+ hide()
+ try {await v.play();v.focus({preventScroll:true})}
+ catch {v.controls=true}
+})
+v.addEventListener('play',hide)
+v.addEventListener('ended',()=>{v.controls=false;b.hidden=false})
+v.addEventListener('error',hide)
+v.addEventListener('seeked',()=>{if(!v.ended)hide()})
+</script>
+</body>
+</html>
