@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="Guide Nell across Bell Quay in a playable 400 × 224 pixel harbour. Explore the layers, tiles and sprite sheets, or watch the Godot capture. An independent study by Yiping Su.">
+<meta name="theme-color" content="#201b31">
+<title>Bell Quay · Yiping Su</title>
+<link rel="icon" href="gull.png">
+<link rel="stylesheet" href="quay.css">
+<script src="crossing.js" defer></script>
+<script src="quay.js" defer></script>
+</head>
+<body data-view="play">
+<a class="skip" href="#screen" data-t="skip">Go to game</a>
+<header class="wrap mast">
+  <a class="by" href="../work/" id="author"><img src="gull.png" width="45" height="45" alt=""><b>Yiping Su</b><span data-t="work">Work</span><svg viewBox="0 0 12 12" class="ico" aria-hidden="true"><path d="M2 10l8-8M3 2h7v7"/></svg></a>
+  <div class="tools">
+    <button id="motion" data-t="pause" aria-pressed="false">Pause</button>
+    <button id="language" lang="zh-CN">中文</button>
+  </div>
+</header>
+<main class="wrap">
+  <div class="nameplate">
+   <h1 data-t="title">Bell Quay</h1>
+   <div class="tabs" role="group" aria-label="View" data-label="views">
+    <button data-view="play" id="play" aria-pressed="true" data-t="play">Play</button>
+    <button data-view="layers" id="layers" aria-pressed="false" data-t="layers">Layers</button>
+    <button data-view="motion" id="film" aria-pressed="false" data-t="film">Godot film</button>
+   </div>
+  </div>
+  <div class="case">
+   <section class="port" aria-label="Bell Quay" data-label="title">
+    <div class="rim">
+     <div class="frame">
+      <canvas tabindex="0" aria-describedby="how" aria-label="Nell at the quay" data-label="stage" width="400" height="224" id="screen"></canvas>
+      <img src="post.png" width="400" height="224" id="fallback" alt="A gull at sunset and a ship anchored off the harbour.">
+      <video hidden controls playsinline preload="none" width="1200" height="672" id="movie" poster="post.png" aria-label="Bell Quay in Godot" data-label="video">
+        <source src="crossing.mp4" type="video/mp4"><track kind="captions" srclang="en" label="English" src="bell.vtt">
+      </video>
+     </div>
+    </div>
+    <div class="keel">
+      <span class="caption" id="caption" data-t="caption">400 × 224 · Browser edition</span>
+      <a href="crossing.mp4" id="mp4" hidden data-t="movieLink">Open film</a>
+      <button id="reset" data-t="reset">Restart</button>
+    </div>
+   </section>
+   <aside class="paper">
+    <section id="gameInfo" aria-labelledby="call">
+     <div class="counter" id="order"><span data-t="order">Evening mail</span><strong id="score">0 / 3</strong></div>
+     <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
+     <h2 id="call" data-t="objective">Catch the last ferry.</h2>
+     <p id="how" data-t="how">Pick up all three letters, then reach the bell. Jump from the edge of each pier.</p>
+     <div class="keys" role="group" aria-label="Game controls" data-label="controls">
+      <button id="left" aria-label="Move left" data-label="left">←</button>
+      <button id="right" aria-label="Move right" data-label="right">→</button>
+      <button id="jump" data-t="jump">Jump</button>
+     </div>
+     <div id="keyboard" data-t="keyboard">Arrow keys to move · Space to jump</div>
+     <button id="demo" class="link" data-t="demo">Show me the route</button>
+     <div id="reader" class="sr" aria-live="polite" aria-atomic="true"></div>
+    </section>
+    <section id="layerInfo" hidden>
+     <div class="counter"><span data-t="depth">Scene depth</span><strong id="depth">6 / 6</strong></div>
+     <h2 data-t="cut">From sky to stone</h2>
+     <p data-t="cutText">Choose a layer to see what it adds.</p>
+     <div id="planes" class="planes" role="group" aria-label="Visible layers" data-label="planes">
+      <button aria-pressed="false" data-t="sky">Sunset</button><button aria-pressed="false" data-t="sea">Tide</button>
+      <button aria-pressed="false" data-t="town">Hillside</button><button aria-pressed="false" data-t="packet">Sails</button>
+      <button aria-pressed="false" data-t="pier">Piers</button><button aria-pressed="true" data-t="company">Cast</button>
+     </div>
+     <button class="link" id="solo" aria-pressed="false" data-t="isolate">Isolate this layer</button>
+    </section>
+    <section id="filmInfo" hidden>
+     <div class="counter"><span>Godot 4.7</span><strong>6.4 s</strong></div>
+     <h2 data-t="ingame">The crossing</h2>
+     <p data-t="take">Nell gathers the three letters and rings the bell. This take uses the same movement inputs as the browser demo.</p>
+     <p data-t="movieNotes">A 400 × 224 viewport, enlarged three times. Original music and bell tones added after capture.</p>
+     <a class="link" href="notes.txt" data-t="tech">Read the test notes</a>
+    </section>
+   </aside>
+  </div>
+  <section class="sheets" aria-labelledby="details">
+   <div class="subhead">
+    <h2 id="details" data-t="sheets">Sprite drawer</h2>
+    <div class="tabs small" role="group" aria-label="Sprite sheets" data-label="sheets">
+      <button aria-pressed="true" data-sheet="nell" data-t="nell">Nell</button>
+      <button aria-pressed="false" data-sheet="crab" data-t="crab">Crab</button>
+      <button aria-pressed="false" data-sheet="chime" data-t="bell">Bell</button>
+      <button aria-pressed="false" data-sheet="tiles" data-t="tiles">Tiles</button>
+    </div>
+   </div>
+   <div class="inspect">
+    <div class="spritebox"><canvas id="enlarge" width="64" height="64" aria-label="Enlarged sprite" data-label="zoom"></canvas></div>
+    <div class="strip">
+     <div class="stripline"><h3 id="description">Nell</h3><span id="spec">32 × 32</span></div>
+     <div id="clips" class="clips" role="group" aria-label="Action" data-label="clips">
+      <button aria-pressed="true" data-t="idle">Idle</button><button aria-pressed="false" data-t="run">Run</button>
+      <button aria-pressed="false" data-t="leap">Jump</button><button aria-pressed="false" data-t="wave">Wave</button>
+     </div>
+     <div id="frames" role="group" class="cells" aria-label="Animation frames" data-label="cells"></div>
+     <div class="stripline footline"><span class="caption" id="animCaption"></span><button id="animate" class="link" data-t="hold">Hold frame</button></div>
+    </div>
+   </div>
+  </section>
+  <details>
+   <summary data-t="credits">Making Bell Quay</summary>
+   <div class="credits">
+    <p data-t="process">I started with Nell’s feet. Keeping both soles on the last pixel of the cell made the landing readable. The posts, stone edges and crates fit a second grid at half that size.</p>
+    <p data-t="specs">The Godot scene uses a TileMapLayer and eight animation clips. A separate Canvas version plays here. Its movement, inventory and poses matched Godot at all 384 ticks on the demo route.</p>
+    <p data-t="ai">An independent study by Yiping Su. All art was drawn with code for this scene. Codex assisted with the artwork, music, game logic and tests.</p>
+   </div>
+   <a href="notes.txt" data-t="tech">Read the test notes</a>　<a href="fonts.txt" data-t="fonts">Font licences</a>
+  </details>
+  <noscript>JavaScript is required for play. <a href="crossing.mp4">Watch the Godot capture</a>.</noscript>
+</main>
+<footer class="wrap"><span>© 2026 Yiping Su</span><a href="../work/" id="portfolio" data-t="index">More work ↗</a></footer>
+</body>
+</html>

@@ -1,0 +1,52 @@
+BELL QUAY
+Yiping Su   /   December 2026
+
+Play
+----
+Move with the arrow keys or A and D. Jump with Space, W or the up arrow.
+Touch controls allow movement and jumping together. If you miss a pier,
+the gull returns to shore with the letters she has already collected.
+Walk under the bell with all three letters to finish.
+
+Use Show me the route for an input replay. Choose Your turn to try it.
+R restarts the game and P pauses the animation. With reduced motion enabled
+the scene starts still. Press Resume or move to start.
+
+Art
+---
+Everything sits on a 400 by 224 canvas. The map has 53 placed cells from
+a 16 by 16 atlas. There are 24 cells in the atlas, including props. The
+last row contains a crate, a barrel, a bollard, a sign, a lamp, rope,
+a fruit box and a postbox.
+
+Nell's 32 by 32 cells share a foot anchor at (16, 32). Her sheet contains
+four eight-frame actions. The other four clips are a bell, a shore crab,
+a tern and a letter. All eight clips have been sliced into AtlasTexture
+frames in Godot 4.7.2. The scene uses a TileMapLayer and AnimatedSprite2D.
+
+In the layer view, select Sails to see the packet arrive over the far bank.
+Isolate one layer to inspect its edges on the checkerboard. The town and
+ship shift by different distances as Nell walks across the quay.
+
+Checks
+------
+The film is a Godot viewport capture with original music added afterwards.
+192 frames at 30 fps. The picture was enlarged by a factor of three with
+nearest-neighbour sampling. The browser game uses a separate Canvas
+renderer and the same artwork.
+
+The walk in the film is driven by directional and jump inputs at 60 Hz.
+The game collects letters at ticks 69, 129 and 200, then reaches the bell
+at tick 261. In the test run all 384 browser simulation states matched the
+Godot reference for position, vertical speed, landing, delivery flags,
+fall count, finish state and animation cell. This is a logic comparison.
+The two renderers may differ by a pixel at some fractional positions.
+
+Another test varied each of three jumps by up to six ticks while moving
+right continuously. Of the 2,197 timing combinations, 1,482 reached the
+bell with all three letters and no fall. This measures timing tolerance.
+It does not measure how often players will finish.
+
+Independent project. Codex assisted with the original pixel drawing code,
+music, animation, gameplay and checks. No client art or third-party
+game sprites. The preview does not grant reuse rights.
