@@ -1,0 +1,49 @@
+FROST QUAY    /    Digital study by Yiping Su    /    December 2026
+
+The two timber quays, transfer table, snow and wear are part of the mat.
+The sample walls, route and sight lines belong to the interactive viewer.
+The surface is flat. The centre of the turntable is at (30, 22) inches
+from the upper left of the trimmed print. The drawing is an independent
+portfolio sample with no affiliation to a game publisher or print shop.
+
+DIMENSIONS
+
+Full artwork   63 × 47 in   18,900 × 14,100 px    300 ppi   TIFF   sRGB
+Trimmed mat    60 × 44 in    9,000 ×  6,600 px    150 ppi   JPG    sRGB
+With bleed     63 × 47 in    9,450 ×  7,050 px    150 ppi   JPG    sRGB
+
+The working master extends 450 pixels past every trim edge. All numbered
+areas have more than 2 inches of clearance from the trim. After decoding
+the TIFF, the RGB data matched the source raster byte for byte. The web
+preview and three details are compressed and watermarked. The master is
+held privately. No physical sample or production colour match is claimed.
+
+MOVEMENT
+
+Place the marker at the middle north start (30, 5). Bay 07 is 17 inches
+away. Two barriers span the range from y=11.8 to 13 with a gap from
+x=29.28 to 30.72. A 32 mm base fits the 36.576 mm opening. A 40 mm
+base stays outside and goes around the east end, walking 21.4495 inches
+in this model. The wide layout lets both travel straight.
+
+The viewer expands each wall by half of the chosen diameter along both
+axes. A visibility graph of available corners and Dijkstra's algorithm
+give the shortest route under that square clearance rule. A circular base
+might save a little distance at a corner. Sight lines run from the point
+at the centre of the base to nine samples on the opposite reference
+line. Touching a wall interrupts a ray. Heights, cover bonuses, movement
+costs and particular game rules are outside the model.
+
+CHECKS
+
+Both wall plans repeat under 180 degree rotation. The printed art varies
+across the yard. The validation set covered 768 starting cases across
+three layouts, including an empty control, and two base diameters.
+A separate check used GEOS through Shapely and NetworkX to compare
+3,840 routes and 6,912 line tests. All matched within tolerance.
+A count of nine rays describes those sample points only. It cannot
+establish competitive balance. There has been no tabletop playtest.
+
+The surface is a seeded Rust and Canvas drawing. The viewer runs locally
+in JavaScript without an account, analytics, external assets or a server.
+Codex assisted with design, code and verification.

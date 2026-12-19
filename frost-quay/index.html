@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Move a base across an industrial rail yard. Check a 36.6 mm gate, compare sight lines or inspect the original artwork for a 60 by 44 inch tabletop mat.">
+<meta name="theme-color" content="#edeae1">
+<title>Frost Quay · A playable surface study by Yiping Su</title>
+<link rel="icon" href="stamp.svg">
+<link rel="stylesheet" href="type.css">
+<script defer src="yards.js"></script>
+<script defer src="show.js"></script>
+</head>
+<body>
+<header>
+  <div class="identity"><img src="stamp.svg" width="29" height="29" alt=""><span>Yiping Su</span><span class="slash">/</span><span data-i="studio">Tabletop design</span></div>
+  <nav aria-label="More work"><a class="external" href="https://muguett-dby.github.io/bellfall-reel/lock-house/" data-i="mill">Water mill ↗</a><a id="language" href="?lang=zh" lang="zh">中文</a></nav>
+</header>
+<main>
+ <div class="heading">
+  <h1>Frost Quay</h1>
+  <div class="intro"><p data-i="intro">A wintry rail yard for the tabletop. Move the marker, switch bases and see who can get through the gate.</p></div>
+  <div class="stamp"><strong>60 <i>×</i> 44<span>″</span></strong><span data-i="surface">Mat study &nbsp; / &nbsp; 01</span></div>
+ </div>
+ <div class="work">
+   <section class="stage" aria-labelledby="board-title">
+    <div class="topline">
+     <h2 id="board-title" class="sr" data-i="tool">Interactive layout</h2>
+     <div class="modes" role="group" aria-label="View" data-a="view">
+      <button data-m="plan" aria-pressed="true" data-i="plan">Layout</button>
+      <button data-m="art" aria-pressed="false" data-i="art">Mat only</button>
+      <button data-m="cut" aria-pressed="false" data-i="cut">Trim guide</button>
+     </div>
+     <button class="mag" id="detail"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M13 13 L18 18 M5 8 H11 M8 5 V11"/></svg><span data-i="detail">Details</span></button>
+    </div>
+    <div class="mount">
+     <div class="frame" id="frame">
+      <img id="mat" src="quay.webp" width="1800" height="1320" alt="Top view of a snowy turntable, twin rails, numbered loading bays and timber quays." data-alt="ground" draggable="false" fetchpriority="high">
+      <svg id="map" viewBox="0 0 1200 880" preserveAspectRatio="xMidYMid meet" aria-hidden="true"></svg>
+      <div id="trimbox" hidden><img src="trim.webp" alt="Bleed edge with the trim line and inset for lettering." data-alt="bleed" width="1008" height="752"><svg viewBox="0 0 1008 752" aria-hidden="true"><rect x="12" y="12" width="984" height="728" stroke="#151519" stroke-opacity=".5" stroke-width="24" fill="none"/><rect x="24" y="24" width="960" height="704" stroke="#fff3bf" stroke-width="3" fill="none"/><rect x="56" y="56" width="896" height="640" stroke="#ffa479" stroke-width="3" stroke-dasharray="12 8" fill="none"/></svg></div>
+      <div id="touch" role="group" tabindex="0" aria-describedby="help" aria-label="Move starting base" data-a="control"></div>
+     </div>
+     <div class="key" id="key" aria-live="off"></div>
+    </div>
+    <p id="help" class="help"></p>
+   </section>
+   <aside aria-label="Layout settings" data-a="panel">
+    <div class="stack" id="planPanel">
+     <div class="kicker"><span data-i="move">Path to bay</span><button id="reset" data-i="reset">Reset ↺</button></div>
+     <div class="result"><output id="distance" aria-live="polite"></output><span id="targetName"></span></div>
+     <div class="ledger"><span id="extra"></span><span id="visible"></span></div>
+     <div class="rack">
+      <fieldset><legend data-i="foot">Base diameter</legend><div class="pair"><button data-b="32">32 mm</button><button data-b="40">40 mm</button></div></fieldset>
+      <fieldset><legend data-i="config">Goods gate</legend><div class="pair"><button data-c="yard" data-i="tight">Narrow</button><button data-c="open" data-i="wide">Wide</button><button data-c="clear" data-i="none">No walls</button></div></fieldset>
+      <fieldset><legend data-i="target">Destination</legend><div class="pair" id="dest"></div></fieldset>
+      <fieldset><legend data-i="start">Starting point</legend><div class="pair"><button data-g="0" data-i="left">West</button><button data-g="1" data-i="middle">Middle</button><button data-g="2" data-i="right">East</button><button id="mirror" data-i="flip">Mirror</button></div></fieldset>
+      <div class="toggles"><label><input type="checkbox" id="sight" checked><span data-i="rays">Sight lines</span></label><label><input type="checkbox" id="grid"><span data-i="grid">Inch grid</span></label></div>
+     </div>
+     <div class="tip"><strong data-i="check">Try the 36.6 mm gate</strong><p data-i="hint">From the middle to 07, change the base from 40 to 32 mm. Watch the route straighten.</p></div>
+    </div>
+    <div id="artPanel" class="stack print" hidden>
+       <span class="folio" data-i="stock">Print file notes</span>
+       <h2 data-i="print">Room to trim</h2>
+       <p data-i="explain">The rails and snow run 1.5 inches past every edge. All bay numbers stay inside the two-inch safe area. Walls, distances and grid lines are separate.</p>
+       <dl><dt data-i="master">Master</dt><dd>18,900 × 14,100 px</dd><dt data-i="file">Artwork</dt><dd>TIFF &nbsp; 300 ppi &nbsp; sRGB</dd><dt data-i="cutfile">Trimmed JPG</dt><dd>9,000 × 6,600 px</dd><dt data-i="allfile">Bleed JPG</dt><dd>9,450 × 7,050 px</dd></dl>
+       <p data-i="printnote">Both 150 ppi JPG files are under 36 MB. This screen preview carries a watermark. A press proof and the printer’s colour profile are still needed.</p>
+       <button class="solid" id="study" data-i="explore">Inspect three crops</button>
+    </div>
+   </aside>
+ </div>
+ <section class="essay" aria-labelledby="notes">
+  <div><h2 id="notes" data-i="under">The gap in the wall</h2><p data-i="under1">At the north gate a 40 mm base can see straight through to the turntable. Getting there takes a 21.45 inch dogleg. A 32 mm base takes the 17 inch direct route. Moving two barriers opens the same line to both.</p></div>
+  <div><h3 data-i="model">How to read it</h3><p data-i="under2">The yellow line is the shortest route for a square enclosing the base. It allows a little extra room at corners. The nine rays test a single point against opaque walls in plan view. Both setups repeat under a half turn.</p></div>
+  <div><h3 data-i="built">How it was checked</h3><p data-i="under3">Rust and Canvas draw the surface. JavaScript measures the board. Shapely and NetworkX independently checked 3,840 routes and 6,912 rays. Codex assisted with design, code and testing. No physical playtest yet.</p></div>
+ </section>
+ <footer><span>Yiping Su &nbsp; / &nbsp; 2026</span><a href="screen.txt" data-i="files">Test notes ↗</a><a href="https://muguett-dby.github.io/bellfall-reel/tide-mill/" class="external" data-i="older">Tide Mill editor ↗</a></footer>
+</main>
+<dialog id="proof" aria-labelledby="focus">
+ <div class="bar"><h2 id="focus" data-i="crop">Print details</h2><button id="close" data-i="done" autofocus>Close ×</button></div>
+ <div class="contact"><img id="selected" width="1000" height="720" src="drive.webp" loading="lazy" alt="Close view of the riveted turntable." data-alt="drive"></div>
+ <div class="pair sample"><button data-p="drive" data-i="metal" aria-pressed="true">Rivets</button><button data-p="wharf" data-i="bay" aria-pressed="false">Stencil</button><button data-p="rope" data-i="rope" aria-pressed="false">Hawser</button></div>
+ <p data-i="source">Each crop covers 3⅓ × 2.4 inches of the 300 ppi artwork. WebP review copies at the original pixel count, scaled to fit this screen.</p>
+</dialog>
+</body>
+</html>
