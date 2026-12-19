@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The pin test · Yiping Su</title>
+<meta name="description" content="A reproducible Blender and JSCAD experiment. Fit six bracket models to silhouettes and test the exported geometry with pairs of gauges.">
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="bench.css">
+<script src="observations.js" defer></script><script src="bench.js" defer></script>
+</head>
+<body>
+<header class="wrap">
+  <div class="brand"><img src="mark.svg" width="26" height="26" alt="">Yiping Su</div>
+  <span class="index micro">3D / PIVOT</span>
+  <a id="lang" href="?lang=zh" lang="zh-Hans">中文</a>
+</header>
+<main class="wrap">
+  <div class="intro">
+    <h1 data-zh="销轴能穿过吗？">The pin test</h1>
+    <p data-zh="用三张正交轮廓图重建相机支架，再把大小两根虚拟销轴穿过导出的模型。试试不同直径的销轴。">I rebuilt a camera bracket from three silhouettes. Try a pair of virtual pins in the exported mesh to see which one fits.</p>
+  </div>
+  <div id="selector" role="group" aria-label="Bracket" data-label="支架型号"></div>
+  <section class="station" aria-labelledby="test">
+    <figure class="product">
+      <img id="photo" src="BR-47.webp" width="1408" height="1056" alt="Orange twin-lug camera bracket">
+      <figcaption class="micro"><b id="part">BR-47</b><span id="spec"></span></figcaption>
+    </figure>
+    <div class="gauge">
+      <div class="stationhead">
+        <h2 id="test" data-zh="试插销轴">Check the bore</h2>
+        <span class="micro">GLB</span>
+      </div>
+      <div class="diagram">
+        <svg id="pin" viewBox="0 0 360 135" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"></svg>
+      </div>
+      <div class="pins" role="group" aria-label="Choose pin diameter" data-label="选择销轴直径">
+        <button id="slim" aria-pressed="true"></button>
+        <button id="wide" aria-pressed="false"></button>
+      </div>
+      <div aria-live="polite" class="reading"><strong id="fit"></strong><span class="micro" id="clash"></span></div>
+      <p class="explain" id="detail"></p>
+      <div class="small" data-zh="剖面图放大了间隙。结果来自对导出网格和 72 边柱体的预计算求交。">Section with exaggerated clearance. Readings come from precomputed intersections with a 72-sided gauge.</div>
+    </div>
+  </section>
+  <section class="views">
+    <div class="tier"><span class="micro">01</span><h2 data-zh="对照原图">Back to the drawings</h2></div>
+    <p data-zh="将 GLB 的三角面投回原来的机位，逐像素与输入轮廓比较。黑色是重合区域，橙色标出偏差所在，标记已放大。">I projected the GLB triangles back onto the input views and compared the masks pixel by pixel. Ink shows agreement. Enlarged orange marks locate mismatches.</p>
+    <div class="drawings" id="masks"></div>
+    <div class="meter" id="fiterror"></div>
+  </section>
+  <section class="repair">
+    <div class="tier"><span class="micro">02</span><h2 data-zh="看着封闭的壳">A seam you can’t see</h2></div>
+    <div class="tour">
+      <div class="ink">
+        <canvas id="issues" width="960" height="592" aria-hidden="true"></canvas>
+        <div class="key"><span class="small" data-zh="橙色标出原始 STL 的开口边">Orange marks the open edges</span><span id="defects" class="micro"></span></div>
+      </div>
+      <div class="bench">
+        <p data-zh="我把同一组尺寸交给 JSCAD 单独建模。原始 STL 里，一条长边可能贴着好几条短边，表面上连着，网格却没接上。">I fed the same dimensions into an independent JSCAD build. In the first STL, a long triangle edge would meet several shorter ones. The surface looked continuous, but the triangles didn’t share the same edges.</p>
+        <div class="bigdata"><span id="count"></span><span class="micro" data-zh="开口边数量">Exposed edges</span></div>
+        <p id="repairnote"></p>
+        <p class="small" data-zh="读取 STL 时仅按完全相同的坐标重建索引。没有填补缺失的面。">STL indexing groups exactly equal coordinates only. Missing faces trigger a rejection.</p>
+      </div>
+    </div>
+  </section>
+  <section class="ledger">
+    <div class="tier"><span class="micro">03</span><h2 data-zh="整批复验">Across the batch</h2></div>
+    <div id="numbers"></div>
+    <p data-zh="六个原创合成样件共用一种对称结构。求解器知道结构和比例，只读取灰度轮廓图。它估算每件的 13 个尺寸，从同一组估值分别生成 Blender 和 JSCAD 模型。">Six synthetic fixtures share one symmetric design. The solver knows that design and the image scale. It reads three grayscale masks per fixture and estimates 13 dimensions. Blender and JSCAD build separately from those estimates.</p>
+    <p data-zh="验证程序重新读入 GLB、OBJ 和修复后的 STL，检查实体、体积、轮廓以及销轴和四个长孔。相同软件版本下，独立复跑的 25 份文件哈希均一致，包括拟合结果、六份建模步骤以及 18 份网格。">I reopened every GLB, OBJ and repaired STL to check topology, volume, projections and all five gauge positions. A fresh run with the same software versions matched 25 files byte for byte, including the fit data, six build plans and 18 meshes.</p>
+    <div class="links"><a download href="measurements.csv" data-zh="尺寸对照 ↘ CSV">Dimensions ↘ CSV</a><a download href="results.csv" data-zh="网格检测 ↘ CSV">Mesh checks ↘ CSV</a><a download href="edges.csv" data-zh="接缝修复 ↘ CSV">Seams ↘ CSV</a></div>
+    <p class="small" data-zh="一次独立实验，使用 Codex 辅助编程。图片用 Blender 渲染，边缘高光仅用于展示。这些数字描述合成图上的表现。未实物试印，也未评估加工公差。">Independent study with Codex-assisted programming. The Blender renders use a display-only edge highlight. Results apply to these synthetic inputs. No physical prints or manufacturing tolerances were tested.</p>
+  </section>
+  <noscript>JavaScript is required for the two gauge readings and the silhouette plots. The measurements are also available in CSV format above.</noscript>
+</main>
+<footer class="wrap"><span>Yiping Su</span><span class="micro">BLENDER 4.5 · JSCAD · PYTHON</span><a href="https://muguett-dby.github.io/bellfall-reel/work/" id="work" data-zh="更多作品 ↗">More work ↗</a></footer>
+</body>
+</html>
