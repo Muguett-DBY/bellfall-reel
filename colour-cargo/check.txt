@@ -1,0 +1,45 @@
+# Colour Cargo | Yiping Su | Read-only excerpt, Blender 4.2.23 and 4.5.17
+# The sidebar checks the source mesh and reports when a named layer and
+# the render colour layer differ. Only private copies are used for export.
+import math
+from collections import Counter
+
+def layer_state(mesh):
+    layers = mesh.color_attributes
+    work = layers.active_color
+    return (work.name if work else "", layers.default_color_name)
+
+
+def examine(obj, layer):
+    if obj.type != "MESH":
+        raise ValueError("Select static mesh objects only")
+    me = obj.data
+    if not me.polygons:
+        raise ValueError(f"{obj.name} has no faces")
+    if obj.modifiers or me.shape_keys or obj.animation_data or me.animation_data:
+        raise ValueError(f"{obj.name} needs a static copy with modifiers applied")
+    if obj.constraints or obj.parent or obj.instance_type != "NONE":
+        raise ValueError(f"{obj.name} has a parent, constraints or instances")
+    if any(not math.isfinite(x) for row in obj.matrix_world for x in row) or abs(obj.matrix_world.determinant()) < 1e-9:
+        raise ValueError(f"{obj.name} has a singular or invalid transform")
+    name, default = layer_state(me)
+    paint = me.color_attributes.get(layer)
+    if paint is None:
+        raise ValueError(f"{obj.name} has no layer named {layer!r}")
+    if paint.domain not in {"CORNER", "POINT"} or paint.data_type not in {"FLOAT_COLOR", "BYTE_COLOR"}:
+        raise ValueError(f"{obj.name} has an unsupported layer")
+    expected = len(me.loops if paint.domain == "CORNER" else me.vertices)
+    if len(paint.data) != expected:
+        raise ValueError(f"{obj.name} has an incomplete colour array")
+    me.calc_loop_triangles()
+    hist = Counter()
+    for tri in me.loop_triangles:
+        for k in tri.loops:
+            ix = k if paint.domain == "CORNER" else me.loops[k].vertex_index
+            rgba = tuple(paint.data[ix].color)
+            if any(not math.isfinite(v) or not 0.0 <= v <= 1.0 for v in rgba):
+                raise ValueError(f"{obj.name} has out-of-range values at {ix}")
+            hist[rgba] += 1
+    return {"object": obj.name, "edit": name, "render": default, "expected": layer,
+            "domain": paint.domain, "storage": paint.data_type, "tris": len(me.loop_triangles),
+            "different": layer != default}, hist

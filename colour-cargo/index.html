@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f3e9d9">
+<meta name="description" content="A Blender Python tool that catches a vertex colour mix-up before a model reaches Godot. Check the results on tram 16.">
+<meta property="og:image" content="https://muguett-dby.github.io/bellfall-reel/colour-cargo/proof0.png">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="ticket.svg">
+<link rel="stylesheet" href="ticket.css">
+<script defer src="levers.js"></script>
+<title>Colour Cargo · Blender to Godot · Yiping Su</title>
+</head>
+<body>
+<header><div class="mast outer"><div class="word"><img src="ticket.svg" alt="" width="50" height="46"><strong>Colour Cargo</strong> <span class="author">/ &nbsp;Yiping Su</span></div>
+<nav><a href="#log"><span data-zh="测试记录">Test log</span></a><a href="?lang=zh" lang="zh-Hans" id="lang">中文</a></nav></div></header>
+<main class="outer">
+<div class="lead">
+<section class="column" aria-labelledby="heading">
+<div class="flag">BLENDER &nbsp; → &nbsp; GODOT &nbsp; / &nbsp; 01</div>
+<h1 id="heading"><span data-zh="红色去哪儿了？">Where did the red go?</span></h1>
+<p><span data-zh="在 Blender 里明明选中了彩绘层，导入 Godot 的电车却只有一层灰色阴影。">The paint layer was selected in Blender. The tram still arrived in Godot wearing its grey shadow mask.</span></p>
+<p><span data-zh="Colour Cargo 会核对两个颜色槽，在副本上导出指定颜色层，保留工作文件里的原始设置。">Colour Cargo checks both colour slots and exports a copy with the requested layer. The model in the working file stays as it was.</span></p>
+<div class="receipt"><div><strong>8</strong><small><span data-zh="遮罩灰阶">Mask shades</span></small></div><b aria-hidden="true">→</b><div><strong>527</strong><small><span data-zh="彩绘颜色">Paint colours</span></small></div></div>
+<small class="caption"><span data-zh="统计导出的 GLB 中不同的颜色值。">Distinct colours in the exported GLB.</span></small>
+</section>
+<section class="viewer" aria-label="Tram colour comparison" data-label="电车颜色对比">
+<div class="board"><div class="stop"><b>16</b><span data-zh="车库试验">Depot test</span></div>
+<span id="viewout"><span data-zh="街角">Street</span></span></div>
+<div class="compare">
+<img id="proof" src="proof0.png" width="1920" height="1320" alt="Red and cream tram with dark blue windows, a gold bell and the number 16." data-alt="红色和奶油色的 16 路电车，蓝色车窗，金色车铃。">
+<img id="mask" src="direct0.png" width="1920" height="1320" alt="The same model with a grey mask in place of the painted colours." data-alt="同一辆车，灰度遮罩替换了彩绘层。">
+<div class="line" aria-hidden="true"><b>↔</b></div>
+<input id="wipe" type="range" min="0" max="100" value="36" step="1" aria-label="Percentage covered by the grey mask" data-label="灰度遮罩占比">
+</div>
+<div class="under"><button id="allgrey"><span data-zh="全灰">All grey</span></button><button id="split"><span data-zh="对照">Split view</span></button><button id="allpaint"><span data-zh="全彩">All paint</span></button></div>
+<p class="help"><span data-zh="在车身上拖动，或使用键盘方向键。">Drag across the tram, or use the arrow keys.</span></p>
+<div class="views" role="group" aria-label="Camera views" data-label="四个机位">
+<button data-shot="0" aria-pressed="true"><span class="number">01</span> <span data-zh="街角">Street</span></button><button data-shot="1" aria-pressed="false"><span class="number">02</span> <span data-zh="侧面">Side</span></button><button data-shot="2" aria-pressed="false"><span class="number">03</span> <span data-zh="驾驶室">Cab</span></button><button data-shot="3" aria-pressed="false"><span class="number">04</span> <span data-zh="车顶">Roof</span></button>
+</div>
+<noscript>Enable JavaScript to compare views. The static proof and results are available below.</noscript>
+</section>
+</div>
+<section id="log" aria-labelledby="logtitle">
+<div class="band"><h2 id="logtitle"><span data-zh="跟踪一次导出">A trip through the exporter</span></h2><a href="evidence.csv" download><span data-zh="五轮实测 · CSV">Five runs · CSV</span> ↓</a></div>
+<div class="pairs">
+<article><div class="flag">A &nbsp; / &nbsp; BLENDER</div><h3><span data-zh="两个颜色槽。">Two colour slots.</span></h3>
+<p><span data-zh="这个测试文件有两个面角颜色属性。编辑时选中 Paint，渲染层设为 Occlusion。关闭材质，只导出一套颜色时，Active 选项把 Occlusion 写入了 COLOR_0。">This test file uses two face-corner attributes. Paint is active for editing. Occlusion is the render colour. With materials off and just one set exported, the Active option wrote Occlusion to COLOR_0.</span></p>
+<p><span data-zh="插件检查缺失颜色层和不支持的几何体，在临时网格上把两个槽都设为 Paint，再核对输出文件并另存。">The add-on checks for missing layers and unsupported geometry. On temporary meshes it sets both slots to Paint. It checks the resulting file before saving it under a new name.</span></p></article>
+<article><div class="flag">B &nbsp; / &nbsp; GODOT 4.7.2</div><h3><span data-zh="颜色数又变了。">A smaller palette.</span></h3>
+<p><span data-zh="修复后的 GLB 有 527 种 RGBA 组合，Godot 读出了 423 种。GLB 用 16 位归一化数据。把这辆车的导出值折算到 8 位后，各颜色的出现次数与引擎读数一致。">The repaired GLB carried 527 distinct RGBA values. Godot returned 423. The file used 16-bit normalized channels. The engine’s eight-bit channel counts matched a conversion of the exported values on this tram.</span></p>
+<p><span data-zh="四个机位下的两种画面都用同一无光照着色器和相同镜头。对照图取自 4.2 导出，测试范围不含材质、UV、骨骼和动画。">All four views use the same unlit display shader and paired cameras. The comparison uses the 4.2 export. The test deliberately leaves out materials, UVs, rigs and animation.</span></p></article></div>
+<div class="tablebox">
+<table><caption><span data-zh="16 路电车 · 每轮 7,848 个三角形 · 23,544 个三角形角点">Tram 16 · 7,848 triangles · 23,544 indexed corners per run</span></caption>
+<thead><tr><th scope="col">Blender</th><th scope="col"><span data-zh="导出方式">Route</span></th><th scope="col">GLB</th><th scope="col">Godot</th><th scope="col"><span data-zh="偏差数">Misses</span></th></tr></thead><tbody>
+<tr><th scope="row">4.2.23</th><td>Active</td><td>8</td><td>8</td><td>23,544</td></tr><tr><th scope="row">4.2.23</th><td>Cargo</td><td>527</td><td>423</td><td>0</td></tr><tr><th scope="row">4.5.17</th><td>Active</td><td>8</td><td>8</td><td>23,544</td></tr><tr><th scope="row">4.5.17</th><td>Name</td><td>527</td><td>423</td><td>0</td></tr><tr><th scope="row">4.5.17</th><td>Cargo</td><td>527</td><td>423</td><td>0</td></tr>
+</tbody></table></div>
+<p class="disclaimer"><span data-zh="GLB 和 Godot 列是不同颜色组合的数量。按位置分组对比每个角点，偏差超过约一个 16 位量化步长就算一次偏差。4.5 原生的 Name 选项同样通过，测试的 4.2 版本没有该选项。">GLB and Godot columns count distinct colour tuples. A miss is an exported corner value outside one 16-bit step of Paint, comparing colours grouped by position. Blender 4.5 also passes with its native Name option. That option was absent in the tested 4.2 build.</span></p>
+<div class="links"><a href="check.txt"><span data-zh="看 Blender 检查代码">Read the Blender check</span> ↗</a><a href="display.txt"><span data-zh="看 Godot 着色器">Read the Godot shader</span> ↗</a><a id="other" href="../low-water/"><span data-zh="试玩角色骨架测试">Try the live rig test</span> ↗</a></div>
+</section>
+</main>
+<footer class="outer"><div><strong>Yiping Su</strong><p><span data-zh="独立工具练习，使用 AI 辅助。电车和测试文件为本次实验原创。">Independent, AI-assisted tool study. The tram and the test file were built for this experiment.</span></p></div><div class="links"><a href="OFL.txt">Archivo</a><a href="Barlow.txt">Barlow</a></div></footer>
+</body></html>

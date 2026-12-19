@@ -1,0 +1,6 @@
+bpy,godot,method,triangles,samples,glb_rgba16_unique,godot_rgba8_unique,export_mismatches_vs_paint,max_abs_channel_error_vs_paint,engine_histogram_matches_8bit_projection,glb_sha256
+4.2.23 LTS,4.7.2-stable (official),direct,7848,23544,8,8,23544,0.571313039,True,00542cf543cd24cf7109f5ec2d39ac8719bec4843dc234f34ce0ae1f0c5940f4
+4.2.23 LTS,4.7.2-stable (official),proof,7848,23544,527,423,0,7.626e-06,True,4a1f49fb47a11f057576f8c1e8122341bc093fbad251af183fc8c8f1d1b797c5
+4.5.17 LTS,4.7.2-stable (official),direct,7848,23544,8,8,23544,0.571313039,True,42e745a8edf6c875fd534b9aaff171c16018835eff824a5f50fedbfa086e569d
+4.5.17 LTS,4.7.2-stable (official),named,7848,23544,527,423,0,7.626e-06,True,694de3e1395797d66436b83d7f6ff37d7da42f0755c2a22f35c5a24cbe9987ed
+4.5.17 LTS,4.7.2-stable (official),proof,7848,23544,527,423,0,7.626e-06,True,c0b44b17a6c1fee8af4ffabc6bb286a3698d579c7df995641115233a9ce8d17f
