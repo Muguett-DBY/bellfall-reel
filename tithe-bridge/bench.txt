@@ -1,0 +1,80 @@
+SALTWICK   VIII   /   TITHE BRIDGE                            2026
+A terrain study by Yiping Su
+
+A watch post above the canal, a smuggling route underneath. The upper
+road has six pairs of paving stones. Remove the beacon to clear the
+deck. A copy of the same stair flight can face either bank.
+
+CONTENTS
+
+Metric geometry. The STL parts are at the 28 mm setting. The 32 mm
+plates enlarge all axes by 8/7. They do not preserve a one-inch grid.
+
+PART               QTY          X        Y        Z       TRIANGLES
+01  Arch            1       152.40    82.80   114.42        28,490
+02  Stairs          2       148.80    74.94    81.17        19,838
+03  Waystone        1        22.40    22.40    46.67         1,264
+
+Assembled at the base setting, the span and steps measure
+433.64 x 82.80 x 114.42 mm. The beacon is loose. The coloured discs
+in the play sequence are digital gauges. They are not part of the kit.
+
+INSPECTION
+
+Each exported STL reimports as a single closed solid with consistent
+winding. Each edge has two incident triangles. Checks found no repeated
+or zero-area triangles. All six pairs of assembled parts returned zero
+intersection volume, with the beacon resting on the upper deck.
+
+Both approaches slide vertically. Sweeping their complete projections
+through the arch height gives a minimum gap of 0.42 mm. Moving the east
+approach out horizontally by 1 mm creates interference. Two short test
+pieces cut from the bottom 8 mm retain both keys at their actual spacing.
+At the larger setting, the test pair has a 0.48 mm minimum gap.
+
+Each of the six part/size combinations was sectioned every 0.20 mm at
+layer midpoints, starting 0.10 mm above the bed. In 2,596 planes there
+were no isolated new regions over 0.04 square mm with under 0.0001 square
+mm of overlap, and no layer with more than 0.10 square mm extending
+beyond the previous outline expanded by 0.225 mm. These are geometric
+checks. They cannot establish extrusion quality or physical strength.
+
+PLAY   /   28 MM
+
+With the loose objective removed, twelve 25 mm discs fit simultaneously
+on a 25.4 mm pitch above the arch. Each landing also holds one 32 mm
+disc. The outline 0.11 mm below the local top plane covers at least
+92 percent of each test footprint. The narrow steps are transit space.
+
+Separate sweeps through an otherwise empty crossing start 0.12 mm
+above the surface. The upper path clears a 32 x 3 mm cylinder over
+148 mm. The lower path clears a 32 x 37 mm cylinder over 122 mm with
+1.66 mm minimum separation. Sizes are diameter x height. Sculpted limbs,
+blades, banners and handling space need individual checks.
+
+SLICE STUDY   /   Estimated PLA by plate and layer count
+
+                       28 mm                 32 mm
+Fit     Two gauges       5.96 g     40         8.12 g     46
+A       Arch + beacon  186.52 g    572       255.16 g    654
+B       Both stairs    225.63 g    406       312.46 g    464
+A + B   Full kit       412.15 g              567.62 g
+
+PrusaSlicer 2.9.8. A nominal 180 mm cube, 0.40 mm nozzle, 0.20 mm
+layers, 0.45 mm line width, 3 perimeters, 4 top and bottom layers,
+10 percent gyroid, 1.75 mm PLA at 1.24 g/cc. Support generation,
+skirt and brim off. No generated supports on the six test plates.
+There is still bridging inside the parts. Slicer totals can vary with
+layout and rounding. The larger B plate leaves just 2.18 mm to the
+nearest bed edge. Print its parts separately if more room is needed.
+
+STATUS
+
+Independent digital prototype. No physical print tests. A machine-
+specific PLA test is needed for first layer spread, slot fit, bridging,
+surface finish and the longer slide. The small test cuts are a first
+check only. The model files and printer instructions are not published.
+
+Python, Manifold, trimesh, Blender, PrusaSlicer and JavaScript.
+Codex assisted with design, modelling code, rendering and checks.
+The companion mill is a separate study. All views are renders.
