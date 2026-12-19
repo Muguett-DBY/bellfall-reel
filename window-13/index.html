@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#eee2d0">
+<title>Window 13 · A machine for the night shift · Yiping Su</title>
+<meta name="description" content="An animated ticket dispenser for a very particular night shift. Turn the brass cabinet, press the button and read the fine print. An original game prop by Yiping Su.">
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="desk.css">
+<script defer src="window.js"></script>
+</head>
+<body data-render="poster" data-ticket="false" data-play="false">
+<header>
+ <div class="dept"><img src="mark.svg" width="42" height="42" alt=""><span><b lang="zh-Hans">夜游司</b><small data-zh="招录科">Night Bureau</small></span></div>
+ <div class="stamp" data-zh="器物档案　乙型 / 013">Equipment register　B / 013</div>
+ <div class="links"><a href="../work/" id="work" data-zh="苏一平 · 作品">Yiping Su · Work</a><a href="?lang=zh" id="language" lang="zh-Hans">中文</a></div>
+</header>
+<main>
+ <section class="stage" aria-label="Ticket machine" data-lab="取号机">
+  <div id="field">
+   <img src="poster.webp" id="still" width="1048" height="1100" alt="A red lacquer and brass cabinet with a paper ticket, number 014." data-alt="红漆铜边的取号机吐出一张纸票，号码是 014。">
+   <canvas hidden tabindex="0" id="machine" aria-label="Turn the machine with the arrow keys. Plus and minus change the view. Enter takes a number. Home resets the view." data-lab="方向键旋转取号机，加减号缩放，回车取号，Home 键恢复视角。"></canvas>
+  </div>
+  <div id="views" class="views" role="group" aria-label="Inspect" data-lab="检查模型">
+    <button id="home" type="button" aria-pressed="true" data-zh="全貌">Cabinet</button>
+    <button id="reverse" hidden type="button" aria-pressed="false" data-zh="背面">Back</button>
+    <button id="close" type="button" aria-pressed="false" data-zh="凭条">Slip</button>
+    <button id="wire" type="button" aria-pressed="false" data-zh="线框">Wire</button>
+  </div>
+  <div class="guide" id="guide">
+   <span id="turn" data-zh="拖动旋转 · 点红钮取号">Drag to turn · Press the red button</span>
+   <span id="after-print" data-zh="拖动旋转 · 选择「凭条」看票面">Drag to turn · Select Slip to read</span>
+   <div id="zoom" hidden><button type="button" id="minus" aria-label="Zoom out" data-lab="缩小">−</button><button type="button" id="plus" aria-label="Zoom in" data-lab="放大">+</button></div>
+  </div>
+ </section>
+ <section class="invitation" aria-labelledby="title">
+  <div class="notice"><span class="dot"></span><span data-zh="招录中　/　限夜班">Now hiring　/　Nights only</span></div>
+  <h1 id="title"><span data-zh="窗口">Window</span> <em>13</em></h1>
+  <p class="story" data-zh="走廊里一个人也没有。窗口后面传来声音，请你先取号。">The corridor is empty. Someone behind the glass asks you to take a number.</p>
+  <div id="ticket">
+    <div class="serial"><b data-zh="招录凭条">Admission slip</b><small lang="zh-Hans">拾叁号窗口</small></div>
+    <div class="issued"><strong id="number">— — —</strong><span id="badge" data-zh="待取号">Pending</span></div>
+    <p id="fine" aria-live="polite" data-zh="一人一号，凭票报到。请等候叫号。">One ticket per person. Please wait until you hear your name.</p>
+  </div>
+  <div id="act" hidden>
+   <div class="main-buttons">
+    <button type="button" id="issue" data-zh="取号">Take a number</button>
+    <button type="button" id="sound" aria-label="Sound" data-lab="音效" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10h4l5-4v12l-5-4H3z"/><path class="off" d="m16 10 5 5m0-5-5 5"/><path class="on" d="M16 8q4 4 0 8m3-11q7 7 0 14"/></svg></button>
+   </div>
+   <div class="track">
+    <button type="button" id="rewind" aria-label="Rewind" data-lab="归零">↺</button>
+    <input type="range" aria-label="Animation frame" data-lab="动画帧" min="0" max="72" value="0" id="line">
+    <span id="time">00 / 72</span>
+   </div>
+  </div>
+  <p id="fail" role="status" data-zh="三维预览加载中…">Preparing the 3D view…</p>
+  <noscript>Enable JavaScript to issue a ticket. The still shows number 014.</noscript>
+ </section>
+</main>
+<section class="notes" aria-label="Production notes" data-lab="制作记录">
+ <h2 data-zh="道具制作">Prop notes</h2>
+ <div>
+ <h3 data-zh="机芯">The mechanism</h3>
+ <p data-zh="红钮下压 9.12 毫米，个位滚轮转动 36°。纸票分两次送出 150 毫米，侧签的铜环在固定轴上晃动。">The plunger sinks 9.12 mm. The units wheel turns 36°. Two short feeds push the paper out 150 mm. A brass ring lets the warning tag swing.</p>
+ </div>
+ <div>
+ <h3 data-zh="模型">The asset</h3>
+ <p data-zh="7,552 个三角面，五个网格共用一个材质。两张 2K 贴图分别储存底色与表面参数。出号动画 2.4 秒，每秒 30 帧。">7,552 triangles. Five meshes share one material and a pair of 2K maps. The animation runs for 2.4 seconds at 30 fps.</p>
+ </div>
+ <div>
+ <h3 data-zh="验证">The check</h3>
+ <p data-zh="在 Blender 中逐帧复核了 FBX 和 GLB 的转轴及外包尺寸。网页版只将底色改用 JPEG，压缩传输约 424 KB。尚未在 Unity 中测试。">I checked FBX and GLB pivots and bounds at every frame in Blender. The web model uses JPEG for colour and transfers in 424 kB. Untested in Unity.</p>
+ </div>
+</section>
+<footer><p data-zh="苏一平 · 独立道具习作 · 使用 Blender 与 Codex 辅助编程。仅供浏览。">Independent prop study by Yiping Su. Built with Blender and Codex-assisted code. For review only.</p><a href="three.txt" data-zh="Three.js 许可">Three.js licence</a></footer>
+</body>
+</html>
