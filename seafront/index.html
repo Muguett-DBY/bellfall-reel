@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src blob:; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Saltwater Baths · A modular seafront by Yiping Su</title>
+<meta name="description" content="A seaside lido in four reusable models. Rotate the building, open the joints and inspect the texel density.">
+<meta name="theme-color" content="#cfdeed">
+<link rel="icon" type="image/svg+xml" href="buoy.svg"><link rel="stylesheet" href="salt.css">
+<script src="model.js" defer></script><script src="salt.js" defer></script>
+</head>
+<body>
+<header class="bar wrap">
+<a href="../work/" id="work"><img src="buoy.svg" alt="" width="38" height="38"><span data-zh="苏一平">Yiping Su</span></a>
+<a class="meta" href="#textures"><span data-zh="材质与实测数据">Materials &amp; measurements</span><span class="quick" data-zh="材质">Materials</span> <span aria-hidden="true">↓</span></a>
+<a id="lang" href="?lang=zh" lang="zh-Hans">中文</a>
+</header>
+<main>
+<section class="plate wrap" aria-labelledby="name">
+<div class="lead">
+<div class="mono serial"><span aria-hidden="true">✳</span> <span data-zh="海滨建筑套件">Seafront kit</span> <i></i> 01</div>
+<h1 id="name">Saltwater<br><em>Baths</em></h1>
+<p id="intro" data-zh="一座四米一开间的海滨浴场。门口有钟楼，左侧买票，右侧坐下等人。">A small seaside lido, built in four-metre bays. Read the clock above the entrance, buy a ticket or pull up a seat.</p>
+</div>
+<div class="pick" aria-label="Layout" role="group" data-label="选择建筑组合"><button id="prom" aria-pressed="true"><small>01</small><span data-zh="三段立面">Whole facade</span><span aria-hidden="true">↗</span></button><button id="tick" aria-pressed="false"><small>02</small><span data-zh="售票窗">Ticket office</span><span aria-hidden="true">↗</span></button><button id="door" aria-pressed="false"><small>03</small><span data-zh="钟楼正门">Entrance</span><span aria-hidden="true">↗</span></button><button id="bench" aria-pressed="false"><small>04</small><span data-zh="长椅区">Rest area</span><span aria-hidden="true">↗</span></button><button id="long" aria-pressed="false"><small>05</small><span data-zh="五段立面">Five bays</span><span aria-hidden="true">↗</span></button></div>
+<div class="view">
+<div class="hud">
+<div class="kit mode" role="group" aria-label="Surface" data-label="显示方式"><button id="colour" aria-pressed="false" data-zh="材质">Finish</button><button id="tile" aria-pressed="false" data-zh="方格">Checker</button><button id="wire" aria-pressed="false" data-zh="线框">Wireframe</button></div>
+<div id="sepGroup" class="kit"><button id="separate" aria-pressed="false" data-zh="拆开立面">Separate bays</button></div>
+</div>
+<div class="frame">
+<img id="still" width="1470" height="880" alt="A terracotta seafront with a ticket booth, a clock tower and a bench" src="bay0.webp">
+<canvas id="canvas" tabindex="0" hidden aria-label="Rotate the building with the arrow keys. Home resets the view." data-label="用方向键旋转建筑，Home 恢复视角。"></canvas>
+</div>
+<div id="tools">
+<div class="kit cam" role="group" aria-label="View" data-label="角度"><button id="angle" aria-pressed="false" data-zh="斜视">Angle</button><button id="elev" aria-pressed="false" data-zh="正面">Front</button></div>
+<div id="instructions"><span data-zh="拖动旋转 · Home 复位">Drag to turn · Home resets</span></div>
+<div class="kit lens"><button id="minus" aria-label="Zoom out" data-label="缩小">−</button><button id="plus" aria-label="Zoom in" data-label="放大">+</button></div>
+</div>
+</div>
+<div id="stat" aria-live="polite">
+<div><span data-zh="立面净宽">Frontage</span><strong id="span">12 m</strong></div>
+<div><span data-zh="三角面">Triangles</span><strong id="ntri">7,209</strong></div>
+<div><span data-zh="网格种类">Mesh types</span><strong id="nmesh">4</strong></div>
+<div><span data-zh="目标贴图密度">Texel density</span><strong>128 px/m</strong></div>
+</div>
+</section>
+<div class="tide"></div>
+<section id="textures"><div class="wrap lower">
+<div class="sheet">
+<div class="tabs"><div class="kit" role="group" aria-label="Atlas" data-label="图集选择"><button id="base" aria-pressed="false" data-zh="底色">Colour</button><button id="normal" aria-pressed="false" data-zh="法线">Normal</button><button id="surface" aria-pressed="false" data-zh="表面">Surface</button></div>
+<div class="kit"><button id="outline" aria-pressed="false" data-zh="显示 UV">Show UVs</button></div></div>
+<div class="map"><img id="map" loading="lazy" width="1344" height="1344" alt="Colour texture sheet" src="colour.webp"><img hidden loading="lazy" alt="" id="uv" src="uv.webp" width="2048" height="2048"></div>
+<p id="caption"></p>
+</div>
+<div class="journal">
+<div class="mono key">02 &nbsp; / &nbsp; <span data-zh="材质笔记">Material notes</span></div>
+<h2><span data-zh="四件模型，一种材质">One material, four parts</span></h2>
+<p><span data-zh="售票窗、正门和休息区两侧各有 59 个对齐点。每段立面下方都装有一块相同的地台。五段组合利用了重复的墙段与地台。">The ticket booth, doors and rest area have the same 59 points on each side. A separate strip of paving runs underneath each bay. The five-bay view reuses two walls and the paving.</span></p>
+<p><span data-zh="在上方选“方格”。蓝白小格每边 25 厘米，红线相隔一米。下表逐个检查导出的 GLB 三角面，用贴图面积与实际表面积之比的平方根计算密度。">Select Checker above. A blue or white square covers 25 cm of wall, and each red line marks a metre. I measured every triangle in the exported GLB and compared its area in texture pixels with its area in metres.</span></p>
+<table><caption><span data-zh="单件网格 · 每米纹理像素数">Per part · Texels per metre</span></caption><thead><tr><th scope="col" data-zh="模块">Part</th><th scope="col" data-zh="三角面">Triangles</th><th scope="col" data-zh="最小值">Min</th><th scope="col" data-zh="最大值">Max</th></tr></thead>
+<tbody><tr><th scope="row" data-zh="售票窗">Ticket office</th><td>1,740</td><td>127.9963</td><td>128.0015</td></tr><tr><th scope="row" data-zh="钟楼正门">Entrance</th><td>3,375</td><td>127.9977</td><td>128.0024</td></tr><tr><th scope="row" data-zh="长椅区">Rest area</th><td>1,482</td><td>127.9989</td><td>128.0034</td></tr><tr><th scope="row" data-zh="地台">Paving</th><td>204</td><td>127.9997</td><td>128.0018</td></tr></tbody></table>
+<a download="Saltwater_Baths_density.csv" href="density.csv" class="csv"><span data-zh="下载测量结果">Download measurements</span> <span aria-hidden="true">↓</span> CSV</a>
+<p class="fine"><span data-zh="一座虚构的游戏场景建筑。使用 Blender 和 Three.js 制作，模型、图案和检查脚本有 Codex 协助。网页预览压缩了三张 2,048 × 2,048 的贴图。">A fictional building for a game art study. Blender and Three.js, with Codex-assisted scripting for the meshes, graphics and checks. The viewer uses compressed copies of three 2,048 × 2,048 maps.</span></p>
+</div>
+</div></section></main>
+<footer><div class="wrap bar"><span><span data-zh="苏一平">Yiping Su</span> &nbsp; 2026</span><a href="three.txt">Three.js</a><a href="OFL.txt"><span data-zh="字体">Fonts</span></a><a href="#"><span data-zh="顶部">Top</span> ↑</a></div></footer>
+</body>
+</html>
