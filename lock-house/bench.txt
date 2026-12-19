@@ -1,0 +1,61 @@
+SALTWICK No. 7    /    WATER MILL    /    DECEMBER 2026
+Independent digital prototype by Yiping Su, Zhengzhou, China.
+
+Four original mesh parts. The views on this page are Blender renders
+of the exported STL geometry. The lettering, masonry, floorboards,
+shafts, waterwheel paddles and slate courses have physical depth.
+The two hands on the dial are fixed.
+
+PART                 X       Y       Z      FACES   LAYERS     PLA
+01  Body          115.11   93.08   67.80   41,888    339    122.64 g
+02  Roof          119.68   95.68   61.35   22,452    307     70.86 g
+03  Waterwheel     59.16   59.16   12.44    6,130     62     13.70 g
+04  Keeper pin     13.70   13.70   25.50      846    128      1.66 g
+
+All dimensions in mm. Assembled envelope 133.34 x 95.68 x 126.75.
+The four independent estimates add up to 208.86 g. Separate part
+layer counts are given above. The wheel prints face up and the
+keeper rests on its flat head. Both turn sideways for assembly.
+
+SLICING
+
+PrusaSlicer 2.9.8, FFF, 0.40 mm nozzle, 0.20 mm layers including the
+first, 0.45 mm line width, three perimeters, four solid top and bottom
+layers, 10% gyroid infill, support generation off. 1.75 mm filament
+at 1.24 g/cm³. These are screening settings for the digital model.
+
+The first shell had a long unsupported eave and bridge anchors in air.
+I changed the ledge to a continuous flare and put ramps on the lower
+edges of the masonry. The final four files sliced with no warnings in
+this configuration. A layer check found no detached new islands above
+0.04 mm² at the sampled mid-layer planes. Some local overhangs and short
+bridges remain, including the sockets on the underside of the roof.
+
+Two 180 x 180 mm layouts were also sliced as geometry-only 3MF files.
+Plate A holds the shell, wheel and pin. Plate B holds the roof. The
+combined estimate is 208.87 g after rounding. All units are millimetres.
+The plots show selected extrusion paths. Colours identify move classes.
+The drawn strokes are schematic and not a calibrated width measurement.
+
+FIT
+
+Re-imported every binary STL. Each has one closed, consistently wound
+solid with two triangles at each edge. No repeated or zero-area faces
+were found. The six pairs had zero measured overlap at assembly.
+
+A 32 mm diameter, 3 mm tall test base moved 62 mm in a straight line
+through the 35 mm doorway, raised 0.1 mm above the floor. Four such
+bases fit simultaneously. The test covers the bases only.
+
+The wheel and pin had at least 0.46 mm separation at 72 angular samples
+spaced 5 degrees apart. A larger cylinder enclosing the turning wheel
+cleared the wall by 0.83 mm and the roof by 2.30 mm. A test print is
+still needed to check fits, pin retention, movement, surface detail,
+bridging and any effects of scale, shrinkage or printer calibration.
+
+TOOLS
+
+Python, Manifold, trimesh, Shapely, Blender 4.5, PrusaSlicer and JavaScript.
+Codex assisted with the design, scripts, rendering and tests. No physical
+sample has been printed. No files were sent to a printer. This is an
+independent portfolio project. No manufacturer or client is affiliated.

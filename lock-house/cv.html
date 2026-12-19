@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Selected modelling and technical work by Yiping Su. Tabletop terrain, modular buildings and 3D asset inspection.">
+<meta name="theme-color" content="#f7f4ed">
+<title>Yiping Su · Modelling CV</title>
+<link rel="icon" type="image/svg+xml" href="mark.svg">
+<link rel="stylesheet" href="mill.css">
+<link rel="stylesheet" href="cv.css">
+<script defer src="mill.js"></script>
+</head>
+<body>
+<a class="skip" href="#main" data-zh="跳到主内容">Skip to content</a>
+<div class="sheet resume">
+ <header>
+  <a href="index.html" class="brand back"><img src="mark.svg" width="39" height="39" alt=""><span>Saltwick No. 7</span></a>
+  <nav aria-label="Main" data-zha="导航">
+   <a href="https://github.com/Muguett-DBY">GitHub</a>
+   <button id="lang" type="button" aria-label="切换到中文" data-zha="Switch to English" data-zh="EN">中文</button>
+  </nav>
+ </header>
+ <main id="main">
+  <div class="identity">
+   <div><p class="kicker" data-zh="三维建模简历　/　UTC+8">MODELLING CV　 /　 UTC+8</p><h1>Yiping Su</h1></div>
+   <p class="lead" data-zh="我制作桌游场景和模块化建筑，用脚本核对连接、尺寸和面数。下列都是个人项目。">I model scenery and modular buildings. I also write the checks for fit, scale and mesh quality. These are my independent projects.</p>
+  </div>
+  <div class="cvshots"><a class="back" href="index.html"><img src="reverse.webp" width="1584" height="1320" alt="Rear view of Saltwick mill" data-zhalt="水磨坊背面"></a><a class="back" href="index.html#parts"><img src="hall.webp" width="1584" height="1264" alt="Lift-off roof removed to show the floor and window geometry" data-zhalt="取下屋顶后的楼面与窗户"></a></div>
+  <section aria-labelledby="one">
+   <h2 id="one"><a href="index.html" class="back">Saltwick No. 7</a></h2>
+   <div><p data-zh="一座为 28 毫米桌游设计的四件式水磨坊。我在 Python 里生成带定位柱的屋顶、桨轮和可进入的室内空间，再用 Blender 渲染原始几何。">I built a four-part mill for 28 mm tabletop play. The Python model includes a lift-off roof with locating tabs, a paddle wheel and a playable interior. I rendered the exported parts in Blender.</p><p data-zh="PrusaSlicer 首次切片报告了跨桥问题。我调整檐口和石块边缘后，两份 180 毫米打印板切片均无警告。模型还没有实体试印。">PrusaSlicer flagged unsupported edges on the first shell. I reshaped the eaves and stone courses. Both 180 mm layouts then sliced without warnings. The model still needs a physical test print.</p><a class="arrow back" href="index.html#slices" data-zh="查看切片">Inspect the slices</a></div>
+  </section>
+  <section aria-labelledby="two">
+   <h2 id="two"><a href="https://muguett-dby.github.io/bellfall-reel/seafront/" class="back">Seafront</a></h2>
+   <div><p data-zh="三段四米宽的外立面组成一座海滨浴场。浏览器查看器可以拆开立面，检查 UV、颜色和法线贴图。">Three four-metre frontage sections form a seaside bathhouse. The browser viewer separates the bays and shows UVs, colour and normal maps.</p></div>
+  </section>
+  <section aria-labelledby="three">
+   <h2 id="three"><a href="https://muguett-dby.github.io/bellfall-reel/glb-bench/" class="back">GLB Bench</a></h2>
+   <div><p data-zh="用 React、TypeScript 和 Three.js 实现的本地模型检查工具。22 份测试文件中有 11 份变小，另外 11 份保留原件。">A local model inspector built with React, TypeScript and Three.js. In a 22-file test, the compression workflow reduced 11 files and kept 11 originals.</p></div>
+  </section>
+  <section aria-labelledby="tools">
+   <h2 id="tools" data-zh="工具和流程">Tools</h2>
+   <div><p>Blender · Python · Manifold · trimesh · PrusaSlicer · Three.js</p><p data-zh="用脚本生成实体，重读 STL 检查拓扑和尺寸，验证装配间隙和切片路径。设计与技术工作有 Codex 辅助。">I script solids, reload the STL files, check topology and clearances, and inspect toolpaths. Codex assisted with design and technical work.</p></div>
+  </section>
+  <section aria-labelledby="code">
+   <h2 id="code" data-zh="开源贡献">Open source</h2>
+   <div><p><a href="https://github.com/python-pillow/Pillow/pull/10328">Pillow #10328</a> · <span data-zh="MPO 图像保存，已合入。">MPO image saving, merged.</span></p><p><a href="https://github.com/simonw/sqlite-utils/pull/923">sqlite-utils #923</a> · <span data-zh="FTS4 触发器，已合入。">FTS4 triggers, merged.</span></p></div>
+  </section>
+ </main>
+ <footer><a href="index.html" class="back arrow" data-zh="回到水磨坊">Open the mill</a><a class="back" href="https://muguett-dby.github.io/bellfall-reel/work/" data-zh="更多个人项目">More independent work</a></footer>
+</div>
+</body>
+</html>

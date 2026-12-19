@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="A four-piece tabletop mill with a lift-off roof and a working clearance study. Original STL geometry, 24 views and selected toolpaths by Yiping Su.">
+<meta name="theme-color" content="#f7f4ed">
+<meta property="og:title" content="Saltwick No. 7 · A four-part tabletop mill">
+<meta property="og:description" content="A lift-off clock roof, twenty paddles and twenty-two sample toolpaths. Independent digital modelling by Yiping Su.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://muguett-dby.github.io/bellfall-reel/lock-house/">
+<meta property="og:image" content="https://muguett-dby.github.io/bellfall-reel/lock-house/press.webp">
+<meta property="og:image:alt" content="Rendered view of a stone water mill with a clock and a paddle wheel">
+<title>Saltwick No. 7 · Yiping Su</title>
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="preload" href="archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="besley.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="mill.css">
+<script defer src="mill.js"></script>
+</head>
+<body>
+<a class="skip" href="#main" data-zh="跳到主内容">Skip to content</a>
+<div class="sheet">
+<header>
+ <a id="owner" class="brand" href="cv.html"><img src="mark.svg" width="41" height="41" alt=""><span>Yiping Su</span></a>
+ <nav aria-label="Main" data-zha="导航">
+  <a href="#parts" data-zh="零件">Parts</a>
+  <a href="#slices" data-zh="切片">Slices</a>
+  <a class="cv" href="cv.html" data-zh="简历">CV</a>
+  <button id="lang" type="button" aria-label="切换到中文" data-zha="Switch to English" data-zh="EN">中文</button>
+ </nav>
+</header>
+<main id="main">
+ <section id="top" class="intro" aria-labelledby="name">
+   <div class="heading">
+     <p class="kicker" data-zh="桌游场景　 /　28 毫米比例">TABLETOP TERRAIN　 /　 28 MM</p>
+     <h1 id="name">Saltwick <em>No. 7</em></h1>
+   </div>
+   <div class="opening">
+     <p class="lead" data-zh="这是一座守在船闸口的水磨坊。取下带钟楼的屋顶，屋内就能摆下四枚直径 32 毫米的圆底棋子。">A water mill beside a canal lock. Lift the clock tower and the whole roof comes away, leaving room for four 32 mm bases.</p>
+     <dl class="facts">
+      <div><dt data-zh="装配尺寸">Assembled</dt><dd>133 × 96 × 127 mm</dd></div>
+      <div><dt data-zh="组件">Parts</dt><dd data-zh="4 件，2 块打印板">4 on 2 plates</dd></div>
+      <div><dt data-zh="验证进度">Status</dt><dd data-zh="已切片，未实印">Sliced, unprinted</dd></div>
+     </dl>
+     <a class="arrow cv" href="cv.html" data-zh="查看建模简历">View modelling CV</a>
+   </div>
+   <figure class="turn">
+     <div class="frame" id="frame" tabindex="0" role="group" aria-label="Use left and right arrows to rotate the mill" data-zha="用左右方向键旋转水磨坊">
+       <img src="press.webp" width="1584" height="1310" alt="Ivory model with a tile roof, a clock over the entrance and a paddle wheel on the right" fetchpriority="high" draggable="false" id="hero">
+       <span id="counter" aria-hidden="true">01 / 24</span>
+       <span class="caption" id="mode" data-zh="数字渲染">DIGITAL RENDER</span>
+       <span id="failure" role="alert"></span>
+     </div>
+     <figcaption class="controls">
+       <div class="tabs" role="group" aria-label="View" data-zha="选择视图">
+         <button type="button" data-view="turn" aria-pressed="true" data-zh="旋转">Rotate</button>
+         <button type="button" data-view="apart" aria-pressed="false" data-zh="拆解">Exploded</button>
+         <button type="button" data-view="inside" aria-pressed="false" data-zh="内部">Interior</button>
+       </div>
+       <div class="arrows">
+         <button type="button" id="prev" aria-label="Previous angle" data-zha="上一角度"><svg width="23" height="16" aria-hidden="true"><path d="M22 8H2m7-7L2 8l7 7"/></svg></button>
+         <button type="button" id="next" aria-label="Next angle" data-zha="下一角度"><svg width="23" height="16" aria-hidden="true"><path d="M1 8h20M14 1l7 7-7 7"/></svg></button>
+       </div>
+     </figcaption>
+     <p id="announce" class="sr" aria-live="polite"></p>
+   </figure>
+ </section>
+ <section id="parts" aria-labelledby="partsTitle">
+   <div class="bar"><span class="chapter">01</span><h2 id="partsTitle" data-zh="四件装配">Four pieces, one mill</h2><span class="unit" data-zh="单位为毫米">Dimensions in mm</span></div>
+   <div class="parts">
+     <article><img src="solo-0.webp" width="688" height="590" loading="lazy" alt="Shell with plank floor and pointed windows" data-zhalt="带木板地面和尖拱窗的屋身"><h3 data-zh="屋身">Mill house</h3><small>115.11 × 93.08 × 67.80</small><p data-zh="门洞净宽 35 毫米。在模拟中，32 毫米底座可直线移入 62 毫米。">The opening is 35 mm wide. A digital 32 mm gauge slid 62 mm through the doorway.</p></article>
+     <article><img src="solo-1.webp" width="688" height="590" loading="lazy" alt="Hipped roof with slate rows and two flues" data-zhalt="带钟楼和双烟囱的四坡屋顶"><h3 data-zh="钟楼屋顶">Clock roof</h3><small>119.68 × 95.68 × 61.35</small><p data-zh="四个短定位柱嵌入屋顶底面的凹槽，周围各预留约 0.48 毫米。">Four locating tabs meet shallow pockets beneath the eaves, with 0.48 mm per side.</p></article>
+     <article><img src="solo-2.webp" width="688" height="590" loading="lazy" alt="Ten spokes inside a ring of twenty paddles" data-zhalt="带十根辐条和二十片桨板的水轮"><h3 data-zh="水轮">Waterwheel</h3><small>59.16 × 59.16 × 12.44</small><p data-zh="轮面朝上平放，桨板和辐条都直接接触打印板。">The ten spokes and twenty paddles all start on the bed. The bolt heads face up.</p></article>
+     <article><img src="solo-3.webp" width="688" height="590" loading="lazy" alt="Axle pin standing on its broad head" data-zhalt="以宽头接触打印板的轴销"><h3 data-zh="轴销">Keeper pin</h3><small>13.70 × 13.70 × 25.50</small><p data-zh="轴销穿过轮毂进入墙体。实物仍需验证松紧程度和固定方式。">The pin passes through the hub into the wall. Retention still needs a physical test.</p></article>
+   </div>
+ </section>
+ <section id="slices" aria-labelledby="slicesTitle">
+  <div class="bar"><span class="chapter">02</span><h2 id="slicesTitle" data-zh="切片观察">Inside the slice</h2><a class="arrow" href="bench.txt" data-zh="测试记录（英文）">Test notes</a></div>
+  <div class="slicebox">
+    <div class="writeup">
+      <p class="kicker" data-zh="来自实际切片路径">EXTRUSION PATHS</p>
+      <h3 data-zh="从檐下看问题">Under the eaves</h3>
+      <p data-zh="第一次切片时，一段檐口的下面几乎没有支撑。我把它改成向外渐展的斜面，又调整了石块的下缘。">The first slice left a long lip hanging in the air. I gave the cornice a continuous slope and tapered the lower edge of each stone.</p>
+      <p data-zh="修改后，四个零件在这组参数下均无切片警告。屋顶孔位仍有短桥接，实际成型需用打印机验证。">The revised parts sliced without warnings in this profile. The roof pockets still have short bridges that need a test print.</p>
+      <dl class="facts">
+       <div><dt data-zh="喷嘴 / 层高">Nozzle / layer</dt><dd>0.40 / 0.20 mm</dd></div>
+       <div><dt data-zh="填充 / 支撑">Infill / supports</dt><dd data-zh="10% 螺旋体 / 关闭">10% gyroid / off</dd></div>
+       <div><dt data-zh="两块板估算用料">Two-plate estimate</dt><dd>208.87 g PLA</dd></div>
+      </dl>
+    </div>
+    <div class="reader">
+      <div class="tabs" role="group" aria-label="Layer sample by part" data-zha="选择切片零件">
+       <button type="button" data-part="0" aria-pressed="true" data-zh="屋身">Body</button><button type="button" data-part="1" aria-pressed="false" data-zh="屋顶">Roof</button><button type="button" data-part="2" aria-pressed="false" data-zh="水轮">Wheel</button><button type="button" data-part="3" aria-pressed="false" data-zh="轴销">Pin</button>
+      </div>
+      <img src="z0-167.webp" alt="Selected layer of wall and window toolpaths" id="layerpic" width="1008" height="840" loading="lazy">
+      <div class="rail">
+       <label for="position" data-zh="切片样本">Sample</label>
+       <input type="range" min="1" max="12" step="1" value="7" aria-describedby="layerout" id="position">
+       <output id="layerout" for="position">167 / 339　·　33.4 mm</output>
+      </div>
+      <div class="legend"><span data-zh="外轮廓">Walls</span><span data-zh="填充">Infill</span><span data-zh="桥接或悬挑">Bridges &amp; overhangs</span></div>
+    </div>
+  </div>
+ </section>
+ <section id="detail" aria-labelledby="fit">
+   <div class="bar"><span class="chapter">03</span><h2 id="fit" data-zh="装配与细节">Fit and finish</h2><span class="unit" data-zh="预览均来自 STL 网格">Rendered from STL</span></div>
+   <div class="pair">
+    <article><img loading="lazy" src="wheel.webp" alt="Recessed star in the hub and close view of wheel clearance" data-zhalt="轮毂的星形凹纹和水轮间隙" width="1216" height="797"><h3 data-zh="水轮每转 5 度测一次">A check every five degrees</h3><p data-zh="72 个角度的最小轮轴间隙为 0.46 毫米。另用包住整个水轮的圆柱检查，离墙至少 0.83 毫米。">The smallest wheel-to-pin gap was 0.46 mm across 72 poses. A cylinder enclosing the moving wheel cleared the wall by 0.83 mm.</p></article>
+    <article><img loading="lazy" src="clock.webp" alt="Fixed clock hands, masonry, shingles and chimney pots" data-zhalt="固定钟针、烟囱与瓦片的近景" width="1216" height="811"><h3 data-zh="钟面没有贴图">A dial made of geometry</h3><p data-zh="钟针、刻度和瓦片接缝直接在模型上起伏。所有预览都采用同一种素色材质，未叠加法线或颜色贴图。">The hands, hour marks and slate joints are modelled in relief. The four parts share one plain material with no texture maps.</p></article>
+   </div>
+ </section>
+</main>
+<footer>
+ <div><b data-zh="独立作品　 /　苏一平">Independent work　 /　 Yiping Su</b><p data-zh="Python、Blender、PrusaSlicer。设计、代码、渲染与测试使用了 Codex 辅助。全为数字模型，未经实物打印。">Python, Blender and PrusaSlicer. Codex assisted with design, code, rendering and tests. Digital prototype only.</p></div>
+ <a class="arrow cv" href="cv.html" data-zh="建模简历">Modelling CV</a>
+</footer>
+</div>
+</body>
+</html>
