@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'self' 'wasm-unsafe-eval'; img-src 'self' data: blob:; style-src 'self'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="description" content="Move the lantern, draw walls and export what the party can see. A tabletop map by Yiping Su, built with Rust, WebAssembly and WebGPU.">
+<title>Tide Mill · A tabletop light study by Yiping Su</title>
+<link rel="icon" href="mill.svg" type="image/svg+xml">
+<link rel="stylesheet" href="mill.css">
+<script src="paper.js" defer></script><script src="mill.js" defer></script>
+</head><body>
+<svg class="icons" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+ <symbol viewBox="0 0 24 24" id="flame"><path d="M12 2c2 7-5 6-3 12-2-1-3-2-3-4-6 14 14 16 13 4 0-4-3-9-7-12Z"/><path d="M12 21c-4-3 1-5 1-8 3 4 3 6-1 8Z"/></symbol>
+ <symbol viewBox="0 0 24 24" id="brick"><path d="M3 5h18v14H3zm0 7h18m-9-7v7m-4 0v7m8-7v7"/></symbol>
+ <symbol viewBox="0 0 24 24" id="rubber"><path d="M3 14 14 3l7 7-10 10H9ZM8 9l7 7m-4 4h10"/></symbol>
+ <symbol viewBox="0 0 24 24" id="back"><path d="M9 13 4 8l5-5M5 8h9a6 6 0 0 1 0 12H9"/></symbol>
+ <symbol viewBox="0 0 24 24" id="ahead"><path d="m15 13 5-5-5-5m4 5h-9a6 6 0 0 0 0 12h5"/></symbol>
+ <symbol viewBox="0 0 24 24" id="sight"><path d="M2 12c6-10 14-10 20 0-6 10-14 10-20 0Z"/><circle cx="12" cy="12" r="3"/></symbol>
+ <symbol viewBox="0 0 24 24" id="box"><path d="M12 3v12m-5-5 5 5 5-5M3 15v5h18v-5"/></symbol>
+ <symbol viewBox="0 0 24 24" id="reload"><path d="M4 4v6h6M4 10a8 8 0 1 1 2 8"/></symbol>
+ <symbol viewBox="0 0 24 24" id="paper"><path d="M5 3h9l5 5v13H5zm9 0v5h5M9 13h6m-6 4h5"/></symbol>
+ <symbol viewBox="0 0 24 24" id="folder"><path d="M2 18V5h7l2 2h9v4M2 19l3-8h17l-3 8Z"/></symbol>
+ <symbol viewBox="0 0 24 24" id="sun"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></symbol>
+</svg>
+<main>
+ <header>
+  <div class="identity"><img src="mill.svg" alt=""><h1 lang="en">Tide Mill</h1></div>
+  <span class="subtitle" data-zh="潮汐磨坊 · 桌游视野编辑器">Tabletop lighting</span>
+  <nav aria-label="Project" data-label="项目">
+   <button id="details" class="text" data-zh="玩法和技术说明">Field notes</button>
+   <button id="lang" class="text" data-zh="English">简体中文</button>
+   <a id="author" href="../work/">Yiping Su <span aria-hidden="true">↗</span></a>
+  </nav>
+ </header>
+ <div class="studio">
+ <section class="chart" aria-label="Map" data-label="地图">
+  <div class="tools">
+  <div class="toolset">
+   <button id="move" aria-pressed="true"><svg aria-hidden="true"><use href="#flame"/></svg><span data-zh="提灯">Lantern</span></button>
+   <button id="wall" aria-pressed="false"><svg aria-hidden="true"><use href="#brick"/></svg><span data-zh="筑墙">Wall</span></button>
+   <button id="erase" aria-pressed="false"><svg aria-hidden="true"><use href="#rubber"/></svg><span data-zh="擦除">Erase</span></button>
+  </div>
+  <div class="history">
+    <button id="undo" aria-label="Undo" data-label="撤销" title="Undo" disabled><svg aria-hidden="true"><use href="#back"/></svg></button>
+    <button id="redo" aria-label="Redo" data-label="重做" title="Redo" disabled><svg aria-hidden="true"><use href="#ahead"/></svg></button>
+  </div>
+  <div class="views">
+    <button id="gm" aria-pressed="true"><span data-zh="主持人">Game master</span></button>
+    <button id="eyes" aria-pressed="false"><svg aria-hidden="true"><use href="#sight"/></svg><span data-zh="玩家">Player</span></button>
+  </div>
+  </div>
+  <div class="rim"><div class="frame">
+    <canvas id="screen" aria-hidden="true" hidden></canvas>
+    <canvas id="flat" aria-hidden="true"></canvas>
+    <canvas id="stage" tabindex="0" aria-label="Mill map. Use arrow keys to move and keys 1 to 4 for doors." data-label="磨坊地图，用方向键移动，数字 1 至 4 控制门。" aria-describedby="hint"></canvas>
+    <div id="pins"></div>
+    <div id="loading" role="status"><span data-zh="正在点灯…">Lighting the mill…</span></div>
+  </div></div>
+  <div class="footmap">
+    <p id="hint"></p>
+    <output id="coords" aria-live="off"></output>
+  </div>
+ </section>
+ <aside aria-label="Scene controls" data-label="场景控制">
+  <div id="lumen">
+    <div class="band"><h2><label for="radius" data-zh="照明半径">Light radius</label></h2><output id="num" for="radius">9</output></div>
+    <div class="range"><input id="radius" type="range" min="3" max="16" value="9" step="1"><svg aria-hidden="true"><use href="#sun"/></svg></div>
+    <label class="switch"><span data-zh="显示网格">Show grid</span><input type="checkbox" id="grid" checked></label>
+  </div>
+  <div id="access">
+   <h2 data-zh="门扇">Doors</h2>
+   <div id="doors"></div>
+  </div>
+  <div class="edit">
+   <div class="band"><h2 data-zh="新增墙段">New walls</h2><output id="count" aria-live="off">0 / 96</output></div>
+   <button id="clear" class="text" disabled data-zh="清除新墙">Clear new walls</button>
+  </div>
+  <div class="files">
+   <button id="download"><svg aria-hidden="true"><use href="#box"/></svg><span data-zh="导出玩家 PNG">Export player PNG</span></button>
+   <div class="storage">
+    <button id="save" title="Save map as JSON"><svg aria-hidden="true"><use href="#paper"/></svg><span data-zh="保存">Save</span></button>
+    <button id="load" title="Open map JSON"><svg aria-hidden="true"><use href="#folder"/></svg><span data-zh="打开">Open</span></button>
+    <button id="start" title="Reset map"><svg aria-hidden="true"><use href="#reload"/></svg><span data-zh="重置">Reset</span></button>
+   </div>
+   <input id="file" type="file" accept=".json,application/json" aria-label="Open a Tide Mill JSON file" data-label="打开潮汐磨坊存档" hidden>
+  </div>
+ </aside>
+ </div>
+ <footer>
+  <span id="tech"></span>
+  <span id="tri"></span>
+  <span>32 × 20 <span data-zh="格">cells</span></span>
+  <span data-zh="独立作品 · Yiping Su">Independent work by Yiping Su</span>
+ </footer>
+</main>
+<div id="toast" role="status" hidden></div>
+<dialog id="notes" aria-labelledby="heading">
+ <div class="band"><h2 id="heading" data-zh="磨坊手记">Field notes</h2><button class="text" id="close" data-zh="关闭">Close</button></div>
+ <h3 data-zh="点灯看门">Follow the light</h3>
+ <p data-zh="试试按 2 打开北侧账房，切换到玩家视角。点击或拖放提灯，照明会被门、墙和方柱挡住。提灯可以越墙摆放，箱子和齿轮只作装饰。">Press 2 to open the counting room, then switch to Player. Click or drag the lantern. Doors, walls and stone piers cast shadows. Crates and gears are scenery. You can place the light beyond a wall.</p>
+ <p data-zh="选筑墙后，点击添加一格墙，拖动添加一整段。擦除只作用于新增墙。键盘操作时聚焦地图，用方向键移动，空格开始或结束筑墙，Esc 取消。按 1–4 控制门。">In Wall mode, click an edge or drag a run. Erase removes your additions. With the map focused, use the arrow keys to move and Space to start or finish a wall. Esc cancels. Keys 1–4 toggle the doors.</p>
+ <p data-zh="保存的 JSON 含全部墙和门，供主持人重新打开。只向玩家发送导出的 PNG。玩家视角仅供主持人预览，玩家自己操作网站仍可切回主持人视角。">Save writes the full layout to a local JSON file. Share only the exported PNG with players. The Player switch is a preview. Anyone with the editor can switch back.</p>
+ <h3 data-zh="光是怎样画出来的">Under the floorboards</h3>
+ <p data-zh="Rust 在每次移动时向墙角和交点发射射线。54,544 字节的 WebAssembly 模块输出可见区域的三角形，浏览器用 WebGPU 和 WGSL 着色。无法使用 WebGPU 时，网页自动换用 Canvas。玩家导出固定为 2048 × 1280。">Rust casts rays at corners and wall intersections. A 54,544-byte WebAssembly module emits triangles. The browser draws them with WebGPU and WGSL, or Canvas when unavailable. Player images use a 2048 × 1280 canvas.</p>
+ <p data-zh="独立线段求交测试中，7,301,688 次判定相符。另有 40,392 次恰好擦过墙角，未计入比较。下方数据记录了计算耗时、像素差异及测试环境。">An independent segment test agreed on 7,301,688 sight lines. Another 40,392 hit a corner exactly and were excluded. The test log covers timing, pixel differences and the test environment.</p>
+ <p data-zh="Yiping Su 的个人练习。程序绘图，代码和测试使用了 Codex 辅助。没有客户素材。">An independent study by Yiping Su. The map was drawn in code, with Codex assistance on the project and tests. No client assets were used.</p>
+ <a id="log" href="checks.txt" target="_blank" rel="noopener" data-zh="查看测试记录 ↗">Read the test log ↗</a>
+<a id="core" href="core.txt" download="tide_mill.rs" data-zh="下载 Rust 源码及测试 ↓">Rust source and tests ↓</a>
+</dialog>
+</body></html>

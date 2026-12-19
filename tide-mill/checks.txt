@@ -1,0 +1,70 @@
+TIDE MILL    /    Yiping Su    /    December 2026
+
+01   Is a point visible?
+
+The light sits at a cell centre. The map measures 32 by 20 cells.
+The base plan has 40 fixed segments, four map bounds and four doors.
+User strokes can cross or meet existing segments. Collinear overlaps
+are rejected. The player preview uses a new line-of-sight polygon
+after every move or wall change. The light radius is applied separately.
+
+From the editor folder, download core.txt as tide_mill.rs. The file
+contains the Rust code and its tests. Build with Rust 1.100.1.
+
+  rustc --edition 2024 --test -C opt-level=3 tide_mill.rs -o tide_test
+  ./tide_test --nocapture
+
+All 640 lantern cells times 16 door combinations were exercised.
+The reference test uses integer segment intersections. A separate
+even-odd test classifies the same target with the computed polygon.
+
+  Plan             Comparisons   Corner hits set aside   Differences
+  Base               6,517,216                  36,384             0
+  Eight new walls      784,472                   4,008             0
+
+The edited case samples every third source row and column.
+Corner hits need an explicit coverage rule and were excluded.
+
+02   How long does the visibility solve take?
+
+  v26.15.1 Node.js on win32 x64    WebAssembly size 54544 B
+  SHA-256  e58119338533bb747d2fcd1792ae4412ee9dfc50e575256e7c6645281418599b
+
+  Added walls    Measured calls    Median (ms)    P95 (ms)
+  0              3200              0.0267         0.0390
+  96             3200              0.1500         0.2837
+
+One local run after 800 warm-up calls per case. Includes the JavaScript
+wrapper, the wall key, the Rust solve and a copy of the triangle data.
+The source moves on each call, with a new door mask every 80 calls.
+The 96 strokes were short horizontal segments added in row order.
+These numbers exclude image loading, painting and GPU work.
+
+03   Where do the two rendering paths disagree?
+
+Chrome 159.0.8154.108 on Windows, WebGPU bgra8unorm versus Canvas 2D.
+The same white test map makes stray light obvious over dark surfaces.
+The 15 cases include opposite map corners, a light inside a support,
+extra walls and a GM preview.
+
+  Frames                                    15
+  Pixels compared                           39321600
+  Largest RGB channel difference over 4     1591
+  Outside neighbouring red range by over 4  0
+  Independent lit / blocked samples         96273 / 708012
+  Extra shadow / light after tolerance      0 / 0
+
+Each difference over 4 is checked against a 3 by 3 neighbourhood of
+the red channel on the GPU image. Independent sight probes use a
+seven-pixel stride on both axes, with a one-pixel corner tolerance.
+
+The first Canvas version used antialiased clipping. Three corner
+pixels sat below the neighbouring GPU range. Integer scanline spans
+removed those discrepancies. Edge pixels can still differ between
+devices. The results here are limited to the fixtures above.
+
+The PNG is rendered from a separate opaque canvas. Save files include
+the full map state. Only the exported PNG is intended for players.
+
+Independent project built with Codex assistance. Fonts under the SIL
+Open Font License. See OFL.txt in this directory.

@@ -1,0 +1,485 @@
+//! Tide Mill, Yiping Su. Independent study with Codex assistance.
+//! Save as tide_mill.rs to run locally with a Rust 2024 edition compiler.
+//! rustc --edition 2024 --test -C opt-level=3 tide_mill.rs -o tide_test
+//! ./tide_test --nocapture
+//! A deterministic visibility fan for an orthogonal map editor.
+//! All segments and lights are on a half-cell lattice. No allocations cross the ABI.
+mod plan {
+    // Tidal mill. Coordinates are grid corners with positive Y pointing south.
+    // The channel, apron and loading pier sit outside these walls.
+    pub const WIDTH: i32 = 32;
+    pub const HEIGHT: i32 = 20;
+    pub const MAX_EDGES: usize = 96;
+    pub const BUILDING: &[[i32; 4]] = &[
+        // West wall. Two landings and an arch leading to the yard.
+        [3, 4, 3, 8],
+        [3, 10, 3, 15],
+        [3, 4, 10, 4],
+        [10, 4, 10, 2],
+        [10, 2, 20, 2],
+        [20, 2, 20, 4],
+        [20, 4, 23, 4],
+        [23, 4, 23, 7],
+        [23, 7, 28, 7],
+        [28, 7, 28, 15],
+        [28, 15, 22, 15],
+        [22, 15, 22, 17],
+        [22, 17, 19, 17],
+        [17, 17, 10, 17],
+        [10, 17, 10, 15],
+        [10, 15, 3, 15],
+        // West loading hall and stores.
+        [10, 4, 10, 8],
+        [10, 10, 10, 15],
+        [3, 11, 6, 11],
+        [8, 11, 10, 11],
+        // Wheel house and inspection office.
+        [10, 6, 14, 6],
+        [16, 6, 20, 6],
+        [20, 4, 20, 10],
+        [20, 12, 20, 14],
+        [20, 14, 22, 14],
+        [22, 14, 22, 15],
+        // Principal supports of the mill.
+        [12, 8, 13, 8],
+        [13, 8, 13, 9],
+        [13, 9, 12, 9],
+        [12, 9, 12, 8],
+        [12, 12, 13, 12],
+        [13, 12, 13, 13],
+        [13, 13, 12, 13],
+        [12, 13, 12, 12],
+        // Bridge crane bearings.
+        [17, 12, 18, 12],
+        [18, 12, 18, 13],
+        [18, 13, 17, 13],
+        [17, 13, 17, 12],
+        [24, 9, 24, 11],
+        [24, 11, 26, 11],
+    ];
+    pub const GATES: &[[i32; 4]] = &[
+        [10, 8, 10, 10],
+        [14, 6, 16, 6],
+        [20, 10, 20, 12],
+        [17, 17, 19, 17],
+    ];
+}
+pub use plan::*;
+use std::cell::RefCell;
+use std::f64::consts::TAU;
+const BORDER: [[i32; 4]; 4] = [
+    [0, 0, WIDTH, 0],
+    [WIDTH, 0, WIDTH, HEIGHT],
+    [WIDTH, HEIGHT, 0, HEIGHT],
+    [0, HEIGHT, 0, 0],
+];
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+struct Wall {
+    vertical: bool,
+    h: i32,
+    l: i32,
+    r: i32,
+}
+impl Wall {
+    fn new(p: [i32; 4]) -> Option<Self> {
+        let [x, y, u, v] = p;
+        if !(0..=WIDTH).contains(&x)
+            || !(0..=WIDTH).contains(&u)
+            || !(0..=HEIGHT).contains(&y)
+            || !(0..=HEIGHT).contains(&v)
+        {
+            return None;
+        }
+        if x == u && y != v {
+            Some(Self {
+                vertical: true,
+                h: x,
+                l: y.min(v),
+                r: y.max(v),
+            })
+        } else if y == v && x != u {
+            Some(Self {
+                vertical: false,
+                h: y,
+                l: x.min(u),
+                r: x.max(u),
+            })
+        } else {
+            None
+        }
+    }
+    fn flat(self) -> [i32; 4] {
+        if self.vertical {
+            [self.h, self.l, self.h, self.r]
+        } else {
+            [self.l, self.h, self.r, self.h]
+        }
+    }
+    fn intersects(self, b: Self) -> bool {
+        self.vertical == b.vertical && self.h == b.h && self.l < b.r && self.r > b.l
+    }
+    // Return the nearer positive hit. Endpoint tolerance only covers round-off.
+    fn hit(self, src: [f64; 2], delta: [f64; 2], max: f64) -> f64 {
+        let i = usize::from(!self.vertical);
+        if delta[i].abs() < 1e-13 {
+            return max;
+        }
+        let t = (self.h as f64 - src[i]) / delta[i];
+        if t < 0.0 || t >= max {
+            return max;
+        }
+        let along = src[1 - i] + t * delta[1 - i];
+        if along < self.l as f64 - 1e-9 || along > self.r as f64 + 1e-9 {
+            max
+        } else {
+            t
+        }
+    }
+}
+#[derive(Default)]
+struct Plan {
+    solid: Vec<Wall>,
+    gates: Vec<Wall>,
+    added: Vec<Wall>,
+    corners: Vec<[i32; 2]>,
+    active: Vec<Wall>,
+    angles: Vec<f64>,
+    rim: Vec<[f32; 2]>,
+    triangles: Vec<[f32; 2]>,
+    changed: bool,
+    last_open: Option<u32>,
+}
+impl Plan {
+    fn make() -> Self {
+        let solid = BUILDING
+            .iter()
+            .chain(&BORDER)
+            .map(|&w| Wall::new(w).unwrap())
+            .collect();
+        let gates = GATES.iter().map(|&w| Wall::new(w).unwrap()).collect();
+        Self {
+            solid,
+            gates,
+            changed: true,
+            ..Default::default()
+        }
+    }
+    fn add(&mut self, w: [i32; 4]) -> bool {
+        let Some(w) = Wall::new(w) else { return false };
+        if self.added.len() >= MAX_EDGES
+            || self
+                .solid
+                .iter()
+                .chain(&self.gates)
+                .chain(&self.added)
+                .any(|v| v.intersects(w))
+        {
+            return false;
+        }
+        self.added.push(w);
+        self.changed = true;
+        true
+    }
+    fn sync(&mut self, open: u32) {
+        if !self.changed && self.last_open == Some(open) {
+            return;
+        }
+        self.active.clone_from(&self.solid);
+        for (i, &g) in self.gates.iter().enumerate() {
+            if open & (1 << i) == 0 {
+                self.active.push(g)
+            }
+        }
+        self.active.extend_from_slice(&self.added);
+        self.corners.clear();
+        for (i, w) in self.active.iter().enumerate() {
+            let [x, y, u, v] = w.flat();
+            self.corners.extend([[x, y], [u, v]]);
+            // Include crossing points when a user draws across an existing segment.
+            for b in &self.active[..i] {
+                if w.vertical == b.vertical {
+                    continue;
+                }
+                let (a, h) = if w.vertical { (w, b) } else { (b, w) };
+                if h.l < a.h && a.h < h.r && a.l < h.h && h.h < a.r {
+                    self.corners.push([a.h, h.h])
+                }
+            }
+        }
+        self.corners.sort_unstable();
+        self.corners.dedup();
+        self.changed = false;
+        self.last_open = Some(open)
+    }
+    fn sample(&self, point: [f64; 2], ray: [f64; 2]) -> f64 {
+        self.active.iter().fold(1e4, |t, w| w.hit(point, ray, t))
+    }
+    fn solve(&mut self, x: i32, y: i32, open: u32) -> usize {
+        self.triangles.clear();
+        self.rim.clear();
+        if !(0..WIDTH).contains(&x) || !(0..HEIGHT).contains(&y) || open >= 1 << GATES.len() {
+            return 0;
+        }
+        self.sync(open);
+        let src = [x as f64 + 0.5, y as f64 + 0.5];
+        self.angles.clear();
+        for &[u, v] in &self.corners {
+            let a = (v as f64 - src[1]).atan2(u as f64 - src[0]);
+            // Include both sides of the corner, even if one side is fully occluded.
+            for step in [-0.0000016, 0.0, 0.0000016] {
+                self.angles.push((a + step).rem_euclid(TAU))
+            }
+        }
+        self.angles.sort_unstable_by(f64::total_cmp);
+        self.angles.dedup_by(|a, b| (*a - *b).abs() < 1e-10);
+        for a in &self.angles {
+            let (s, c) = a.sin_cos();
+            let k = self.sample(src, [c, s]);
+            let p = [(src[0] + c * k) as f32, (src[1] + s * k) as f32];
+            if self.rim.last() != Some(&p) {
+                self.rim.push(p)
+            }
+        }
+        if self.rim.last() == self.rim.first() {
+            self.rim.pop();
+        }
+        let o = [src[0] as f32, src[1] as f32];
+        for j in 0..self.rim.len() {
+            self.triangles
+                .extend([o, self.rim[j], self.rim[(j + 1) % self.rim.len()]])
+        }
+        self.triangles.len()
+    }
+}
+thread_local! {static STATE:RefCell<Plan>=RefCell::new(Plan::make());}
+#[unsafe(no_mangle)]
+pub extern "C" fn dim(i: i32) -> i32 {
+    match i {
+        0 => WIDTH,
+        1 => HEIGHT,
+        2 => BUILDING.len() as i32,
+        3 => GATES.len() as i32,
+        4 => MAX_EDGES as i32,
+        _ => -1,
+    }
+}
+#[unsafe(no_mangle)]
+pub extern "C" fn edge(index: usize, coordinate: usize) -> i32 {
+    if coordinate >= 4 {
+        return -1;
+    }
+    BUILDING
+        .iter()
+        .chain(GATES)
+        .nth(index)
+        .map(|w| w[coordinate])
+        .unwrap_or(-1)
+}
+#[unsafe(no_mangle)]
+pub extern "C" fn clear_edges() {
+    STATE.with_borrow_mut(|g| {
+        g.added.clear();
+        g.changed = true
+    })
+}
+#[unsafe(no_mangle)]
+pub extern "C" fn add_edge(x: i32, y: i32, u: i32, v: i32) -> i32 {
+    STATE.with_borrow_mut(|g| i32::from(g.add([x, y, u, v])))
+}
+#[unsafe(no_mangle)]
+pub extern "C" fn solve(x: i32, y: i32, open: u32) -> usize {
+    STATE.with_borrow_mut(|g| g.solve(x, y, open))
+}
+#[unsafe(no_mangle)]
+pub extern "C" fn vertices() -> *const [f32; 2] {
+    STATE.with_borrow(|g| g.triangles.as_ptr())
+}
+#[unsafe(no_mangle)]
+pub extern "C" fn boundary() -> usize {
+    STATE.with_borrow(|g| g.rim.len())
+}
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn invalid() {
+        let mut p = Plan::make();
+        assert_eq!(p.solve(32, 0, 0), 0);
+        assert_eq!(p.solve(0, -1, 0), 0);
+        assert_eq!(p.solve(15, 2, 16), 0);
+        for bad in [
+            [0, 0, 0, 0],
+            [5, 7, 6, 9],
+            [32, 0, 32, 8],
+            [10, 8, 10, 9],
+            [25, 0, 33, 0],
+            [-1, 4, 7, 4],
+            [3, 6, 3, 8],
+        ] {
+            assert!(!p.add(bad));
+        }
+        assert!(p.add([9, 8, 8, 8]));
+        assert!(!p.add([8, 8, 10, 8]));
+    }
+    #[test]
+    fn four_doors_change_line_of_sight() {
+        let mut p = Plan::make();
+        for (i, &[a, b, c, d]) in GATES.iter().enumerate() {
+            let s = if a == c {
+                [a as f64 - 0.5, b as f64 + 0.5]
+            } else {
+                [a as f64 + 0.5, b as f64 - 0.5]
+            };
+            let v = if a == c { [1., 0.] } else { [0., 1.] };
+            p.sync(0);
+            assert_eq!(p.sample(s, v), 0.5);
+            p.sync(1 << i);
+            assert!(p.sample(s, v) > 1.);
+            assert!(c > a || d > b)
+        }
+    }
+    #[test]
+    fn crossing() {
+        let mut p = Plan::make();
+        assert!(p.add([6, 7, 9, 7]));
+        assert!(p.add([7, 6, 7, 10]));
+        p.sync(7);
+        assert!(p.corners.contains(&[7, 7]));
+        assert_eq!(p.sample([6.5, 6.5], [1., 0.]), 0.5)
+    }
+    #[test]
+    fn every_origin_and_door_mask() {
+        let mut p = Plan::make();
+        for open in 0..16 {
+            for y in 0..HEIGHT {
+                for x in 0..WIDTH {
+                    let n = p.solve(x, y, open);
+                    assert!(n >= 12 && n % 3 == 0);
+                    assert_eq!(p.rim.len(), n / 3);
+                    assert!(p.rim.iter().all(|v| (-0.00001..=32.00001).contains(&v[0])
+                        && (-0.00001..=20.00001).contains(&v[1])));
+                    assert_eq!(p.triangles[1], p.triangles[n - 1]);
+                }
+            }
+        }
+    }
+    #[test]
+    fn maximum_custom_edges() {
+        let mut p = Plan::make();
+        'outer: for y in 1..HEIGHT {
+            for x in 1..WIDTH - 1 {
+                p.add([x, y, x + 1, y]);
+                if p.added.len() == MAX_EDGES {
+                    break 'outer;
+                }
+            }
+        }
+        assert!(!p.add([5, 18, 7, 18]));
+        assert!(p.solve(1, 1, 0) > 0);
+    }
+}
+
+#[cfg(test)]
+mod reference {
+    //! Test the fan independently with integer segment crossings and an even-odd fill.
+    //! Origins are cell centres. Targets are interior samples offset in 32nds of a cell.
+    use super::*;
+    type XY = [i32; 2];
+    fn side(a: XY, b: XY, p: XY) -> i32 {
+        (b[0] - a[0]) * (p[1] - a[1]) - (b[1] - a[1]) * (p[0] - a[0])
+    }
+    fn visible(a: XY, b: XY, edges: &[(XY, XY)]) -> Option<bool> {
+        for &(s, t) in edges {
+            // A sample exactly tangent to a corner has no unique silhouette convention.
+            if side(s, t, a).signum() == side(s, t, b).signum() {
+                continue;
+            }
+            let a1 = side(a, b, s);
+            let b1 = side(a, b, t);
+            if a1 == 0 || b1 == 0 {
+                return None;
+            }
+            if a1.signum() != b1.signum() {
+                return Some(false);
+            }
+        }
+        Some(true)
+    }
+    fn inside(p: XY, ring: &[[f32; 2]]) -> bool {
+        let (x, y) = (p[0] as f64 / 32., p[1] as f64 / 32.);
+        let mut a = *ring.last().unwrap();
+        let mut yes = false;
+        for &b in ring {
+            let (x0, y0, x1, y1) = (a[0] as f64, a[1] as f64, b[0] as f64, b[1] as f64);
+            if (y0 > y) != (y1 > y) && x < x0 + (x1 - x0) * (y - y0) / (y1 - y0) {
+                yes = !yes
+            }
+            a = b;
+        }
+        yes
+    }
+    fn probe(m: &mut Plan, skip: usize) -> (u64, u64) {
+        let (mut tested, mut tangent) = (0, 0);
+        for mask in 0..16 {
+            let mut edges = Vec::new();
+            for [a, b, c, d] in BUILDING
+                .iter()
+                .copied()
+                .chain(
+                    GATES
+                        .iter()
+                        .enumerate()
+                        .filter(|(j, _)| mask & (1 << j) == 0)
+                        .map(|(_, &g)| g),
+                )
+                .chain(m.added.iter().map(|w| w.flat()))
+            {
+                edges.push(([a * 32, b * 32], [c * 32, d * 32]))
+            }
+            for y in (0..HEIGHT).step_by(skip) {
+                for x in (0..WIDTH).step_by(skip) {
+                    let src = [32 * x + 16, 32 * y + 16];
+                    m.solve(x, y, mask);
+                    for j in 0..HEIGHT {
+                        for i in 0..WIDTH {
+                            let dst = [32 * i + 11, 32 * j + 21];
+                            if let Some(expected) = visible(src, dst, &edges) {
+                                tested += 1;
+                                assert_eq!(
+                                    expected,
+                                    inside(dst, &m.rim),
+                                    "gate mask {mask} origin {x} {y} target {i} {j}"
+                                );
+                            } else {
+                                tangent += 1
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        (tested, tangent)
+    }
+    #[test]
+    fn oracle() {
+        let mut p = Plan::make();
+        let (total, tangent) = probe(&mut p, 1);
+        assert_eq!(total + tangent, 6553600);
+        println!("base comparisons {total} tangent {tangent}");
+        for w in [
+            [14, 10, 19, 10],
+            [15, 8, 15, 11],
+            [12, 11, 16, 11],
+            [25, 8, 25, 14],
+            [1, 3, 15, 3],
+            [5, 6, 5, 13],
+            [11, 7, 14, 7],
+            [18, 6, 18, 11],
+        ] {
+            assert!(p.add(w));
+        }
+        let (total, tangent) = probe(&mut p, 3);
+        println!("edited comparisons {total} tangent {tangent}");
+        assert_eq!(total + tangent, 16 * 7 * 11 * 640);
+    }
+}
