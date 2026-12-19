@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'self';style-src 'self';img-src 'self' data:;font-src 'self';base-uri 'none';form-action 'none';object-src 'none'">
+<title>Chain Mail · A stamp puzzle</title>
+<meta name="description" content="Join illustrated stamps to make English word pairs. A little word puzzle by Yiping Su.">
+<link rel="icon" href="flight.svg"><link rel="stylesheet" href="post.css">
+<script src="sheet.js" defer></script><script src="start.js" defer></script>
+</head>
+<body>
+<svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<symbol viewBox="0 0 24 24" id="speaker"><path d="M3 9h4l5-5v16l-5-5H3ZM16 9q3 3 0 6M19 6q6 6 0 12"/></symbol>
+<symbol viewBox="0 0 24 24" id="quiet"><path d="M3 9h4l5-5v16l-5-5H3ZM16 9l6 6m0-6-6 6"/></symbol>
+<symbol viewBox="0 0 24 24" id="postmark"><path d="M5 3h14a2 2 0 0 0 2 2v14a2 2 0 0 0-2 2H5a2 2 0 0 0-2-2V5a2 2 0 0 0 2-2ZM3 8v1m0 3v1m0 3v1M21 8v1m0 3v1m0 3v1"/><path d="m7 16 4-6 3 4 2-2 2 4Z"/><circle cx="15" cy="8" r=".8"/></symbol>
+<symbol viewBox="0 0 24 24" id="bulb"><path d="M9 17c0-3-4-4-4-8a7 7 0 0 1 14 0c0 4-4 5-4 8Zm1 4h4M9 9a3 3 0 0 1 3-3"/></symbol>
+<symbol viewBox="0 0 24 24" id="reset"><path d="M3 4v6h6M4 10a8 8 0 1 1 2 8"/></symbol>
+<symbol viewBox="0 0 24 24" id="forward"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
+<symbol viewBox="0 0 24 24" id="cross"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+</svg>
+<div class="coast" aria-hidden="true"></div>
+<main>
+ <header>
+  <div class="wordmark"><img src="flight.svg" alt=""><h1 lang="en">Chain Mail</h1></div>
+  <nav aria-label="Game controls" data-l="游戏选项">
+   <button id="book" title="Postmark album" aria-label="Postmark album" data-l="邮戳册"><svg aria-hidden="true"><use href="#postmark"/></svg><span id="n">0 / …</span></button>
+   <button id="audio" aria-label="Sound" data-l="音效" aria-pressed="true" title="Sound"><svg aria-hidden="true"><use id="speakerIcon" href="#speaker"/></svg></button>
+   <button id="help" aria-label="How to play" data-l="玩法" title="How to play">?</button>
+   <button id="lang" aria-label="中文提示" data-l="English clues" title="中文提示" data-zh="EN">中</button>
+  </nav>
+ </header>
+ <section class="envelope" aria-labelledby="clue">
+ <div class="face">
+  <div class="topline">
+    <span id="serial"></span><div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
+    <button id="hint"><svg aria-hidden="true"><use href="#bulb"/></svg><span data-zh="提示">Hint</span></button>
+  </div>
+  <div id="puzzle">
+   <div id="read" aria-live="polite" aria-atomic="true">
+    <h2 id="clue" data-zh="正在整理邮票…" tabindex="-1">Sorting the mail…</h2>
+    <p id="join"></p>
+   </div>
+   <div id="stage">
+    <ol id="chain" aria-label="Word chain" data-l="单词接龙">
+      <li class="slot"></li><li class="arrow" aria-hidden="true"></li><li class="slot"></li><li class="arrow" aria-hidden="true"></li><li class="slot"></li><li class="arrow" aria-hidden="true"></li><li class="slot"></li>
+    </ol>
+    <div class="guide"><span id="instruction"></span></div>
+    <div id="bank" role="group" aria-label="Available stamps" data-l="可选邮票">
+      <button class="tile" id="t0"></button><button class="tile" id="t1"></button><button class="tile" id="t2"></button><button class="tile" id="t3"></button><button class="tile" id="t4"></button>
+    </div>
+   </div>
+   <div class="under"><button id="restart"><svg aria-hidden="true"><use href="#reset"/></svg><span data-zh="重来">Restart</span></button><p id="feedback" role="status"></p></div>
+  </div>
+  <section id="arrival" aria-labelledby="done" hidden>
+    <div id="seal" aria-hidden="true"><small>CHAIN MAIL</small><strong id="postno">01</strong><small>AIR POST</small></div>
+    <h2 id="done" tabindex="-1"></h2><p id="reward" role="status"></p>
+    <ol id="words"></ol>
+    <div class="choices"><button id="again" data-zh="再玩这封">Replay</button><button id="next" class="primary"><span id="forwardText">Next letter</span><svg aria-hidden="true"><use href="#forward"/></svg></button></div>
+  </section>
+ </div>
+ </section>
+ <footer><span id="storage"></span><a id="author" href="../work/">Yiping Su ↗</a></footer>
+</main>
+<dialog id="album" aria-labelledby="cover">
+ <div class="between"><h2 id="cover" data-zh="邮戳册">Postmark album</h2><button id="shut" aria-label="Close" data-l="关闭"><svg aria-hidden="true"><use href="#cross"/></svg></button></div>
+ <p id="total"></p>
+ <div id="sheets"></div>
+ <p id="saved"></p>
+</dialog>
+<dialog id="rules" aria-labelledby="how">
+ <div class="between"><h2 id="how" data-zh="怎么玩">How to play</h2><button id="dismiss" aria-label="Close" data-l="关闭"><svg aria-hidden="true"><use href="#cross"/></svg></button></div>
+ <p data-zh="读线索，从下面五枚邮票里选一枚，接到上一个英文词的后面。两个词连起来，要能解释这条线索。">Read the clue. Pick a stamp to join the last word. Together, the two words should answer the clue.</p>
+ <p class="example"><b>SUN + SET → SUNSET</b><br><b>SET + BACK → SETBACK</b></p>
+ <p data-zh="可以是一个合成词，也可以是常用短语。每封信一共三步，剩下两枚邮票不用。答错了可以再试。键盘按 1 到 5 从左到右选邮票，H 键提示。">Compounds and two-word phrases both count. Finish three pairs. Two stamps stay on the sheet. Try again if you miss. Use 1–5 from the left or H for a hint.</p>
+ <p data-zh="每封信首次送达获得一枚邮戳。可从邮戳册任选一关。进度仅在此浏览器中保存，不能兑换现金。">Each letter earns one postmark on its first delivery. Open the album to pick any letter. Progress stays in this browser. Stamps have no cash value.</p>
+ <div class="links"><a href="checks.txt" target="_blank" rel="noopener" data-zh="测试记录 ↗">Test notes ↗</a><a href="licences.txt" target="_blank" rel="noopener" data-zh="字体及代码许可 ↗">Credits ↗</a></div>
+ <p id="about"></p>
+ <button class="primary" id="play" data-zh="继续游戏">Back to the game</button>
+</dialog>
+<noscript>Enable JavaScript to play.</noscript>
+</body></html>

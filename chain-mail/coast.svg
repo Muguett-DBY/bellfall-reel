@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 960" fill="none">
+<defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#79add5"/><stop offset=".48" stop-color="#f7d8b3"/><stop offset=".70" stop-color="#ffc694"/></linearGradient>
+ <linearGradient id="bay" x2="0" y2="1"><stop stop-color="#568cb5"/><stop offset="1" stop-color="#194575"/></linearGradient>
+ <pattern id="grain" width="71" height="79" patternUnits="userSpaceOnUse"><path d="M1 14h6M34 51h3M56 10h4M17 27h8M40 65h6M3 62h2M48 30h6M25 5h3M12 45h3M58 72h2" stroke="#f7f3d7" stroke-width="1" opacity=".16"/></pattern>
+ <g id="cloud"><path d="M0 43Q9 29 44 31Q53 5 82 21Q115 -12 143 19Q184 10 192 33Q230 32 250 43Z" fill="#fff5d9"/><path d="M14 52h72m15 0h41m-80 13h58" stroke="#fff5d9" stroke-width="4" stroke-linecap="round"/></g>
+ <g id="flight"><path d="M0 0Q15 -2 27 9Q34 -4 54 -7" stroke="#283f67" stroke-width="3.6" stroke-linecap="round"/></g>
+ <g id="boat"><path d="M-25 0H38L28 10h-45Z" fill="#203E68"/><path d="M4 -73V3" stroke="#203E68" stroke-width="3"/><path d="M0 -65V-7H-24Z" fill="#fff6cf"/><path d="M10 -48V-8H35Z" fill="#ec6546"/><path d="M-31 17h48m-12 9h24" stroke="#afd1d9" stroke-width="3.6"/></g>
+ <g id="pane"><path d="M0 0H20V28H0Z" fill="#24365b"/><path d="M4 4H16V23H4Z" fill="#ffc662"/><path d="M10 3V25M3 13H16" stroke="#263b61" stroke-width="3"/></g>
+ <g id="cabin"><path d="M0 36L43 0 86 36V100H0Z" fill="#ffecbf"/><path d="M86 36H139V100H86Z" fill="#d28b6b"/><path d="M43 0H104L148 39H83Z" fill="#cc4738"/><path d="M-7 39L43 -4 89 37" stroke="#923a3c" stroke-width="9"/><path d="M18 100V58H39V100" fill="#274068"/><use href="#pane" x="51" y="55"/><use href="#pane" x="96" y="55"/></g>
+ <g id="rock"><path d="M0 50L22 9 69 0 115 22 130 51Z" fill="#20355a"/><path d="M0 50L22 9 69 0 43 14Z" fill="#5b7090"/><path d="M73 4L95 30 123 45 114 21Z" fill="#394a6c"/></g>
+</defs>
+<path fill="url(#sky)" d="M0 0H1600V960H0Z"/>
+<circle cx="1364" cy="472" r="157" fill="#ffda9b" opacity=".64"/><circle cx="1364" cy="472" r="121" fill="#ffedb6"/>
+<use href="#cloud" transform="translate(-141 197) scale(1.71)" opacity=".86"/>
+<use href="#cloud" transform="translate(274 357) scale(.84)" opacity=".72"/>
+<use href="#cloud" transform="translate(1311 148) scale(1.7)" opacity=".71"/>
+<use href="#cloud" transform="translate(1084 217) scale(.75)" opacity=".63"/>
+<use href="#cloud" transform="translate(1450 475) scale(1.15)" opacity=".82"/>
+<use href="#flight" transform="translate(198 153) rotate(8) scale(1.2)"/><use href="#flight" transform="translate(151 190) scale(.68)"/><use href="#flight" transform="translate(270 201) rotate(-13) scale(.7)"/>
+<use href="#flight" transform="translate(1256 492) scale(.74)"/><use href="#flight" transform="translate(1460 371) scale(.84)"/>
+<path d="M0 492L132 530 204 579 303 541 365 564 516 500 697 546 824 549 1117 543 1249 600 1370 545 1410 559 1546 475 1600 501V691H0Z" fill="#8e85a0"/>
+<path d="M0 574L93 559 230 633 322 619 426 576 767 626 1047 565 1292 618 1343 614 1431 547 1505 564 1600 522V689H0Z" fill="#526a91"/>
+<path d="M0 641H1600V960H0Z" fill="url(#bay)"/>
+<path d="M4 646H1599M177 674H313M234 708H428M1163 702H1320M980 813H1380M300 817H535M359 911H488M1325 735H1500M196 798H373M1278 775H1508" opacity=".64" stroke="#bed8db" stroke-width="4"/>
+<path stroke="#ffe2a1" stroke-width="4" stroke-linecap="round" d="M1270 651h163m-119 10h90m-109 9h107m-76 12h61m-83 11h63m-15 11h57m-72 15h46m-72 14h50m-27 20h40m-2 21h13"/>
+<g transform="translate(1262 282) rotate(-10)">
+ <path d="M5 41Q-63 135 -152 85T-303 133" stroke="#fff9de" stroke-dasharray="12 11" stroke-width="4"/>
+ <path d="M5 50L-20 6 -7 6 38 34Z" fill="#bc352e" stroke="#233b62" stroke-width="4"/>
+ <path d="M100 38L53 -5 83 -5 154 35Z" fill="#db4738" stroke="#233b62" stroke-width="4"/>
+ <path d="M0 35Q182 -7 181 42Q176 79 4 51Z" fill="#ed5940" stroke="#233b62" stroke-width="4"/>
+ <path d="M11 38L154 30 153 39 11 47Z" fill="#fff4cf"/>
+ <path d="M95 15H138L150 32H97Z" fill="#78b9d7" stroke="#233b62" stroke-width="4"/>
+ <path d="M110 16V31M161 20V58M181 40H192M193 5V77" stroke="#243858" stroke-width="5"/>
+ <path d="M73 42L128 44 59 88 22 88Z" fill="#e3513b" stroke="#233b62" stroke-width="4"/>
+ <path d="M48 76H78L64 84H31Z" fill="#fff4cf"/>
+ <circle cx="131" cy="68" r="10" fill="#233b62"/><circle cx="131" cy="68" r="4" fill="#ffdc92"/>
+</g>
+<use href="#boat" transform="translate(293 741) scale(.93)"/>
+<use href="#boat" transform="translate(1246 683) scale(.58)"/>
+<use href="#boat" transform="translate(1196 852) scale(1.28)"/>
+<path d="M0 602L92 560 146 591 183 636 231 663 243 712 274 755 201 784 52 788 0 756Z" fill="#264466"/>
+<path d="M32 601L81 562 126 579 162 611 197 651 233 671 198 687 156 664 91 676Z" fill="#566986"/>
+<g transform="translate(139 414)">
+ <path d="M-26 0H26L43 232H-44Z" fill="#ffedc1" stroke="#263457" stroke-width="5"/>
+ <path d="M-29 43H28L33 93H-33ZM-37 148H37L40 194H-40Z" fill="#df553f"/>
+ <path d="M11 2H24L41 228H12Z" fill="#542849" opacity=".24"/>
+ <path d="M-25 1V-49H25V1Z" fill="#ffe582" stroke="#243757" stroke-width="5"/>
+ <path d="M-8 -49V0M8 -49V0M-44 3H44M-38 -16H38M-37 -16V3M37 -16V3" stroke="#243757" stroke-width="5"/>
+ <path d="M-36 -49L0 -78 36 -49Z" fill="#cf493d" stroke="#263457" stroke-width="5"/>
+ <path d="M0 -78V-103" stroke="#263457" stroke-width="4"/><circle cy="-104" r="6" fill="#263457"/>
+ <path d="M-25 -33L-156 -60V12L-25 -17Z" fill="#fff6cb" opacity=".56"/>
+ <path d="M-12 116V129M-12 58V70M-12 163V178M-10 208V229" stroke="#253254" stroke-width="11"/>
+</g>
+<use href="#cabin" transform="translate(-9 544) scale(1.1)"/><use href="#cabin" transform="translate(127 603) scale(.68)"/>
+<path d="M0 650H132L223 696 174 718 20 704Z" fill="#20385f"/>
+<use href="#rock" transform="translate(113 715) scale(1.22)"/><use href="#rock" transform="translate(-43 698) scale(1.8)"/>
+<path d="M0 798Q106 771 168 851Q260 828 330 928L435 960H0Z" fill="#263a65"/>
+<path d="M1242 960Q1249 868 1363 837Q1471 769 1600 713V960Z" fill="#1e385f"/>
+<path d="M1322 756V724L1400 694 1460 664 1530 650 1600 596V834L1536 818 1460 786 1381 780Z" fill="#4a5b80"/>
+<use href="#cabin" transform="translate(1480 568) scale(1.18)"/>
+<use href="#cabin" transform="translate(1354 647) scale(.82)"/>
+<use href="#cabin" transform="translate(1436 682) scale(1.38)"/>
+<use href="#rock" transform="translate(1316 730) scale(1.37)"/><use href="#rock" transform="translate(1440 769) scale(1.58)"/>
+<path d="M77 881Q149 788 281 943M1466 900Q1531 817 1610 882" stroke="#41567e" stroke-width="13"/>
+<path d="M0 0H1600V960H0Z" fill="url(#grain)"/>
+</svg>

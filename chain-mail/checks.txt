@@ -1,0 +1,63 @@
+CHAIN MAIL     /     TEST NOTES     /     DECEMBER 2026
+An independent browser puzzle by Yiping Su.
+
+Open the album to play any letter in this preview. The public edition
+has six letters. The review edition has 24 letters, 72 clues and 99
+individual word stamps. Clues can be switched between English and Chinese.
+The word pairs are English in both modes.
+
+What happens on the last move
+
+A completed three-word sequence is checked against its route. Only a
+valid sequence may request the postmark. One read-write IndexedDB
+transaction reads and inserts the unique route key. The total is the
+number of known keys, with no second balance to update. Tabs are notified
+after commit. With storage disabled, marks last for the current page only.
+
+This is local game progress. There is no paid currency or server account.
+People can change or clear the data on their own devices.
+
+One bug worth catching
+
+In an early shuffle, the answer to the first clue was never in the
+leftmost slot. The order now varies across the 24 letters. Each possible
+slot is correct four or five times at each step of the chain.
+
+Correct slot      1     2     3     4     5
+First clue        5     5     4     5     5
+Second clue       5     5     5     4     5
+Third clue        5     4     5     5     5
+
+Tests on the review edition
+
+For each letter, the test tried all 125 ordered triples drawn from its
+five candidates, including repetitions. Of the 3,000 triples, 24 passed.
+Separate play tests made 72 correct choices, tried 216 distractors and
+invoked 72 disabled choices per complete run. Replaying a letter and
+reloading at the end left the total at 24.
+
+Browser on Windows                    Runs      Layout checks
+Chrome 159.0.8154.108                    2                 190
+Firefox 162.0                            2                 190
+WebKit 27.2                              2                 190
+
+Runs cover both clue languages. Layout checks cover 45 viewports in
+play and results plus five album sizes per language. Widths run from
+320 to 2,560 CSS pixels. These were automated browser checks. Actual
+phones, native wrappers and user studies were outside this test.
+
+A two-tab test in each browser delivered the first letter concurrently.
+One tab earned a mark, the other reported a replay. Both showed a single
+mark after a reload. A second delivery in one tab appeared in the other.
+
+Chrome also ran with simulated touch, storage disabled and no WebGL.
+A separate test dropped the WebGL context after the first correct word,
+then finished the same letter on Canvas 2D. A local copy was playable
+after a reload with networking disabled.
+
+Code and art
+
+JavaScript / PixiJS 8 / GSAP / Web Audio / Vite / Playwright.
+The illustrations are drawn in code. Sound uses short oscillator tones.
+Codex assisted with game design, code, art, clues and tests.
+See licences.txt for the bundled library and font notices.
