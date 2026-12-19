@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src blob:; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Dock 04 · Orbital transfer station · Yiping Su</title>
+<meta name="description" content="Inspect a modular 3D game asset. Check how two collars meet, switch the owner's markings and inspect the texture atlas and UVs.">
+<meta name="theme-color" content="#151b26">
+<link rel="stylesheet" href="port.css"><link rel="icon" href="stamp.svg" type="image/svg+xml">
+<script defer src="model.js"></script><script defer src="port.js"></script>
+</head>
+<body>
+<nav aria-label="Portfolio" data-label="作品导航"><div class="wrap top">
+ <a href="../work/" id="work"><img src="stamp.svg" alt="" width="35" height="35"><span data-zh="苏一平">Yiping Su</span></a>
+ <span class="small register" data-zh="轨道货站　/　模块 04">Orbital freight　/　Unit 04</span>
+ <a href="#sheet" class="atlas-link" data-zh="贴图与 UV">Texture &amp; UV</a>
+ <a id="lang" href="?lang=zh" lang="zh-Hans">中文</a>
+</div></nav>
+<main>
+ <div class="dark"><section class="wrap build" aria-labelledby="name">
+  <header><div class="small tag" data-zh="转运舱">Transfer module</div>
+   <h1 id="name"><span data-zh="泊位">Dock</span> <b>04</b></h1>
+   <p class="intro" data-zh="一节一节延长的货站。两端用相同的八爪接口，货运船从侧舷识别泊位。">A freight station built one bay at a time. Both ends have eight matching latches, leaving the berth number visible from either side.</p>
+  </header>
+  <div class="display">
+    <div class="positions" role="group" aria-label="Camera" data-label="视角" hidden>
+      <button id="overall" aria-pressed="true" data-zh="斜视">Angle</button><button id="port" aria-pressed="false" data-zh="正面">Front</button><button id="side" aria-pressed="false" data-zh="侧面">Side</button><button id="rear" aria-pressed="false" data-zh="尾部">Rear</button>
+    </div>
+    <div class="stage" id="box">
+      <img id="static" src="still0.webp" alt="A cream and orange cargo station with a circular airlock and twin side bays." width="972" height="790">
+      <canvas id="craft" tabindex="0" hidden aria-label="Drag or use arrows to orbit, plus and minus to zoom, Home to restore." data-label="拖动或方向键旋转，加减号缩放，Home 键恢复视角。"></canvas>
+    </div>
+    <div class="helpers"><span id="helper" data-zh="正在加载…">Preparing view…</span><div id="lenses" hidden><button id="minus" aria-label="Zoom out" data-label="缩小">−</button><button id="plus" aria-label="Zoom in" data-label="放大">+</button></div></div>
+  </div>
+  <div class="controls">
+   <div class="presets" role="group" aria-label="Structure" data-label="结构">
+    <button id="single" aria-pressed="true" data-zh="单舱">One bay</button>
+    <button id="pair" aria-pressed="false" data-zh="对接">Joined</button>
+    <button id="mesh" aria-pressed="false" data-zh="线框">Wireframe</button>
+   </div>
+   <div id="paint" hidden>
+     <div class="paints"><span data-zh="归属色">Owner colour</span>
+      <div role="group" aria-label="Owner colour" data-label="归属色">
+       <button id="red" aria-pressed="true" aria-label="Orange" data-label="红橙"></button><button id="blue" aria-pressed="false" aria-label="Blue" data-label="钴蓝"></button><button id="gold" aria-pressed="false" aria-label="Yellow" data-label="琥珀"></button>
+      </div>
+     </div>
+     <label for="sun"><span data-zh="光照">Sunlight</span><input id="sun" type="range" min="0" max="100" value="100"><span id="pct">100%</span></label>
+   </div>
+   <h2 class="small" data-zh="顶点颜色分区 · 每舱三角面">Vertex masks · tris per bay</h2>
+   <div id="channels" role="group" aria-label="Isolate one vertex channel" data-label="单独检查一项顶点颜色">
+    <button id="r" aria-pressed="false"><b>R</b> <span data-zh="归属">Owner</span> <small>586</small></button>
+    <button id="g" aria-pressed="false"><b>G</b> <span data-zh="灯光">Lights</span> <small>336</small></button>
+    <button id="b" aria-pressed="false"><b>B</b> <span data-zh="凹槽">Recesses</span> <small>752</small></button>
+   </div>
+   <p id="read" aria-live="polite" data-zh="选择颜色通道可查看分区。">Select a channel to see its surfaces.</p>
+  </div>
+ </section>
+ <dl class="wrap metrics">
+  <div><dt data-zh="每舱三角面">Tris per bay</dt><dd>7,292</dd></div>
+  <div><dt data-zh="网格 / 材质">Meshes / materials</dt><dd>1 / 1</dd></div>
+  <div><dt data-zh="贴图尺寸">Texture sheet</dt><dd>2,048²</dd></div>
+  <div><dt data-zh="单舱长度">Bay length</dt><dd>8.80 m</dd></div>
+ </dl></div>
+ <section id="sheet" class="wrap sheet">
+  <div class="proof">
+    <span class="small" data-zh="贴图分解">Surface breakdown</span>
+    <h2 data-zh="一张贴图，两个接口">One sheet, two collars</h2>
+    <p data-zh="两端舱盖使用同一块圆形图案。螺栓和警示条也在多处复用。切换下方图层组，查看一个部件如何成形。">Both airlocks use the same circular graphic. Smaller fittings share strips of bolts and caution tape. Step through the groups below to inspect the construction.</p>
+    <div class="layers" role="group" aria-label="Sheet layers" data-label="贴图图层组">
+      <button id="atlas" aria-pressed="true"><small>01–12</small><span data-zh="完整贴图">Composite</span></button>
+      <button id="coat" aria-pressed="false"><small>01–02</small><span data-zh="底漆与外壳">Primer &amp; paint</span></button>
+      <button id="forms" aria-pressed="false"><small>03–07</small><span data-zh="凹槽与护板">Ribs &amp; plates</span></button>
+      <button id="type" aria-pressed="false"><small>08–10</small><span data-zh="标识与紧固件">Marks &amp; bolts</span></button>
+      <button id="lights" aria-pressed="false"><small>11–12</small><span data-zh="灯光与磨损">Lights &amp; wear</span></button>
+    </div>
+    <button class="uv" id="net" aria-pressed="false" data-zh="叠加 UV">Show UVs</button>
+   </div>
+   <figure>
+    <div id="texture"><img src="atlas.webp" id="image" width="1536" height="1536" loading="lazy" alt="Preview of the single sheet used by the station."><img src="net.svg" id="layout" width="2048" height="2048" hidden alt=""></div>
+    <figcaption id="caption" data-zh="PSD 有 12 个可见层和 1 个隐藏参考层。这里显示缩小的预览图。">The PSD has twelve visible layers and one hidden guide. Sheet previews are reduced for the web.</figcaption>
+   </figure>
+ </section>
+ <section class="wrap handover">
+   <h2 data-zh="交接记录">Handoff notes</h2>
+   <div><h3 data-zh="几何">Geometry</h3>
+    <p data-zh="初版有 9,000 个三角面。移除完全藏在其他凸形零件内的面后减少了 1,708 个三角面。两端 32 个接触点逐一对应。中心枢轴，前后对接面各距中心 4.4 米。">The first pass had 9,000 triangles. Culling faces buried inside other convex parts removed 1,708. Each end has 32 matching contact points, 4.4 metres from the central pivot.</p></div>
+   <div><h3 data-zh="导出">Exchange</h3>
+    <p data-zh="Blender 复导 FBX 和 GLB，逐一核对 13,394 组位置、UV 和分区。网页预览使用自编着色器。游戏引擎需要按约定读取顶点遮罩。">I checked 13,394 distinct position, UV and mask combinations on FBX and GLB reimport in Blender. The web preview uses its own shader. A game engine must read the masks explicitly.</p></div>
+   <div><h3 data-zh="工具限制">Tools</h3>
+    <p data-zh="独立作品，使用 Blender、Three.js 与 Codex 辅助编程。分层 PSD 由代码生成，有可编辑的投影与外发光。用 psd-tools 验证了文件。尚未在 Photoshop 或 Unity 中测试。">Independent work using Blender, Three.js and Codex-assisted scripting. The PSD was generated in code with editable shadow and glow effects and checked with psd-tools. Untested in Photoshop and Unity.</p></div>
+ </section>
+</main>
+<footer class="wrap"><span data-zh="苏一平 · 独立游戏道具 · 仅供评审">Yiping Su · Independent game asset · For review only</span><a href="three.txt" data-zh="Three.js 许可">Three.js licence</a></footer>
+</body></html>
