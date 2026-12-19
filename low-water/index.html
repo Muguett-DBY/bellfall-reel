@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#faf3e3">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; connect-src 'self' blob:; img-src 'self' blob: data:; media-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="description" content="A harbour keeper for Godot 4.7. Try five actions, swap gear mid-stride and compare two mesh tiers. A technical art study by Yiping Su.">
+<meta property="og:image" content="https://muguett-dby.github.io/bellfall-reel/low-water/keeper.webp">
+<title>Low Water · Yiping Su</title>
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="preload" href="archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="jetty.css">
+<script defer src="engine.js"></script>
+<script defer src="watch.js"></script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" class="sprite" aria-hidden="true">
+<defs>
+<symbol id="play" viewBox="0 0 24 24"><path d="M5 3v18l16-9z" fill="currentColor"/></symbol>
+<symbol id="box" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M5 6h13v13m0-13L4 20" stroke="currentColor" stroke-width="2.4" fill="none"/></symbol>
+</defs>
+</svg>
+<header><div class="wrap top"><div class="seal"><img src="mark.svg" alt="" width="39" height="39"><span>Yiping Su <b>/</b> <span data-zh="技术美术">Technical art</span></span></div>
+<nav><a href="#log"><span data-zh="制作笔记">Build notes</span></a><a id="lang" href="?lang=zh" lang="zh-Hans" hreflang="zh-Hans">中文</a></nav>
+</div></header>
+<main class="wrap">
+<div class="intro"><h1>Low <em>Water</em></h1><p><span data-zh="天黑以前，布林还得沿栈桥再巡一趟。">Brin has one last round before dark.</span><br><span data-zh="用 Blender 和 Godot 4.7 做的一次角色实验。">A character study in Blender and Godot 4.7.</span></p></div>
+<section id="station" aria-label="Harbour viewer" data-label="码头演示">
+<div class="maincol">
+<div id="frame">
+<img src="keeper.webp" id="cover" fetchpriority="high" width="1616" height="909" alt="Brin, an otter in a yellow raincoat, holds up a lantern on the pier beside a lighthouse." data-alt="身穿黄雨衣的小水獭在栈桥上举起提灯，远处有一座灯塔。">
+<video hidden id="film" playsinline preload="none" controls poster="keeper.webp" aria-label="Low Water short film" data-label="落潮短片">
+<track kind="captions" label="English" srclang="en" src="en.vtt">
+<track kind="captions" label="简体中文" srclang="zh" src="zh.vtt">
+</video>
+<canvas hidden id="stage" width="960" height="540" tabindex="0" aria-label="Brin at the harbour. Drag to orbit. Controls follow the canvas." data-label="码头上的布林。拖动旋转镜头，也可使用下方按钮。"></canvas>
+<div class="curtain" hidden><img src="mark.svg" width="46" height="46" alt=""><span id="phase"></span><progress aria-label="Loading 3D" data-label="正在载入三维场景" max="100"></progress></div>
+</div>
+<div id="status" role="status"></div>
+<div class="actions"><button id="watch" class="primary" aria-pressed="false"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24"><use href="#play"/></svg><span data-zh="播放短片">Watch film</span><small>0:22</small></button><button id="launch" class="accent" aria-pressed="false"><svg class="glyph" aria-hidden="true" viewBox="0 0 24 24"><use href="#box"/></svg><span data-zh="启动实时 3D">Launch live 3D</span><small>13 MB</small></button></div>
+</div>
+<aside id="companion" aria-label="Scene guide" data-label="场景说明">
+<div id="guide">
+<div class="tag"><span data-zh="值夜班">On the night shift</span></div>
+<h2><span data-zh="一只水獭，两套制服。">One otter, two uniforms.</span></h2>
+<p><span data-zh="启动 3D，选择巡逻，在一只脚抬起时暂停，再换上雨衣。留意袖口和提灯能不能始终跟住手。">Start in 3D and choose Walk. Pause with one foot up, then change Brin’s coat. The sleeve and the lantern should stay with the hand.</span></p>
+<dl><div><dt><span data-zh="骨架">Skeleton</span></dt><dd><span data-zh="35 根骨骼">35 bones</span></dd></div><div><dt><span data-zh="动画">Animation</span></dt><dd><span data-zh="5 段循环">5 loops</span></dd></div><div><dt><span data-zh="网格层级">Mesh tiers</span></dt><dd><span data-zh="近景 / 远景">Near / far</span></dd></div></dl>
+<div class="footnote"><span data-zh="短片带音效。交互场景为静音，需要支持 WebGL 2。">The film has sound. The interactive scene is silent and needs WebGL 2.</span></div>
+</div>
+<div id="deck" hidden>
+<div class="row"><h2><span data-zh="指挥布林">Direct Brin</span></h2><button data-cmd="home"><span data-zh="重置">Reset</span></button></div>
+<fieldset><legend><span data-zh="动作">Action</span></legend><div class="strips"><button data-cmd="Watch" aria-pressed="false"><span data-zh="值守">Watch</span></button><button data-cmd="Walk" aria-pressed="false"><span data-zh="巡逻">Walk</span></button><button data-cmd="Hail" aria-pressed="false"><span data-zh="招手">Hail</span></button><button data-cmd="Lift" aria-pressed="false"><span data-zh="提起">Lift</span></button><button data-cmd="Listen" aria-pressed="false"><span data-zh="听声">Listen</span></button></div></fieldset>
+<fieldset><legend><span data-zh="装备和光线">Kit &amp; light</span></legend><div class="strips"><button data-cmd="coat" aria-pressed="false"><span data-zh="雨衣">Raincoat</span></button><button data-cmd="lamp" aria-pressed="false"><span data-zh="提灯">Lantern</span></button><button data-cmd="night" aria-pressed="false"><span data-zh="夜晚">Night</span></button></div></fieldset>
+<fieldset><legend><span data-zh="检查">Inspection</span></legend><div class="strips"><button data-cmd="hold" aria-pressed="false"><span data-zh="暂停">Pause</span></button><button data-cmd="lod" aria-pressed="false"><span data-zh="远景网格">Far mesh</span></button><button data-cmd="clay" aria-pressed="false"><span data-zh="分层">Layers</span></button><button data-cmd="spin" aria-pressed="false"><span data-zh="环绕">Orbit</span></button></div></fieldset>
+<fieldset><legend><span data-zh="镜头">Camera</span></legend><div class="strips"><button data-cmd="left"><span data-zh="向左">Left</span></button><button data-cmd="right"><span data-zh="向右">Right</span></button><button data-cmd="up"><span data-zh="向上">Up</span></button><button data-cmd="down"><span data-zh="向下">Down</span></button><button data-cmd="closer"><span data-zh="推近">In</span></button><button data-cmd="wider"><span data-zh="拉远">Out</span></button></div></fieldset>
+<p class="readout"></p>
+</div>
+<div id="stilltext" hidden><div class="tag"><span data-zh="片长约 22 秒">Running time · 22 seconds</span></div>
+<h2><span data-zh="从白天到黄昏。">From day to dusk.</span></h2>
+<p><span data-zh="穿藏蓝外套的布林打了声招呼，提着小桶巡过栈桥。海里传来钟声。布林停步听了听，换上黄色雨衣，提起一盏灯，最后在月光下挥手。">In a navy coat, Brin waves and carries a little pail along the jetty. A bell sounds out at sea. Brin stops and listens, changes into yellow oilskins and raises a lantern. The last wave comes under moonlight.</span></p>
+<p class="footnote"><span data-zh="八个镜头在 Godot 中按每秒 30 帧录制。配乐、脚步声和海港环境音均为原创，无对白。">Eight shots captured in Godot at 30 fps. Original music, footsteps and harbour sounds. No dialogue.</span></p>
+<a href="brin.mp4"><span data-zh="打开 MP4 · 8 MB">Open MP4 · 8 MB</span> <svg class="glyph" aria-hidden="true" viewBox="0 0 24 24"><use href="#arrow"/></svg></a></div>
+</aside>
+</section>
+<section id="log" aria-labelledby="logtitle">
+<div class="division"><h2 id="logtitle"><span data-zh="制作笔记">Build notes</span></h2><span>Blender 4.5 LTS&nbsp; / &nbsp;Godot 4.7.2</span></div>
+<div class="columns">
+<article><img src="hail.webp" width="672" height="378" loading="lazy" alt="Brin waves with the right paw, pail in the other." data-alt="布林用右爪挥手，另一只爪子提着水桶。"><div class="tag">01 &nbsp; / &nbsp;<span data-zh="动画导入">Animation import</span></div>
+<h3><span data-zh="偏了 4.35 毫米。">A 4.35 mm miss.</span></h3>
+<p><span data-zh="招手的第 16 帧，默认导入后右手握点与目标差了 4.35 毫米。我对两份角色文件关闭动画优化，再跑了一遍对照。">At frame 16 of Hail, the right grip landed 4.35 mm from its target after the default import. I turned off the animation optimizer for both character files and reran the comparison.</span></p>
+<p><span data-zh="以 30 Hz 采样的 25,130 个关节位置中，最大偏差降至 0.002 毫米以下。此项测试不涵盖蒙皮形变或两帧之间的插值。">Across 25,130 joint positions at authored frames, the largest error fell below 0.002 mm. This checks positions at 30 Hz. It doesn’t measure skin deformation or interpolation between samples.</span></p>
+<div class="links"><a href="checks.csv" download><span data-zh="实测表 · CSV">Results · CSV</span></a><a href="import-test.txt"><span data-zh="测试脚本">Read the test</span> <svg class="glyph" aria-hidden="true" viewBox="0 0 24 24"><use href="#arrow"/></svg></a></div>
+</article>
+<article><img src="walk.webp" width="672" height="378" loading="lazy" alt="Side view of a walk cycle with the pail and tail swinging." data-alt="巡逻动作的侧面，可见摆动的水桶和尾巴。"><div class="tag">02 &nbsp; / &nbsp;<span data-zh="运行时骨架">Runtime rig</span></div>
+<h3><span data-zh="手腕上的分量。">Weight in the wrist.</span></h3>
+<p><span data-zh="握点跟着手骨走。水桶和提灯挂在握点下，摆长各不相同。手部速度的变化让道具摆动，停步后靠阻尼逐渐回稳。">The grip follows a hand bone. The pail and lantern hang from it, with separate pendulum lengths. A change in hand speed starts the swing. Damping settles it after a stop.</span></p>
+<p><span data-zh="蓝色制服加身体，近景 20,284 个三角形，远景 7,288 个，均不含手持道具。两套网格共用骨架。打开分层，衣服和帽子会标成琥珀色。">The blue outfit and body use 20,284 triangles up close and 7,288 at a distance, excluding props. Both tiers share a skeleton. The Layers switch highlights the coat and hat in amber.</span></p>
+<div class="links"><a href="coat-shader.txt"><span data-zh="角色着色器">Character shader</span> <svg class="glyph" aria-hidden="true" viewBox="0 0 24 24"><use href="#arrow"/></svg></a></div></article>
+</div>
+</section>
+</main>
+<footer class="wrap"><div><strong>Yiping Su</strong><p><span data-zh="独立练习，使用了 AI 辅助。未使用客户素材。">Independent, AI-assisted study. No client assets.</span></p></div><div class="links"><a id="works" href="../work/?view=film"><span data-zh="更多作品">More work</span> <svg class="glyph" aria-hidden="true" viewBox="0 0 24 24"><use href="#arrow"/></svg></a><a href="Godot-notices.txt">Godot</a><a href="OFL.txt"><span data-zh="字体许可">Fonts</span></a></div></footer>
+</body></html>

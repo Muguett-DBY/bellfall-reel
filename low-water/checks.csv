@@ -1,0 +1,11 @@
+rig,action,checks,default_max_mm,default_joint_frame,imported_max_mm,imported_joint_frame,default_stance_drift_mm,imported_stance_drift_mm
+Keeper,Watch,3395,1.9163837,Tail5@25,0.0007191,ToeL@30,,
+Keeper,Walk,1085,1.8737183,Tail5@15,0.0011294,ToeL@23,1.0264014,0.0003097
+Keeper,Hail,2555,4.3531773,GripR@16,0.0007247,ToeL@61,,
+Keeper,Lift,2975,1.8871723,GripL@22,0.0009168,ToeL@11,,
+Keeper,Listen,2555,1.8391485,GripR@41,0.0011457,ToeL@37,,
+Distant,Watch,3395,1.9163837,Tail5@25,0.0007191,ToeL@30,,
+Distant,Walk,1085,1.8737183,Tail5@15,0.0011294,ToeL@23,1.0264014,0.0003097
+Distant,Hail,2555,4.3531773,GripR@16,0.0007247,ToeL@61,,
+Distant,Lift,2975,1.8871723,GripL@22,0.0009168,ToeL@11,,
+Distant,Listen,2555,1.8391485,GripR@41,0.0011457,ToeL@37,,

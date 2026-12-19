@@ -1,0 +1,90 @@
+extends SceneTree
+
+# Compare the coordinates sampled by the running engine with independent
+# joint targets from the analytic posing code, including clip endpoints.
+var folder = OS.get_environment("VROOT")
+var truth
+var records := {}
+var issues := []
+
+func _initialize():
+    call_deferred("check")
+
+func check():
+    truth = JSON.parse_string(FileAccess.get_file_as_string(folder + "/Proof/tracks.json"))
+    if truth == null:
+        quit(2)
+        return
+    for tier in ["Keeper","Distant"]:
+        test_actor(tier)
+    var report = FileAccess.open(folder+"/Proof/import.json",FileAccess.WRITE)
+    report.store_string(JSON.stringify({"engine":Engine.get_version_info()["string"],"rigs":records,"errors":issues},"  "))
+    report.close()
+    print("checks ",issues)
+    quit(0 if issues.is_empty() else 1)
+
+func test_actor(tier):
+    var actor=(load("res://"+tier+".glb") as PackedScene).instantiate()
+    root.add_child(actor)
+    var sk = actor.find_children("*","Skeleton3D")[0] as Skeleton3D
+    var player = actor.find_children("*","AnimationPlayer")[0] as AnimationPlayer
+    var names = {}
+    for i in sk.get_bone_count():
+        names[sk.get_bone_name(i)] = i
+    if names.size()!=35:
+        issues.append("bone count")
+    var parts = []
+    for m in actor.find_children("*","MeshInstance3D"):
+        parts.append(m.name)
+        if m.skin==null or m.get_node_or_null(m.skeleton)!=sk:
+            issues.append("missing skin for "+str(m.name))
+    var footage={}
+    var total = 0
+    for clip in truth.keys():
+        if not player.has_animation(clip):
+            issues.append("clip "+clip)
+            continue
+        var anim=player.get_animation(clip)
+        var count = 0
+        var maximum = 0.0
+        var worst=""
+        var foot_mm=0.0
+        var grip_low=2.0
+        var grip_high=0.0
+        var planted = {}
+        if abs(anim.length-(truth[clip].size()-1)/30.0)>.0005: issues.append("fps "+clip)
+        player.play(clip,0.0)
+        player.advance(0.0)
+        for sample in truth[clip]:
+            var frame=int(sample.frame)
+            var seconds=frame/30.0
+            player.seek(min(seconds,anim.length),true,true)
+            sk.force_update_all_bone_transforms()
+            for joint in sample.p:
+                if not names.has(joint):
+                    if not issues.has(joint):issues.append(joint)
+                    continue
+                var p=sample.p[joint]
+                var goal=Vector3(p[0],p[2],-p[1])
+                var actual=sk.global_transform*sk.get_bone_global_pose(names[joint]).origin
+                var delta=(goal-actual).length()*1000
+                if delta>maximum:
+                    maximum=delta
+                    worst=str(joint)+"@"+str(frame)
+                if joint=="GripL":
+                    grip_low=min(grip_low,actual.y)
+                    grip_high=max(grip_high,actual.y)
+                if clip=="Walk" and (joint=="FootL" or joint=="FootR"):
+                    var local_frame=frame if joint=="FootL" else frame-15
+                    if local_frame>=0 and local_frame<=15:
+                        var fixed=actual+Vector3(0,0,.50*seconds)
+                        if local_frame==0:planted[joint]=fixed
+                        foot_mm=max(foot_mm,(fixed-planted[joint]).length()*1000.0)
+                count+=1
+        total+=count
+        footage[clip]={"length_sec":anim.length,"checks":count,"max_mm":maximum,"worst":worst,"stance_drift_mm":foot_mm,"grip_height_m":[grip_low,grip_high]}
+        print(tier," ",clip," max mm ",snapped(maximum,.0001)," (",worst,") foot ",snapped(foot_mm,.0001)," grip ",snapped(grip_low,.001),"–",snapped(grip_high,.001))
+        if maximum > .6 or foot_mm>.6 or grip_low<.29:
+            issues.append(tier+" "+clip)
+    records[tier]={"bones":sk.get_bone_count(),"meshes":parts,"clips":footage,"checked":total}
+    actor.free()

@@ -1,0 +1,43 @@
+shader_type spatial;
+render_mode specular_disabled;
+uniform sampler2D palette : source_color, filter_linear_mipmap, repeat_disable;
+uniform float dusk : hint_range(0.0,1.0) = 0.0;
+uniform bool glow = false;
+uniform bool inspection = false;
+uniform bool pin = false;
+varying vec3 place;
+
+void vertex(){
+    place = (MODEL_MATRIX * vec4(VERTEX,1.0)).xyz;
+}
+
+void fragment(){
+    vec3 c = texture(palette,UV).rgb;
+    c=mix(c*vec3(.95,.993,.992),vec3(dot(c,vec3(.28,.56,.16))),.036);
+    if(inspection){
+        vec3 zones = vec3(0.86,0.89,0.92);
+        if(pin) zones = vec3(0.96,0.57,0.21);
+        c = zones;
+    }
+    float e = 1.0-clamp(dot(normalize(NORMAL),normalize(VIEW)),0.0,1.0);
+    ALBEDO=c;
+    ROUGHNESS=0.76;
+    EMISSION = c*mix(vec3(.215,.218,.239),vec3(.075,.082,.16),dusk);
+    EMISSION += pow(e,3.3)*mix(vec3(.065,.075,.125),vec3(.065,.143,.203),dusk);
+    EMISSION += (.079+.099*dusk)*smoothstep(.68,.92,e)*c;
+    if(glow){
+        EMISSION += mix(vec3(.33,.20,.02),vec3(.95,.66,.17),dusk);
+    }
+}
+
+void light(){
+    float lam = dot(NORMAL, LIGHT);
+    float band=0.18+0.5*smoothstep(-.15,.16,lam)+0.24*smoothstep(.4,.68,lam)+.08*max(lam,0.);
+    if(LIGHT_IS_DIRECTIONAL) {
+        float edge=dot(VIEW,-LIGHT)*0.5+0.5;
+        vec3 tint=mix(vec3(.84,.87,1.),vec3(1.,.96,.9),clamp(lam+.08,0.,1.));
+        DIFFUSE_LIGHT += (ALBEDO*band*tint+pow(max(0.,1.-dot(VIEW,NORMAL)),3.)*.13*edge) * ATTENUATION*LIGHT_COLOR/3.14159265;
+    } else {
+        DIFFUSE_LIGHT += (ALBEDO+.07)*max(0.,lam*.68+.32)*ATTENUATION*LIGHT_COLOR/3.14159265;
+    }
+}
