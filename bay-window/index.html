@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width,initial-scale=1">
+ <meta name="color-scheme" content="light">
+ <meta name="description" content="A bookbinder’s flat drawn twice. Yiping Su’s interior, exploded bay, nine-opening plan and five-drawer cabinet in Blender. Short film and five drawing sheets.">
+ <meta property="og:title" content="Bay Window · A bookbinder’s flat">
+ <meta property="og:type" content="website">
+ <meta property="og:image" content="https://muguett-dby.github.io/bellfall-reel/bay-window/main.webp">
+ <meta property="og:description" content="Interior visualisation, a bay in parts and an adjustable paper cabinet. An independent study by Yiping Su.">
+ <title>Bay Window · A bookbinder’s flat / Yiping Su</title>
+ <link rel="icon" href="data:,">
+ <link rel="stylesheet" href="paper.css">
+ <link rel="preload" as="image" href="main.webp">
+ <script defer src="studio.js"></script>
+</head>
+<body id="top">
+ <a class="skip" href="#room" data-cn="跳到正文">Skip to study</a>
+ <header class="frame">
+  <div class="byline">
+   <svg viewBox="0 0 44 36" width="39" height="32" aria-hidden="true" fill="none" stroke-width="2.2" stroke="currentColor"><path d="M1 33h42M4 28V9l8-6h20l8 6v19l-8-5H12zM12 3v20m20-20v20M22 3v20"/></svg>
+   <span>Yiping Su</span>
+  </div>
+  <nav aria-label="Contents" id="links">
+   <a href="#room" data-cn="室内">Room</a><a href="#film" data-cn="短片">Film</a><a href="#assembly" data-cn="拆解">Assembly</a><a href="#schedule" data-cn="平面">Plan</a><a href="#folio" data-cn="纸柜">Cabinet</a>
+  </nav>
+  <a id="language" href="?lang=zh" lang="zh-CN">中文</a>
+ </header>
+ <main>
+  <section aria-labelledby="title" class="frame" id="room">
+   <div class="lead">
+    <div class="folio-mark" data-cn="空间习作　／　2026 年 12 月">Interior study　/　Dec 2026</div>
+    <h1 id="title"><span>Bay</span><br><span>Window</span></h1>
+    <p class="subtitle" data-cn="装帧师的家">A bookbinder’s flat</p>
+    <p class="brief" data-cn="西窗下放压书机，北面的折窗留给阅读。中间那张桌子要能摊开整幅纸，也要能坐下来吃饭。">The press sits under the west window. A deep seat fills the bay to the north. Between them, one table has to fit both a spread of paper and dinner for four.</p>
+    <div class="actions">
+     <a class="play" id="reel" href="#film"><svg viewBox="0 0 18 20" width="13" height="14" aria-hidden="true"><path d="M2 1l15 9-15 9z" fill="currentColor"/></svg><span data-cn="看短片　11 秒">Play film　11s</span></a>
+     <a class="sheet" href="plates.pdf" target="_blank" rel="noopener"><span data-cn="英文图册　PDF">5 sheets　PDF</span> ↗</a>
+    </div>
+   </div>
+   <figure id="gallery">
+    <div class="stage"><img class="plate" src="main.webp" width="1640" height="1066" alt="The red pendant over a bookbinder’s table with the west desk on the left and the window seat behind it." id="roomview" fetchpriority="high"></div>
+    <figcaption>
+     <div class="choices" id="views" role="group" aria-label="Interior views">
+      <button aria-pressed="true" data-view="main" data-cn="全室">Room</button>
+      <button aria-pressed="false" data-view="bench" data-cn="工作台">Press</button>
+      <button aria-pressed="false" data-view="reading" data-cn="窗座">Seat</button>
+      <button aria-pressed="false" data-view="reverse" data-cn="反打">Reverse</button>
+      <button aria-pressed="false" data-view="cut" data-cn="剖透视">Cutaway</button>
+      <button aria-pressed="false" data-view="plan" data-cn="俯视">Top view</button>
+     </div>
+     <div class="figtext"><span class="number" id="position">01 / 06</span><span id="legend" aria-live="polite">A view north, across the shared table.</span></div>
+    </figcaption>
+   </figure>
+  </section>
+  <div class="theatre">
+   <section class="frame pair" id="film" aria-labelledby="movie">
+    <div class="copy">
+     <div class="folio-mark" data-cn="01　／　短片">01　/　Motion</div>
+     <h2 id="movie" data-cn="从窗框到房间">From frame to room</h2>
+     <p data-cn="先看两翼窗框和玻璃归位，镜头再掠过西窗的压书机，最后退到桌边。">The two returns close around the centre frame. A slow move past the press puts the window at hand height. The last shot pulls back to the table.</p>
+     <div class="chapters" role="group" aria-label="Film chapters">
+      <button data-time="0"><span>00:00</span><b data-cn="窗体归位">The bay</b></button>
+      <button data-time="4"><span>00:04</span><b data-cn="压书机">The press</b></button>
+      <button data-time="7"><span>00:07</span><b data-cn="装帧室">The bindery</b></button>
+     </div>
+    </div>
+    <figure>
+     <video id="video" controls muted playsinline width="1280" height="720" preload="none" poster="bench.webp" aria-labelledby="movie" aria-describedby="cliptext">
+      <source src="bay.mp4" type="video/mp4"><source src="bay.webm" type="video/webm">
+     </video>
+     <figcaption class="figtext"><span id="cliptext" data-cn="无声短片　／　11 秒　／　Blender Cycles">Silent　/　11 seconds　/　Blender Cycles</span><a href="bay.mp4" class="inline" target="_blank" rel="noopener" data-cn="打开 MP4 ↗">Open MP4 ↗</a></figcaption>
+    </figure>
+   </section>
+  </div>
+  <section class="frame pair diptych" id="assembly" aria-labelledby="return">
+   <div class="copy">
+    <div class="folio-mark" data-cn="02　／　折窗拆解">02　/　Bay assembly</div>
+    <h2 id="return" data-cn="短了 240 毫米">The missing 240&nbsp;mm</h2>
+    <p data-cn="平面图上斜窗 W02 在水平方向只有 360 毫米。两端还前后错开了 480 毫米，沿墙量才是 600 毫米。窗框、玻璃和窗台都沿着这条斜线排布。">On plan, window W02 spans just 360 mm from left to right. The jambs are also 480 mm apart in depth. Measuring along the wall gives a 600 mm opening. That line sets the angle of the frame, glass and ledge.</p>
+    <svg class="triangle" viewBox="0 0 290 159" role="img" aria-label="W02. 360 by 480 in plan gives a true opening of 600 millimetres.">
+     <path d="M63 126H144V18Z" stroke="currentColor" stroke-width="1" fill="#f7e1d5"/><path d="M63 126L144 18" stroke="#9c381a" stroke-width="3"/><path d="M132 126v-12h12" fill="none" stroke="currentColor"/>
+     <g fill="currentColor"><text x="103" y="148" text-anchor="middle">360</text><text x="157" y="78">480</text><text x="93" y="66" text-anchor="middle" transform="rotate(-53.13 93 66)" fill="#912c16">600</text><text x="278" y="147" text-anchor="end">W02　/　mm</text></g>
+    </svg>
+    <a class="inline" href="plates.pdf#page=3" target="_blank" rel="noopener" data-cn="看第 3 页详图 ↗">Detail sheet A-02 ↗</a>
+   </div>
+   <figure>
+    <div class="stage"><img class="plate" id="bayview" loading="lazy" width="1640" height="998" src="apart.webp" alt="Walls, frames, glazing and timber ledges pulled apart on the three sides of the bay."></div>
+    <figcaption><div class="choices" id="fitting" role="group" aria-label="Assembly views"><button aria-pressed="true" data-fit="apart" data-cn="拆解">Exploded</button><button aria-pressed="false" data-fit="fitted" data-cn="合拢">Assembled</button></div>
+    <div class="figtext"><span class="number">W02 — W04</span><span data-cn="零件的拆分仅用于展示构件关系。">Parts separated to show how they relate.</span></div></figcaption>
+   </figure>
+  </section>
+  <section class="frame register" id="schedule" aria-labelledby="marks">
+   <div class="folio-mark" data-cn="03　／　洞口明细">03　/　Opening register</div>
+   <div class="linehead"><h2 id="marks" data-cn="六窗三门">Six windows, three doors</h2><a class="inline" target="_blank" rel="noopener" href="plates.pdf#page=2" data-cn="看第 2 页平面 ↗">Plan sheet A-01 ↗</a></div>
+   <div class="record">
+    <figure class="paper">
+     <div class="note"><span data-cn="首层　／　毫米">Ground floor　/　mm</span><span>8,400 × 6,520</span></div>
+     <div id="drawing"><svg role="img" id="floor" viewBox="-730 -480 9860 7470" aria-label="North-up plan of the bindery, sleeping room and washroom"></svg></div>
+     <figcaption data-cn="按墙面定位，东侧卫生间窗 W06 的窗台高度待定。">Marks follow the wall face. The sill of W06 on the east wall is still open for review.</figcaption>
+    </figure>
+    <div class="inspector">
+     <p class="guide" data-cn="选一个门窗编号，在平面上查看位置。">Choose a mark to locate it on the plan.</p>
+     <div id="tags" role="group" class="choices" aria-label="Door and window marks"></div>
+     <div class="recordinfo" aria-live="polite">
+      <h3 id="detailtitle"></h3><dl id="details"></dl>
+     </div>
+     <div class="option">
+      <h3 data-cn="待核实的窗台高度">A sill height to confirm</h3>
+      <p data-cn="原始练习图特意留空了 W06 的窗台高度。下面两种假设只改这扇窗，观察十面墙的净体积变化。">I left one blank in the source schedule. Change the sill at W06 and watch the net volume of the ten walls.</p>
+      <div class="choices" id="sills" role="group" aria-label="W06 sill height"><button aria-pressed="true" data-sill="1640">1,640 mm</button><button aria-pressed="false" data-sill="1420">1,420 mm</button></div>
+      <output id="volume" aria-live="polite"></output>
+     </div>
+    </div>
+   </div>
+  </section>
+  <section class="frame pair diptych" id="folio" aria-labelledby="cabinet">
+   <div class="copy">
+    <div class="folio-mark" data-cn="04　／　独立纸柜练习">04　/　Separate casework study</div>
+    <h2 id="cabinet" data-cn="Folio 30 纸柜">Folio 30</h2>
+    <p data-cn="这只五屉纸柜宽 30、深 21、高 30 英寸。每侧给滑轨多留 1/16 英寸，正面的缝隙保持 1/8 英寸。哪些板要重切？">A paper cabinet, 30 inches wide, 21 deep and 30 high. I allowed another 1/16 inch on each side for the runners and kept the 1/8 inch gaps around the fronts. Which panels need recutting?</p>
+    <div class="choices" id="runners" role="group" aria-label="Runner clearance per side">
+     <button aria-pressed="true" data-gap="8" data-cn="每侧 ½ 英寸">½″ per side</button><button aria-pressed="false" data-gap="9" data-cn="每侧 9/16 英寸">9/16″ per side</button>
+    </div>
+    <div aria-live="polite"><dl id="parts"></dl><p class="observation" id="resize"></p></div>
+    <a class="inline" href="plates.pdf#page=4" target="_blank" rel="noopener" data-cn="看第 4、5 页立面与改动表 ↗">Elevation and changes, F-01 &amp; F-02 ↗</a>
+   </div>
+   <figure>
+    <div class="stage"><img id="cabview" class="plate" loading="lazy" src="folio-open.webp" width="1216" height="904" alt="A freestanding light ash cabinet with five blue fronts. One shallow drawer is open."></div>
+    <figcaption><div class="choices" id="poses" role="group" aria-label="Cabinet poses"><button aria-pressed="true" data-pose="open" data-cn="抽出">Open</button><button aria-pressed="false" data-pose="closed" data-cn="关闭">Closed</button><button aria-pressed="false" data-pose="spread" data-cn="拆解">Exploded</button></div>
+     <div class="figtext"><span class="number">F-01</span><span data-cn="渲染图采用每侧 ½ 英寸的版本，切换间隙只更新尺寸表。">Views show the ½″ version. Clearance updates the dimensions.</span></div>
+    </figcaption>
+   </figure>
+  </section>
+  <section class="frame footer" aria-labelledby="notes">
+   <div>
+    <div class="folio-mark" data-cn="05　／　制作记录">05　/　Process</div>
+    <h2 id="notes" data-cn="核对导出结果">After export</h2>
+   </div>
+   <div class="endnotes">
+    <div><h3 data-cn="建筑模型">The shell</h3><p id="shelltext"></p></div>
+    <div><h3 data-cn="柜体模型">The cabinet</h3><p data-cn="在两套尺寸下，各核对了关合状态和 80 个单屉位置，未发现板件互相穿插。未验证实体滑轨、承重、五金或加工公差。">I checked the closed case and 80 individual drawer positions at each allowance. No panel overlap appeared in those positions. Hardware, loads, real runners and machining tolerances are outside this test.</p></div>
+    <div><h3 data-cn="创作说明">Credits</h3><p data-cn="苏一平独立练习，使用 Codex 辅助方案设计、编程、材质和检查。场景及图纸均为虚构。所有图片和镜头均由三维场景渲染，仅供数字评审。">Independent study by Yiping Su with Codex assistance on design, code, materials and checks. The brief and plan are invented. All images and shots are 3D renders for digital review only.</p></div>
+   </div>
+  </section>
+ </main>
+ <footer class="frame"><span>© Yiping Su 2026</span><div><a class="more" href="https://muguett-dby.github.io/bellfall-reel/seafront/" data-cn="海边公寓 ↗">Seafront ↗</a><a class="more" href="https://muguett-dby.github.io/bellfall-reel/glb-bench/" data-cn="GLB 检查台 ↗">GLB Bench ↗</a><a href="#top" data-cn="回顶部 ↑">Top ↑</a></div></footer>
+</body>
+</html>
