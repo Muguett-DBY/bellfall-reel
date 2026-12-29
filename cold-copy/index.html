@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="description" content="An interrupted SQLite export, in six recorded examples. A practical comparison of offset, keyset and versioned reads.">
+<title>Cold Copy · SQLite field notes · Yiping Su</title>
+<style>
+:root{--paper:#f6f3ea;--ink:#1b2033;--red:#a6351e;--light:#f9e1ce;--blue:#2846a8;--line:#ccc9be;--dim:#565867;--thin:#e6e3d9;--mono:'SFMono-Regular',Consolas,'Liberation Mono',monospace;--serif:Georgia,'Times New Roman',serif}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.45 Arial,Helvetica,sans-serif;font-variant-numeric:tabular-nums}
+button,select{font:inherit;color:inherit;cursor:pointer}
+button{border:0;padding:0;background:none}
+button:hover,summary:hover{color:var(--blue)}
+button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+header,main,footer{max-width:1212px;width:92%;margin:auto}
+header,.bar,footer,.logo,.tool,.marks,.pair,.nav{display:flex;align-items:center}
+header,footer,.bar,.pair{justify-content:space-between}
+header{min-height:77px;border-bottom:2px solid var(--ink)}
+.logo{font:700 26px/1.2 var(--serif);gap:11px;letter-spacing:-1.2px}
+.logo svg{width:38px;height:37px}
+.cap,.serial,.nav,th,small{font:600 12px/1.35 var(--mono);letter-spacing:1.2px;text-transform:uppercase}
+.cap{color:var(--dim)}
+.cap.red{color:var(--red)}
+.tool{gap:16px}
+.tool .serial{font-weight:400;letter-spacing:0;color:var(--dim)}
+.open{color:var(--blue);border-bottom:1px solid var(--blue);line-height:1.4;font-size:15px}
+.head{display:grid;grid-template-columns:1fr max-content;align-items:end;gap:15px;padding:33px 0 30px}
+h1,h2,h3,p{margin:0}
+h1{font:normal clamp(36px,4.35vw,60px)/1.02 var(--serif);letter-spacing:-.044em}
+h1 em{color:var(--red)}
+.head p{font-size:17px;margin-top:12px;color:var(--dim)}
+.marks{justify-content:end;gap:7px;margin-bottom:4px;flex-wrap:wrap}
+.marks button{font:600 14px/1 var(--mono);border:1px solid #aaa99f;width:39px;height:39px}
+.marks button:hover{border-color:var(--blue)}
+.marks button[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.pair{border-top:1px solid var(--ink);border-bottom:1px solid var(--line);padding:17px 0;gap:18px}
+.pair h2{font:normal 26px/1.1 var(--serif);letter-spacing:-.025em;margin-top:4px}
+.description{width:54%;max-width:615px;font-size:16px;color:#343748}
+nav.nav{gap:6px}
+nav button{border:1px solid var(--line);width:38px;height:38px;font:23px/1 Arial}
+.report{display:grid;grid-template-columns:0.89fr 1.52fr;margin:20px 0 16px;gap:24px}
+aside{padding:15px 17px 17px;background:#ebe8de;border:1px solid #ddd8ca;align-self:start}
+.aside-title{display:flex;justify-content:space-between;font-weight:600;margin:0 0 9px}
+.time{font:13px/1.4 var(--mono);color:var(--dim)}
+.steps{margin-top:10px}
+.items{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;min-width:0}
+aside .items{grid-template-columns:repeat(4,minmax(0,1fr))}.job{min-width:0;min-height:75px;background:#fffdf6;border:1px solid #c4c2b9;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:2px;font-size:12px;text-align:center}
+.job b{font:600 22px/1.08 var(--serif)}
+.job i{font:normal 12px/1.15 var(--mono)}
+.job.err{background:var(--light);color:#972911;border-color:#cd806a;border-top:3px solid var(--red)}
+.stub{height:19px;color:var(--dim);font:11px/18px var(--mono);letter-spacing:.25px}
+.transition{border-left:1px solid #a3a191;margin:6px 0 7px 9px;padding:5px 10px;color:var(--dim);font:12px/1.32 var(--mono)}
+#key{font-size:14px;margin-top:14px;color:var(--dim);line-height:1.4}
+.trace{padding:0;min-width:0}
+.method{display:grid;grid-template-columns:121px 1fr 109px;gap:11px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.method h3{font-size:16.5px;line-height:1.18;letter-spacing:-.25px}
+.method small{display:block;margin-top:5px;color:var(--dim);font-size:11px;letter-spacing:.3px;text-transform:none;font-weight:400}
+.total{text-align:right;line-height:1.22;color:var(--red);font-size:13px}
+.total b{color:var(--ink);display:block;font:normal 21px/1.4 var(--mono);letter-spacing:-1px}
+.ok{color:var(--blue)}
+.ok-row .job{border-color:#96a0c6;background:#f4f5ff;color:#233e96}
+.bar{border-bottom:1px solid var(--ink);padding-bottom:9px}
+.results{min-width:0}
+.footline{font-size:15px;line-height:1.45;display:grid;grid-template-columns: 115px 1fr;gap:17px;border-top:1px solid var(--ink);padding:13px 0 3px;align-items:baseline}
+.footline .cap{color:var(--blue)}
+details{border-top:2px solid var(--ink);margin-top:17px}
+summary{cursor:pointer;font-weight:600;padding:15px 0;line-height:1.3}
+.rnotes{display:grid;grid-template-columns:1fr 1fr;gap:36px;margin:10px 0 25px}
+.rnotes p{font-size:15px;margin:8px 0 12px}
+table{border-collapse:collapse;width:100%;font-size:14px;text-align:left}
+td,th{padding:6px 0;border-bottom:1px solid var(--line)}
+td:last-child{text-align:right;color:var(--blue);font:13px var(--mono)}
+footer{border-top:1px solid var(--line);color:var(--dim);font-size:13px;padding:14px 0 28px;gap:15px;flex-wrap:wrap}
+footer b{color:var(--ink)}
+@media(max-width:1070px){.report{grid-template-columns:1fr 1.55fr;gap:17px}.method{grid-template-columns:106px 1fr 96px;gap:8px}.job{font-size:11px}.job i{font-size:11px}.pair{gap:11px}aside{padding:14px 12px}.marks{gap:5px}.marks button{width:34px;height:36px}.pair h2{font-size:23px}.items{gap:4px}}
+@media(max-width:900px){.report{grid-template-columns:1fr}.head{grid-template-columns:1fr;padding:23px 0 16px}.marks{justify-content:start}.marks button{width:42px;height:38px}.job{font-size:12px;min-height:69px}.job i{font-size:12px}.record{display:flex;align-items:flex-start;gap:15px}.record .steps{flex:1;margin-top:0}.record .items{grid-template-columns:repeat(4,1fr)}.transition{padding:2px 0 8px 0;border:none;margin:0}.pair{display:grid;grid-template-columns:1fr auto;gap:10px}.description{width:auto;max-width:none;grid-column:1/-1;grid-row:2}.rnotes{grid-template-columns:1fr;gap:6px}aside{padding:15px}.method{grid-template-columns:120px 1fr 110px}.serial{display:none}}
+@media(max-width:900px){.record:has(.steps:nth-child(3)){display:block}.record .steps+.steps{margin-top:6px}}@media(max-width:640px){.record{display:block}.record .steps{margin-top:9px}.record .items{grid-template-columns:repeat(4,1fr)}header{min-height:61px}.logo{font-size:23px}.logo svg{width:30px}.head p{font-size:15px}.pair{padding:12px 0}.head{padding-top:18px}.method{grid-template-columns:1fr 122px;gap:8px}.method .items{grid-column:1/-1;grid-row:2}.total b{font-size:18px}.total{font-size:12px}.footline{grid-template-columns:1fr;gap:5px}.job{min-height:65px}.job b{font-size:19px}.description{font-size:15px}.steps .items .job{min-height:62px}.steps .items .job span{font-size:11px}.transition{font-size:11px}.bar .cap{font-size:11px}.report{gap:19px}.rnotes{gap:17px}details{margin-top:12px}.pair h2{font-size:22px}footer{gap:5px}}
+@media(max-width:360px){.marks button{width:36px}.job,.job i,.open,.cap{font-size:11px}.item{gap:3px}.pair h2{font-size:20px}.logo{font-size:21px}nav button{width:31px}.items{gap:3px}aside{padding:10px}.bar .cap{letter-spacing:.2px}}
+@media print{header button,.marks,.nav{display:none}.report{display:block}aside{margin:12px 0}details:not([open]){display:none}*{print-color-adjust:exact}}
+</style></head>
+<body>
+<header>
+<div class="logo"><svg viewBox="0 0 40 36" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 10v22h22M8 5v22h22" /><path fill="#2846a8" stroke="#2846a8" d="M13 2h23v20H13z"/><path stroke="#fffdf6" d="M17 7h15M17 12h10M17 17h7"/></svg>Cold Copy</div>
+<div class="tool"><span class="serial">SQLite / export study</span><button class="open" id="more">Test record ↓</button></div>
+</header>
+<main>
+<section class="head"><div><h1>Can you trust <em>the total?</em></h1><p>Print a work queue exactly as it stood when the export began.</p></div>
+<div class="marks" aria-label="Select a recorded example" role="group"></div>
+</section>
+<section class="pair"><div><span class="cap red" id="no"></span><h2 id="name"></h2></div><p class="description" id="event"></p><nav class="nav" aria-label="Change example"><button id="prev" aria-label="Previous example">←</button><button id="next" aria-label="Next example">→</button></nav></section>
+<div class="report">
+<aside><div class="aside-title"><span>Live queue</span><span class="time" id="clock"></span></div><div id="record" class="record"></div>
+<p id="key"></p></aside>
+<section class="results"><div class="bar"><span class="cap">Exported rows</span><span class="cap" id="target"></span></div>
+<div class="trace"></div></section>
+</div>
+<div class="footline" aria-live="polite"><span class="cap">What changed</span><p id="result"></p></div>
+<details id="proof"><summary>How it was tested</summary><div class="rnotes"><div id="stats"></div><div><h3>Deliberate defects</h3><p>Each change breaks the same reference reader in one place. The right column gives the first fixture that exposed it.</p><table><thead><tr><th>Change</th><th style="text-align:right">Caught by</th></tr></thead><tbody></tbody></table></div></div></details>
+</main>
+<footer><span><b>Yiping Su</b> &nbsp;·&nbsp; Independent project with Codex assistance</span><span>Recorded SQLite traces &nbsp;·&nbsp; Synthetic data only</span></footer>
+<script>
+const data={"engine":"3.55.0","python":"3.12.16","system":"Windows","suite":{"pages":3694,"wal":3004,"rows":13405,"rollbacks":270,"runs":659},"concurrency":"pass","mutations":[["read live on every page","exchange","retry after writer changed the same page"],["include expiry boundary","exchange","overran next report"],["exclude creation boundary","exchange","('incorrect page', 0)"],["include cursor twice","exchange","('incorrect page', 1)"],["forget ties","reopen","('incorrect page', 1)"],["sort IDs without case","collation","('incorrect page', 2)"],["read one row short","exchange","('wrong continuation', 0)"],["extra cursor at exact end","exchange","('wrong continuation', 1)"],["erase credits","negative-value","('incorrect page', 0)"],["lose updated description","exchange","retry after writer changed the same page"],["sort on ID only","overtake","incorrect current report"],["skip on restart","exchange","('incorrect page', 1)"]],"walks":[{"id":"exchange","name":"A closes. E arrives.","event":"A leaves the queue after page one. E enters at the back for the same amount. The export still has four lines and the right total.","target":[["A",1,1200,"Cable"],["B",1,850,"Lamp"],["C",2,1200,"Relay"],["D",2,850,"Switch"]],"last":[["B",1,850,"Lamp"],["C",2,1200,"Relay"],["D",2,850,"Switch"],["E",3,1200,"Socket"]],"pages":[{"live":[["A",1,1200,"Cable"],["B",1,850,"Lamp"],["C",2,1200,"Relay"],["D",2,850,"Switch"]],"count":2,"checkpoint":1,"seen":{"offset":2,"seek":2,"asof":2}},{"live":[["B",1,850,"Lamp"],["C",2,1200,"Relay"],["D",2,850,"Switch"],["E",3,1200,"Socket"]],"count":2,"checkpoint":2,"seen":{"offset":4,"seek":4,"asof":4}},{"live":[["B",1,850,"Lamp"],["C",2,1200,"Relay"],["D",2,850,"Switch"],["E",3,1200,"Socket"]],"count":2,"checkpoint":2,"seen":{"offset":4,"seek":5,"asof":4}}],"out":{"offset":[["A",1,1200,"Cable"],["B",1,850,"Lamp"],["D",2,850,"Switch"],["E",3,1200,"Socket"]],"seek":[["A",1,1200,"Cable"],["B",1,850,"Lamp"],["C",2,1200,"Relay"],["D",2,850,"Switch"],["E",3,1200,"Socket"]],"asof":[["A",1,1200,"Cable"],["B",1,850,"Lamp"],["C",2,1200,"Relay"],["D",2,850,"Switch"]]},"rounds":2,"commits":2,"rollbacks":0},{"id":"overtake","name":"C jumps the line.","event":"C becomes urgent and moves ahead of the cursor. B now occupies the first position on the next offset page.","target":[["A",1,1200,"Cable"],["B",1,850,"Lamp"],["C",2,1200,"Relay"],["D",2,850,"Switch"]],"last":[["C",0,1200,"Relay"],["A",1,1200,"Cable"],["B",1,850,"Lamp"],["D",2,850,"Switch"]],"pages":[{"live":[["A",1,1200,"Cable"],["B",1,850,"Lamp"],["C",2,1200,"Relay"],["D",2,850,"Switch"]],"count":2,"checkpoint":1,"seen":{"offset":2,"seek":2,"asof":2}},{"live":[["C",0,1200,"Relay"],["A",1,1200,"Cable"],["B",1,850,"Lamp"],["D",2,850,"Switch"]],"count":2,"checkpoint":2,"seen":{"offset":4,"seek":3,"asof":4}}],"out":{"offset":[["A",1,1200,"Cable"],["B",1,850,"Lamp"],["B",1,850,"Lamp"],["D",2,850,"Switch"]],"seek":[["A",1,1200,"Cable"],["B",1,850,"Lamp"],["D",2,850,"Switch"]],"asof":[["A",1,1200,"Cable"],["B",1,850,"Lamp"],["C",2,1200,"Relay"],["D",2,850,"Switch"]]},"rounds":2,"commits":2,"rollbacks":0},{"id":"new-note","name":"The label changes.","event":"C changes from Relay to Coil. Its ID, place and amount stay the same. A list of IDs alone would pass.","target":[["A",1,1200,"Cable"],["B",1,850,"Lamp"],["C",2,1200,"Relay"],["D",2,850,"Switch"]],"last":[["A",1,1200,"Cable"],["B",1,850,"Lamp"],["C",2,1200,"Coil"],["D",2,850,"Switch"]],"pages":[{"live":[["A",1,1200,"Cable"],["B",1,850,"Lamp"],["C",2,1200,"Relay"],["D",2,850,"Switch"]],"count":2,"checkpoint":1,"seen":{"offset":2,"seek":2,"asof":2}},{"live":[["A",1,1200,"Cable"],["B",1,850,"Lamp"],["C",2,1200,"Coil"],["D",2,850,"Switch"]],"count":2,"checkpoint":2,"seen":{"offset":4,"seek":4,"asof":4}}],"out":{"offset":[["A",1,1200,"Cable"],["B",1,850,"Lamp"],["C",2,1200,"Coil"],["D",2,850,"Switch"]],"seek":[["A",1,1200,"Cable"],["B",1,850,"Lamp"],["C",2,1200,"Coil"],["D",2,850,"Switch"]],"asof":[["A",1,1200,"Cable"],["B",1,850,"Lamp"],["C",2,1200,"Relay"],["D",2,850,"Switch"]]},"rounds":2,"commits":2,"rollbacks":0},{"id":"reopen","name":"C reopens.","event":"C closes after A, then returns with a different description and amount after B. The same ID now describes a different job.","target":[["A",1,1200,"Cable"],["B",1,850,"Lamp"],["C",2,1200,"Relay"],["D",2,850,"Switch"]],"last":[["A",1,1200,"Cable"],["B",1,850,"Lamp"],["C",2,2100,"Latch"],["D",2,850,"Switch"]],"pages":[{"live":[["A",1,1200,"Cable"],["B",1,850,"Lamp"],["C",2,1200,"Relay"],["D",2,850,"Switch"]],"count":1,"checkpoint":1,"seen":{"offset":1,"seek":1,"asof":1}},{"live":[["A",1,1200,"Cable"],["B",1,850,"Lamp"],["D",2,850,"Switch"]],"count":1,"checkpoint":2,"seen":{"offset":2,"seek":2,"asof":2}},{"live":[["A",1,1200,"Cable"],["B",1,850,"Lamp"],["C",2,2100,"Latch"],["D",2,850,"Switch"]],"count":2,"checkpoint":3,"seen":{"offset":4,"seek":4,"asof":4}}],"out":{"offset":[["A",1,1200,"Cable"],["B",1,850,"Lamp"],["C",2,2100,"Latch"],["D",2,850,"Switch"]],"seek":[["A",1,1200,"Cable"],["B",1,850,"Lamp"],["C",2,2100,"Latch"],["D",2,850,"Switch"]],"asof":[["A",1,1200,"Cable"],["B",1,850,"Lamp"],["C",2,1200,"Relay"],["D",2,850,"Switch"]]},"rounds":3,"commits":3,"rollbacks":0},{"id":"recede","name":"A goes to the back.","event":"A has already been printed when its priority falls. A live cursor can now pick it up twice.","target":[["A",1,1200,"Cable"],["B",1,850,"Lamp"],["C",2,1200,"Relay"],["D",2,850,"Switch"]],"last":[["B",1,850,"Lamp"],["C",2,1200,"Relay"],["D",2,850,"Switch"],["A",4,1200,"Cable"]],"pages":[{"live":[["A",1,1200,"Cable"],["B",1,850,"Lamp"],["C",2,1200,"Relay"],["D",2,850,"Switch"]],"count":2,"checkpoint":1,"seen":{"offset":2,"seek":2,"asof":2}},{"live":[["B",1,850,"Lamp"],["C",2,1200,"Relay"],["D",2,850,"Switch"],["A",4,1200,"Cable"]],"count":2,"checkpoint":2,"seen":{"offset":4,"seek":4,"asof":4}},{"live":[["B",1,850,"Lamp"],["C",2,1200,"Relay"],["D",2,850,"Switch"],["A",4,1200,"Cable"]],"count":2,"checkpoint":2,"seen":{"offset":4,"seek":5,"asof":4}}],"out":{"offset":[["A",1,1200,"Cable"],["B",1,850,"Lamp"],["D",2,850,"Switch"],["A",4,1200,"Cable"]],"seek":[["A",1,1200,"Cable"],["B",1,850,"Lamp"],["C",2,1200,"Relay"],["D",2,850,"Switch"],["A",4,1200,"Cable"]],"asof":[["A",1,1200,"Cable"],["B",1,850,"Lamp"],["C",2,1200,"Relay"],["D",2,850,"Switch"]]},"rounds":2,"commits":2,"rollbacks":0},{"id":"abort","name":"An edit rolls back.","event":"The writer cancels a two-row edit before commit. All three readers should agree. This is the control.","target":[["A",1,1200,"Cable"],["B",1,850,"Lamp"],["C",2,1200,"Relay"],["D",2,850,"Switch"]],"last":[["A",1,1200,"Cable"],["B",1,850,"Lamp"],["C",2,1200,"Relay"],["D",2,850,"Switch"]],"pages":[{"live":[["A",1,1200,"Cable"],["B",1,850,"Lamp"],["C",2,1200,"Relay"],["D",2,850,"Switch"]],"count":2,"checkpoint":1,"seen":{"offset":2,"seek":2,"asof":2}},{"live":[["A",1,1200,"Cable"],["B",1,850,"Lamp"],["C",2,1200,"Relay"],["D",2,850,"Switch"]],"count":2,"checkpoint":1,"seen":{"offset":4,"seek":4,"asof":4}}],"out":{"offset":[["A",1,1200,"Cable"],["B",1,850,"Lamp"],["C",2,1200,"Relay"],["D",2,850,"Switch"]],"seek":[["A",1,1200,"Cable"],["B",1,850,"Lamp"],["C",2,1200,"Relay"],["D",2,850,"Switch"]],"asof":[["A",1,1200,"Cable"],["B",1,850,"Lamp"],["C",2,1200,"Relay"],["D",2,850,"Switch"]]},"rounds":2,"commits":1,"rollbacks":1}],"scale":{"totalRows":100003,"limit":256,"pages":391,"concurrentCommits":390,"replayedPages":55,"maxCursorBytes":19,"restartAfterPage":150,"integrity":"ok","plan":["SEARCH log USING INDEX page_order ((rank,ref)>(?,?))"]}};
+const $=q=>document.querySelector(q), pad=n=>String(n).padStart(2,"0");
+const sum=arr=>arr.reduce((s,k)=>s+k[2],0), dollars=n=>'$'+(n/100).toFixed(2);
+const rowEq=(a,b)=>a && b && a.every((s,i)=>s===b[i]);
+let active=0;
+const notes={
+ exchange:"Offset skips C and includes E. The live cursor keeps C but also admits E. Only the versioned export prints the four original jobs.",
+ overtake:"Offset repeats B. The cursor skips C because it now sorts before the last key the reader saw. The revision keeps C in its original place.",
+ "new-note":"Every reader returns A, B, C and D for $41. Only the versioned reader keeps the original description, Relay.",
+ reopen:"Both live exports print the reopened job, Latch. The report should contain the earlier job, Relay, at $12.",
+ recede:"Both live readers can print A twice, because it moved after the cursor. Offset also drops C. The unchanged offset total hides both errors.",
+ abort:"Every reader returns the same four original jobs. No committed change ever crossed the export boundary."
+};
+const methods=[["offset","Offset","Skip rows seen"],["seek","Live cursor","After the last key"],["asof","Versioned","As of the start"]];
+function list(arr,target,show=false){
+ const seen=new Set();
+ return '<div class="items">'+arr.map(t=>{
+ const prev=target.find(x=>x[0]===t[0]),bad=show&&(!rowEq(t,prev)||seen.has(t[0]));seen.add(t[0]);
+ return '<div class="job'+(bad?' err':'')+'"><b>'+t[0]+'</b><span>'+t[3]+'</span><i>'+dollars(t[2])+'</i></div>';
+ }).join('')+'</div>';
+}
+function verdict(arr,target){
+ let diff=[], seen=new Set();
+ for(let row of arr){
+ const prev=target.find(x=>x[0]===row[0]);
+ if(seen.has(row[0]))diff.push(row[0]+" twice");
+ else if(!prev) diff.push("Extra "+row[0]);
+ else if(!rowEq(row,prev))diff.push(row[0]+" changed");
+ seen.add(row[0]);
+ }
+ for(let row of target)if(!seen.has(row[0])) diff.push("No "+row[0]);
+ if(!diff.length && !target.every((x,i)=>rowEq(x,arr[i])))diff.push('Wrong order');
+ return diff.length?diff.join(" · "):"Exact match";
+}
+function setCase(idx){
+ const v=data.walks.length;
+ active=(idx+v)%v;
+ const test=data.walks[active],target=test.target;
+ document.querySelectorAll('.marks button').forEach((x,i)=>x.setAttribute("aria-pressed",String(i===active)));
+ $('#no').textContent='Case '+pad(active+1)+' / '+pad(v);
+ $('#name').textContent=test.name;$('#event').textContent=test.event;
+ $('#clock').textContent="Start: r1";
+ $('#target').textContent='Expected '+dollars(sum(target));
+ const steps=test.pages.filter((p,i,a)=>i===0||p.checkpoint!==a[i-1].checkpoint||test.rollbacks>0);
+ $('#record').innerHTML=steps.map((p,i)=>'<div class="steps"><div class="transition">'+(i===0?'At the export boundary':test.rollbacks?'After rollback · still r1':'After page '+i+' · r'+p.checkpoint)+'</div>'+list(p.live,target)+'</div>').join("");
+ $('#key').textContent="Read "+test.pages[0].count+(test.pages[0].count===1?" job":" jobs")+" on page one. "+(test.rounds===3?"Read one more, then the final pair.":"Continue in pairs.")+" Priority sorts first, then ID.";
+ $('.trace').innerHTML=methods.map(([id,name,note])=>{
+ const rows=test.out[id],status=verdict(rows,target),ok=status==='Exact match';
+ return '<div class="method'+(ok?' ok-row':'')+'"><div><h3>'+name+'</h3><small>'+note+'</small></div>'+list(rows,target,true)+'<div class="total'+(ok?' ok':'')+'"><b>'+dollars(sum(rows))+'</b>'+status+'</div></div>';
+ }).join("");
+ $('#result').textContent=notes[test.id];
+}
+data.walks.forEach((t,i)=>{const b=document.createElement('button');b.textContent=pad(i+1);b.title=t.name;b.setAttribute("aria-label","Case "+(i+1)+". "+t.name);b.onclick=()=>setCase(i);$('.marks').append(b)});
+$('#prev').onclick=()=>setCase(active-1);
+$('#next').onclick=()=>setCase(active+1);
+$('#more').onclick=()=>{const proof=$('#proof');proof.open=true;proof.querySelector('summary').focus();proof.scrollIntoView({block:"start"})};
+const nums=n=>n.toLocaleString("en-US");
+let s=data.suite,r=data.scale;
+$('#stats').innerHTML='<h3>Replay, then compare</h3><p>These six examples replay outputs recorded with Python '+data.python+' and SQLite '+data.engine+' on '+data.system+'. Each ticket is fictional. Changing examples does not open a database.</p><p>A separate in-memory model sorts the original tickets. The checker compares every field in order and retries each page from the same cursor, including after edits. Those checks passed on <b>'+s.runs+' schedules</b> covering '+nums(s.pages)+' initial page reads and '+nums(s.wal)+' WAL checkpoint checks.</p><h3>A restart after page '+r.restartAfterPage+'</h3><p>A second run exported <b>'+nums(r.totalRows)+' rows in '+r.pages+' pages</b>. A separate writer committed '+r.concurrentCommits+' changesets between pages. The reader exited and resumed in a fresh process with its saved cursor. All original rows matched. A new export matched the final state.</p><h3>Limit of this design</h3><p>The reference stores historical versions and reads at a fixed revision. It closes the database after each page. This needs space for history and a retention policy before use in a production system.</p>';
+$('tbody').innerHTML=data.mutations.map(x=>'<tr><td>'+x[0]+'</td><td>'+x[1]+'</td></tr>').join("");
+setCase(0);
+</script>
+</body></html>
