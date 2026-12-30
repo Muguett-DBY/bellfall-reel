@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="A small SQLite experiment. Compare one checkpoint probe on eight versions, then count the calls that wrote to the main database.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Did the probe write? · Yiping Su</title>
+<style>
+:root{--paper:#faf7ef;--ink:#20212b;--muted:#625e57;--rule:#c8c3b7;--hot:#9e321e;--rust:#b94124;--sky:#273c6b;--serif:Georgia,'Times New Roman',serif;--code:Consolas,'Courier New',monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 Arial,Helvetica,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1034px;margin:0 auto;padding:0 44px}
+.mast,footer,.cap{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.5em}
+.mast{border-top:5px solid var(--ink);border-bottom:1px solid var(--rule);margin-top:32px;padding:11px 0;font:600 14px var(--code);letter-spacing:.02em}
+.mast i{font-family:var(--serif);font-size:17px;font-weight:normal;letter-spacing:0}
+.title{padding:44px 0 28px;max-width:860px}
+h1,h2,p,figure{margin:0}
+h1{font:normal clamp(48px,6.6vw,84px)/1.04 var(--serif);letter-spacing:-.049em}
+h1 em{font-weight:normal;color:var(--hot)}
+.title p{font:23px/1.43 var(--serif);max-width:735px;margin-top:17px}
+code,pre,.value,select,.cap,.eyebrow,.axes,table,footer{font-family:var(--code)}
+code{font-size:.91em}
+.panel{border-block:2px solid var(--ink)}
+.cap{font-size:14px;color:var(--muted);padding:11px 0;border-bottom:1px solid var(--rule)}
+.cap strong,.eyebrow{color:var(--hot);text-transform:uppercase;font-size:12px;letter-spacing:.105em}
+.choices{display:grid;grid-template-columns:1.17fr 1fr 1fr;gap:24px;padding:18px 0 19px}
+label{display:block;font-size:14px;font-weight:bold}
+select{display:block;width:100%;margin-top:6px;font-size:17px;font-weight:normal;border:1px solid #8e897f;border-radius:2px;background:#fffdf7;color:var(--ink);padding:9px 8px;min-height:44px;cursor:pointer}
+:focus-visible{outline:3px solid #2b55b5;outline-offset:4px}
+.lane{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--ink)}
+.side{padding:20px 24px 0 0}
+.side+.side{border-left:1px solid var(--rule);padding-left:24px;padding-right:0}
+.eyebrow{font-weight:bold}
+.side+.side .eyebrow{color:var(--sky)}
+.sql{display:block;margin-top:9px;font-size:15px}
+.value{font-size:clamp(24px,3.2vw,40px);margin:8px 0;line-height:1.38;font-weight:700;letter-spacing:-.04em}
+.strip{height:32px;display:grid;grid-template-columns:repeat(var(--cols),1fr);gap:clamp(1px,.15vw,3px)}
+.strip span{background:repeating-linear-gradient(-48deg,#ece7de,#ece7de 4px,#d3cfc5 4px,#d3cfc5 5px);border-block:1px solid #c4bfb5}
+.strip .done{background:var(--rust);border-color:transparent}
+.side+.side .done{background:var(--sky)}
+.legend{font:14px/1.45 var(--code);margin:8px 0 0}
+.sys{border-top:1px solid var(--rule);padding:11px 0 14px;margin:18px 0 0;font-size:14px;line-height:1.5}
+.sys b{font-weight:700;color:var(--hot)}
+.side+.side b{color:var(--sky)}
+#reading{border-top:1px solid var(--rule);padding:16px 0;font:20px/1.38 var(--serif)}
+#reading b{font-weight:normal;color:var(--hot)}
+.explain{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(290px,.9fr);gap:52px;margin:40px 0 34px}
+h2{font:normal 30px/1.1 var(--serif);letter-spacing:-.025em}
+p+p,h2+p{margin-top:15px}
+a{color:var(--sky);text-underline-offset:3px;text-decoration-thickness:1px}
+a:hover{color:var(--hot)}
+table{border-collapse:collapse;width:100%;margin-top:12px;text-align:right;font-size:14px}
+tr{border-bottom:1px solid var(--rule)}
+th:first-child,td:first-child{text-align:left}
+th,td{padding:6px 4px}
+tr.selected td{color:var(--hot);font-weight:bold}
+tr.selected td:first-child:after{content:' ◂'}
+th{font-size:12px}
+table+.small{margin-top:13px}.small,footer{font-size:14px;color:var(--muted)}
+caption{text-align:left;font:14px/1.5 Arial,sans-serif;color:var(--muted);padding:0 0 11px}
+details{border-block:1px solid var(--ink);margin:18px 0 32px;padding:12px 0}
+summary{cursor:pointer;font-weight:700;padding:5px 2px}
+pre{font-size:14px;line-height:1.55;white-space:pre;overflow-x:auto;background:#252731;color:#fff9e6;padding:18px 20px;tab-size:4}
+footer{border-top:1px solid var(--rule);margin-top:36px;padding:14px 0 26px;font-size:12px}
+@media(max-width:790px){
+main{padding:0 26px}.mast{margin-top:20px}.title{padding:30px 0 20px}.title p{font-size:21px}
+.choices{gap:10px}.side{padding-right:14px}.side+.side{padding-left:14px}.sql{font-size:12px}.sys{font-size:13px}.explain{grid-template-columns:1fr;gap:32px}.legend{font-size:13px}
+}
+@media(max-width:600px){
+main{padding:0 17px}.mast{font-size:12px}.title{padding:25px 0 19px}h1{font-size:clamp(41px,10.5vw,58px)}.title p{font-size:20px}.cap{font-size:12px}.choices{gap:8px;grid-template-columns:1.24fr .86fr 1fr;padding:14px 0}select{font-size:16px;padding:8px 2px}label{font-size:13px}
+.lane{grid-template-columns:1fr}.side,.side+.side{padding:13px 0 0;border:0}.side+.side{border-top:1px solid var(--rule)}
+.value{font-size:29px;margin:4px 0}.sql{font-size:14px;margin-top:3px}
+.strip{height:22px}.sys{border-top:0;margin:2px 0 0;padding:0 0 12px}
+.legend{margin-top:5px}.explain{margin:29px 0}.eyebrow{font-size:11px}
+pre{padding:13px}.cap strong{letter-spacing:.06em}
+}
+@media(max-width:370px){.choices{grid-template-columns:1fr 1fr}.choices label:first-child{grid-column:1/-1}h1{font-size:40px}.sql{font-size:13px}.mast{font-size:11px}.mast i{font-size:14px}}
+@media print{*{print-color-adjust:exact}body{background:white}.title{padding:14px 0}h1{font-size:45px}.panel,table{break-inside:avoid}}
+</style>
+</head>
+<body>
+<main>
+<header class="mast"><span>YIPING SU &nbsp;/&nbsp; SQLITE</span><i>Field notes, 30 Dec 2026</i></header>
+<section class="title">
+<h1>Did the probe <em>write?</em></h1>
+<p>I asked eight versions of SQLite how much work was left in the write-ahead log. Three of them did the work before giving me the answer.</p>
+</section>
+<figure class="panel" aria-labelledby="fig">
+<figcaption class="cap" id="fig"><strong>One row, two calls</strong><span>Windows · APSW · Replay</span></figcaption>
+<div class="choices">
+<label>SQLite<select id="version"><option>3.47.2</option><option>3.49.2</option><option selected>3.50.4</option><option>3.51.0</option><option>3.51.3</option><option>3.53.4</option><option>3.54.1</option><option>3.55.0</option></select></label>
+<label>Commits<select id="count"><option>1</option><option selected>8</option><option>64</option></select></label>
+<label>Page bytes<select id="unit"><option>1024</option><option selected>4096</option><option>8192</option></select></label>
+</div>
+<div class="lane">
+<div class="side">
+<div class="eyebrow">01 &nbsp; First call</div>
+<code class="sql">PRAGMA wal_checkpoint(NOOP)</code>
+<div id="aVal" class="value"></div><div class="strip" id="aPlot" aria-hidden="true"></div>
+<p id="aLeg" class="legend"></p>
+<div id="aSys" class="sys"></div>
+</div>
+<div class="side">
+<div class="eyebrow">02 &nbsp; Same file, next call</div>
+<code class="sql">PRAGMA wal_checkpoint(PASSIVE)</code>
+<div id="bVal" class="value"></div><div class="strip" id="bPlot" aria-hidden="true"></div>
+<p id="bLeg" class="legend"></p>
+<div id="bSys" class="sys"></div>
+</div>
+</div>
+<p id="reading" aria-live="polite"></p>
+<noscript>On SQLite 3.50.4 the first call returned (0, 8, 8). On 3.51.0 it returned (0, 8, 0). Enable JavaScript to compare the recorded runs.</noscript>
+</figure>
+<section class="explain">
+<article>
+<h2>What changed in 3.51.0</h2>
+<p>Each test creates a new database, turns off automatic checkpoints, then updates a single row. Each commit adds one frame to the write-ahead log (WAL). A checkpoint can copy the latest version of that page back into the main file. With eight versions of the same page, one page write can account for all eight frames.</p>
+<p>Read the <a href="https://www.sqlite.org/pragma.html#pragma_wal_checkpoint">three numbers</a> from left to right as a busy indicator, frames in the log and frames already checkpointed. The last number includes earlier work. Two identical answers can hide a different sequence of writes.</p>
+<p>SQLite <a href="https://sqlite.org/releaselog/3_51_0.html">added the NOOP mode in 3.51.0</a>. The three older builds in this test accepted the instruction and behaved like <code>PASSIVE</code>. One stray underscore in <code>NO_OP</code> reproduced that result on every build I tried.</p>
+<p>For a monitor, check the linked SQLite version first. Use the exact SQL on a supported build and report an unavailable reading on an older one. A fallback checkpoint can change the number you set out to measure.</p>
+</article>
+<aside>
+<h2>Count the writes</h2>
+<table>
+<caption>Calls to <code>xWrite</code> on the main file during each step. Choose another page size or commit count above to replay it.</caption>
+<thead><tr><th scope="col">SQLite</th><th scope="col">First</th><th scope="col">Next</th><th scope="col">Typo*</th></tr></thead>
+<tbody id="tableBody"></tbody>
+</table>
+<p class="small">* Separate run using <code>NO_OP</code>. An <a href="https://rogerbinns.github.io/apsw/vfs.html">APSW file wrapper</a> counted each successful write requested by SQLite. These counts exclude the WAL and the shared memory file. A single call can produce a different number of physical writes.</p>
+</aside>
+</section>
+<details id="proof">
+<summary>Run a small control in Python 3.12+</summary>
+<p>Run this in a disposable directory. It creates a temporary database and turns off automatic checkpoints on its one connection. Each SQL statement finishes before the next begins. The script prints the two result rows. Counting file writes takes a separate instrumented run.</p>
+<pre tabindex="0" aria-label="Python code">from contextlib import closing
+from pathlib import Path
+import sqlite3
+import tempfile
+
+print(sqlite3.sqlite_version)
+with tempfile.TemporaryDirectory() as tmp:
+    file = Path(tmp) / "test.db"
+    with closing(sqlite3.connect(file, autocommit=True)) as db:
+        def query(sql):
+            return db.execute(sql).fetchall()
+
+        query("PRAGMA page_size=4096")
+        assert query("PRAGMA journal_mode=WAL") == [("wal",)]
+        query("PRAGMA wal_autocheckpoint=0")
+        query("CREATE TABLE item(n INTEGER)")
+        query("INSERT INTO item VALUES(0)")
+        query("PRAGMA wal_checkpoint(TRUNCATE)")
+        for _ in range(8):
+            query("UPDATE item SET n=n+1")
+        print(query("PRAGMA wal_checkpoint(NOOP)"))
+        print(query("PRAGMA wal_checkpoint(PASSIVE)"))</pre>
+<p class="small">This control uses the SQL pragma. The C interface has its own <a href="https://sqlite.org/forum/forumpost/0c0f7d3badd54258999b4132cac547cc59568b47ff2f88a23ed116fd33dc5e88">release history</a>. Consult the current <a href="https://www.sqlite.org/wal.html">WAL notes</a> before deploying. These isolated runs used no concurrent readers or writers.</p>
+</details>
+<p class="small">For each of eight builds, I tested three page sizes, three commit counts and three modes. The 216 instrumented runs matched the return values of 216 ordinary APSW runs. A further 27 runs used Python’s sqlite3 module with SQLite 3.55.0. The controls replay the eight instrumented builds locally.</p>
+<footer><span>Yiping Su · Independent experiment</span><span>Code, tests and text developed with Codex</span></footer>
+</main>
+<script>
+'use strict';
+const data={"3.47.2":{"1024-1":[[0,1,1],1,0,1,1080,[0,1,1]],"1024-8":[[0,8,8],1,0,1,8416,[0,8,8]],"1024-64":[[0,64,64],1,0,1,67104,[0,64,64]],"4096-1":[[0,1,1],1,0,1,4152,[0,1,1]],"4096-8":[[0,8,8],1,0,1,32992,[0,8,8]],"4096-64":[[0,64,64],1,0,1,263712,[0,64,64]],"8192-1":[[0,1,1],1,0,1,8248,[0,1,1]],"8192-8":[[0,8,8],1,0,1,65760,[0,8,8]],"8192-64":[[0,64,64],1,0,1,525856,[0,64,64]]},"3.49.2":{"1024-1":[[0,1,1],1,0,1,1080,[0,1,1]],"1024-8":[[0,8,8],1,0,1,8416,[0,8,8]],"1024-64":[[0,64,64],1,0,1,67104,[0,64,64]],"4096-1":[[0,1,1],1,0,1,4152,[0,1,1]],"4096-8":[[0,8,8],1,0,1,32992,[0,8,8]],"4096-64":[[0,64,64],1,0,1,263712,[0,64,64]],"8192-1":[[0,1,1],1,0,1,8248,[0,1,1]],"8192-8":[[0,8,8],1,0,1,65760,[0,8,8]],"8192-64":[[0,64,64],1,0,1,525856,[0,64,64]]},"3.50.4":{"1024-1":[[0,1,1],1,0,1,1080,[0,1,1]],"1024-8":[[0,8,8],1,0,1,8416,[0,8,8]],"1024-64":[[0,64,64],1,0,1,67104,[0,64,64]],"4096-1":[[0,1,1],1,0,1,4152,[0,1,1]],"4096-8":[[0,8,8],1,0,1,32992,[0,8,8]],"4096-64":[[0,64,64],1,0,1,263712,[0,64,64]],"8192-1":[[0,1,1],1,0,1,8248,[0,1,1]],"8192-8":[[0,8,8],1,0,1,65760,[0,8,8]],"8192-64":[[0,64,64],1,0,1,525856,[0,64,64]]},"3.51.0":{"1024-1":[[0,1,0],0,1,1,1080,[0,1,1]],"1024-8":[[0,8,0],0,1,1,8416,[0,8,8]],"1024-64":[[0,64,0],0,1,1,67104,[0,64,64]],"4096-1":[[0,1,0],0,1,1,4152,[0,1,1]],"4096-8":[[0,8,0],0,1,1,32992,[0,8,8]],"4096-64":[[0,64,0],0,1,1,263712,[0,64,64]],"8192-1":[[0,1,0],0,1,1,8248,[0,1,1]],"8192-8":[[0,8,0],0,1,1,65760,[0,8,8]],"8192-64":[[0,64,0],0,1,1,525856,[0,64,64]]},"3.51.3":{"1024-1":[[0,1,0],0,1,1,1080,[0,1,1]],"1024-8":[[0,8,0],0,1,1,8416,[0,8,8]],"1024-64":[[0,64,0],0,1,1,67104,[0,64,64]],"4096-1":[[0,1,0],0,1,1,4152,[0,1,1]],"4096-8":[[0,8,0],0,1,1,32992,[0,8,8]],"4096-64":[[0,64,0],0,1,1,263712,[0,64,64]],"8192-1":[[0,1,0],0,1,1,8248,[0,1,1]],"8192-8":[[0,8,0],0,1,1,65760,[0,8,8]],"8192-64":[[0,64,0],0,1,1,525856,[0,64,64]]},"3.53.4":{"1024-1":[[0,1,0],0,1,1,1080,[0,1,1]],"1024-8":[[0,8,0],0,1,1,8416,[0,8,8]],"1024-64":[[0,64,0],0,1,1,67104,[0,64,64]],"4096-1":[[0,1,0],0,1,1,4152,[0,1,1]],"4096-8":[[0,8,0],0,1,1,32992,[0,8,8]],"4096-64":[[0,64,0],0,1,1,263712,[0,64,64]],"8192-1":[[0,1,0],0,1,1,8248,[0,1,1]],"8192-8":[[0,8,0],0,1,1,65760,[0,8,8]],"8192-64":[[0,64,0],0,1,1,525856,[0,64,64]]},"3.54.1":{"1024-1":[[0,1,0],0,1,1,1080,[0,1,1]],"1024-8":[[0,8,0],0,1,1,8416,[0,8,8]],"1024-64":[[0,64,0],0,1,1,67104,[0,64,64]],"4096-1":[[0,1,0],0,1,1,4152,[0,1,1]],"4096-8":[[0,8,0],0,1,1,32992,[0,8,8]],"4096-64":[[0,64,0],0,1,1,263712,[0,64,64]],"8192-1":[[0,1,0],0,1,1,8248,[0,1,1]],"8192-8":[[0,8,0],0,1,1,65760,[0,8,8]],"8192-64":[[0,64,0],0,1,1,525856,[0,64,64]]},"3.55.0":{"1024-1":[[0,1,0],0,1,1,1080,[0,1,1]],"1024-8":[[0,8,0],0,1,1,8416,[0,8,8]],"1024-64":[[0,64,0],0,1,1,67104,[0,64,64]],"4096-1":[[0,1,0],0,1,1,4152,[0,1,1]],"4096-8":[[0,8,0],0,1,1,32992,[0,8,8]],"4096-64":[[0,64,0],0,1,1,263712,[0,64,64]],"8192-1":[[0,1,0],0,1,1,8248,[0,1,1]],"8192-8":[[0,8,0],0,1,1,65760,[0,8,8]],"8192-64":[[0,64,0],0,1,1,525856,[0,64,64]]}};
+const el=k=>document.getElementById(k);
+const fmt=n=>n.toLocaleString('en-US');
+function show(which,tuple,writes,size){
+ const [busy,slots,done]=tuple;
+ el(which+'Val').textContent='('+tuple.join(', ')+')';
+ const strip=el(which+'Plot');
+ strip.style.setProperty('--cols',slots);
+ strip.replaceChildren();
+ for(let i=0;i<slots;i++){
+  const mark=document.createElement('span');
+  if(i<done)mark.className='done';
+  strip.appendChild(mark);
+ }
+ el(which+'Leg').textContent=done+' of '+slots+' '+(slots===1?'frame':'frames')+' checkpointed';
+ const w=el(which+'Sys');
+ const count=document.createElement('b');
+ count.textContent=writes?(writes+' write'):'0 writes';
+ w.replaceChildren(count,document.createTextNode(writes?' · '+fmt(size)+' bytes to the main file':' to the main file'));
+}
+function draw(){
+ const v=el('version').value,n=Number(el('count').value),p=Number(el('unit').value);
+ const selected=data[v][p+'-'+n];
+ const [first,a,b,typo,bytes,last]=selected;
+ show('a',first,a,p);show('b',last,b,p);
+ const result=document.createElement('b');
+ result.textContent=a?'The first call wrote the page.':'Only the second call wrote the page.';
+ el('reading').replaceChildren(result,document.createTextNode(' The WAL stayed at '+fmt(bytes)+' bytes. Its length alone couldn’t tell the two calls apart.'));
+ const body=el('tableBody');
+ body.replaceChildren();
+ for(const [version, measurements] of Object.entries(data)){
+  const line=document.createElement('tr');
+  if(version===v){line.className='selected';line.setAttribute('aria-current','true')}
+  for(const value of [version,...measurements[p+'-'+n].slice(1,4)]){
+   const col=document.createElement('td');col.textContent=value;line.appendChild(col);
+  }
+  body.appendChild(line);
+ }
+}
+for(const fld of document.querySelectorAll('select'))fld.addEventListener('change',draw);
+draw();
+</script>
+</body>
+</html>
