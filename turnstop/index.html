@@ -1,0 +1,94 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Turnstop 60 · Yiping Su</title><meta name="description" content="A reversible stop for a cassette display. A small parametric study in CadQuery, with test fits and a printable gauge.">
+<link rel="icon" href="data:,"><style>
+*{box-sizing:border-box} :root{--paper:#f7f5f0;--ink:#1d2130;--blue:#213fa0;--fine:#c6c6c1;--f1:#535866;--mono:Consolas,'Courier New',monospace}
+body,button,input{font:16px/1.4 Arial,Helvetica,sans-serif;color:var(--ink)}body{background:var(--paper);margin:0}h1,h2,h3,p,figure{margin:0}a{color:var(--blue);text-decoration-thickness:1px;text-underline-offset:4px}button{cursor:pointer;background:transparent;border:none;display:flex;justify-content:center;align-items:center;min-height:44px;padding:0 14px;font-size:14px;line-height:1.2}button:hover{background:#e8e6df}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #cc4524;outline-offset:4px}button[aria-pressed=true]{color:#fff;background:var(--blue)}.mono{font:12px/1.35 var(--mono);text-transform:uppercase;letter-spacing:.08em}main{margin:0 auto;padding:0 clamp(20px,5vw,82px);max-width:1540px}.logo{height:24px;display:block}.head,.spread,.band,.face,.detail,footer,.stamps,.screen,.choice,.row{display:flex;align-items:center}.head{height:76px;border-bottom:1px solid;justify-content:space-between}.name{display:flex;align-items:center;gap:12px;font-size:17px;font-weight:700;letter-spacing:-.035em}
+.spread{gap:5%;padding:clamp(28px,3.3vw,54px) 0 48px;align-items:center}.spread>section{flex:1 1 39%;min-width:0}.spread>figure{flex:1 1 56%;min-width:0}.stamp{color:var(--blue);font-weight:bold}h1{font-size:clamp(64px,7.42vw,112px);font-weight:700;line-height:.875;letter-spacing:-.055em;margin:.21em 0 .28em}h1 span{color:var(--blue);letter-spacing:-.055em}h1 sup{font:13px/1 var(--mono);letter-spacing:0;color:var(--ink);margin-left:.1em;vertical-align:top;position:relative;top:8px}p{line-height:1.5;max-width:46ch}.lead{font-size:clamp(18px,1.6vw,22px);letter-spacing:-.021em;line-height:1.35;margin-bottom:26px}.meta{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--fine);padding-top:17px;gap:18px}.meta span{display:block;font:12px var(--mono);text-transform:uppercase;color:var(--f1);margin-bottom:5px}.meta strong{font-size:clamp(14px,1.27vw,17px);letter-spacing:-.02em}.screen{position:relative;margin-bottom:13px;background:#d6d3ca;overflow:hidden}.screen img{width:100%;height:auto;display:block;aspect-ratio:1.364/1;object-fit:cover}.screen .mono{position:absolute;top:16px;left:17px;color:var(--ink);background:#f7f5f0;padding:5px 8px}.row{justify-content:space-between;gap:10px}.switch{display:flex;border:1px solid var(--fine)}.switch button+button{border-left:1px solid var(--fine)}figcaption{min-height:1.45em;max-width:57ch;font-size:14px;color:var(--f1);margin:10px 0 0}
+.band{justify-content:space-between;gap:18px;border-top:1px solid var(--ink);padding:30px 0 21px}h2{font-size:clamp(28px,3.2vw,45px);font-weight:600;line-height:1.02;letter-spacing:-.055em}.detail{gap:5%;align-items:stretch;margin-bottom:54px}.detail>div:first-child{width:56%;background:#eeece5;min-width:0;align-content:center}.detail>article{width:39%;padding:13px 0 0;align-self:center}.face{padding:10px 15px;justify-content:space-between;gap:12px;color:#484d5b}.detail svg{width:100%;height:auto;display:block;max-height:377px}.read{font-size:clamp(42px,4.6vw,70px);font-weight:700;letter-spacing:-.059em;font-variant-numeric:tabular-nums;line-height:1.03}.read small{font-size:21px;letter-spacing:-.025em}.blue{color:var(--blue)}.note{margin-top:12px;color:var(--f1);font-size:14px}.slider{margin-top:22px}.slider label{display:flex;justify-content:space-between;gap:12px;font-size:15px;font-weight:600}.slider output{font-family:var(--mono)}input{appearance:auto;width:100%;margin:3px 0;accent-color:var(--blue);cursor:pointer;min-height:36px}.case{color:var(--blue);font-size:16px;font-weight:700;letter-spacing:-.015em}.case[data-state=bad]{color:#92260c}.case[data-state=bad]::before{content:'! ';font:700 18px var(--mono)}
+.panels{border-top:1px solid var(--ink);padding:32px 0 44px;display:grid;grid-template-columns:1fr 1fr;gap:5%}.panel img{display:block;width:100%;height:auto;margin:0 0 20px;aspect-ratio:1.364}.panel h3{font-size:clamp(23px,2.2vw,31px);font-weight:600;letter-spacing:-.04em;line-height:1.09;margin-bottom:12px}.panel p{max-width:60ch}.panel .mono{display:block;color:var(--blue);margin:0 0 7px}
+table{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums}td,th{border-bottom:1px solid var(--fine);padding:12px 10px 12px 0;text-align:right}td:first-child,th:first-child{text-align:left}td:last-child,th:last-child{padding-right:0}thead th{font:13px var(--mono);color:var(--f1)}.twocol{display:grid;grid-template-columns:1fr 1fr;gap:5%;margin:20px 0 40px}.twocol p{max-width:61ch}footer{justify-content:space-between;border-top:1px solid;padding:24px 0 38px;gap:24px;color:var(--f1);font-size:14px}footer p{max-width:81ch}.sub{white-space:nowrap}.tag{font-size:13px;letter-spacing:.02em;color:var(--f1)}
+@media(max-width:1040px){.spread{gap:4%}.switch button{padding:0 10px}.tag{display:none}.row .switch{width:100%}.row button{flex:1}.meta{gap:12px 16px}.meta strong{letter-spacing:-.03em}}
+@media(max-width:800px){main{max-width:674px;padding:0 5vw}.head{height:62px}.spread{display:block;padding-top:28px;padding-bottom:28px}h1{font-size:min(13.8vw,100px);margin:16px 0 18px}h1 sup{position:relative;top:4px}h1 br{display:none}.lead{font-size:19px;margin:0 0 20px}.meta{display:none}.screen{margin:0 0 10px}.screen .mono{top:11px;left:11px;font-size:10px}.detail{display:block;margin-bottom:32px}.detail>article,.detail>div:first-child{width:100%}.detail>article{padding-top:10px}.band{flex-wrap:wrap;padding:24px 0 17px;gap:13px}.panels,.twocol{grid-template-columns:1fr;gap:27px}.panels{padding:27px 0}.panel img{margin-bottom:15px}.detail p{max-width:none}.read{font-size:48px}.twocol{gap:10px}.band .mono{font-size:11px}.tag2{display:none}.switch button{padding:0 14px}.row button{font-size:13px}.slider{margin-top:15px}.note{margin-top:6px}footer{flex-wrap:wrap;gap:14px}.face .mono{font-size:11px}}
+@media(max-width:480px){.head .mono{font-size:10px}.row button{padding:0 6px}.head .name{gap:7px}.name{font-size:16px}.logo{width:30px}.lead{font-size:17px}td,th{padding:11px 5px 11px 0;font-size:13px}thead th{font-size:11px}.cell{display:none}h1 sup{font-size:10px}.screen .mono{font-size:9px}.face{padding:9px}.head .mono{letter-spacing:.035em}.band .switch{width:100%}.band .switch button{flex:1}.read{font-size:41px}.face .mono{font-size:10px;letter-spacing:.04em}}
+</style></head><body><main>
+<header class="head"><div class="name"><svg width="40" height="24" class="logo" viewBox="0 0 44 24" aria-hidden="true"><path fill="#213fa0" d="M1 1h13v6H9v16H3V7H1zM17 1h6v16h5v6H17zM31 1h12v6h-6v16h-6z"/></svg>Yiping Su</div><span class="mono">Model study <span class="tag2"> / Dec 2026</span> · TS–60</span></header>
+<div class="spread"><section><div class="stamp mono">Cassette display stand</div>
+<h1>Turnstop<br> <span>60</span></h1><p class="lead">Keep the case or take it off. Turn both backrests around to make room for the extra thickness.</p>
+<div class="meta"><div><span>Footprint</span><strong>120 × 60 mm</strong></div><div><span>Openings</span><strong>14.4 &amp; 19.0 mm</strong></div><div><span>Tooling</span><strong>CadQuery · Blender</strong></div><div><span>Stage</span><strong>Digital prototype</strong></div></div>
+</section>
+<figure><div class="screen"><img id="main" src="hero.webp" alt="Yellow cassette in a blue desktop cradle" width="1480" height="1085" fetchpriority="high"><span class="mono" id="picno">01 / 04 · Render</span></div>
+<div class="row"><div class="switch" role="group" aria-label="Studio views" id="gallery"><button aria-pressed="true">In use</button><button aria-pressed="false">Bare</button><button aria-pressed="false">Cased</button><button aria-pressed="false">Exploded</button></div><a class="tag" href="#fit">Inspect fit ↓</a></div>
+<figcaption id="caption" aria-live="polite">The low front stops leave both spools and the label in view.</figcaption></figure></div>
+<section id="fit"><div class="band"><h2>Will it fit?</h2>
+<div class="switch" id="modes" role="group" aria-label="Backrest orientation"><button aria-pressed="true">Bare tape</button><button aria-pressed="false">With case</button></div></div>
+<div class="detail"><div><div class="face"><span class="mono">Section A / Right stop</span><span class="mono">Millimetres</span></div>
+<svg viewBox="0 0 480 261" role="img" aria-label="Cross section of a stand and rectangular sample. Orange shows the sample and the backrest is dark blue.">
+<defs><pattern id="lines" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(40)"><path d="M0 0v6" stroke="#e2772f" stroke-width="2"/></pattern><marker id="end" orient="auto-start-reverse" markerWidth="6" markerHeight="6" refX="5.4" refY="3"><path d="M6 3 0 6V0" fill="#152042"/></marker></defs>
+<!-- scale 6.8, x=240+6.8*y, y=238-6.8*z, slight simplification at outside radii -->
+<g transform="translate(240 238) scale(6.8 -6.8)">
+<path fill="#2647aa" d="M-30 .35 -29.65 0H7.8V4H-12v6.35q0 .8 -.8 .8H-15q-.8 0-.8-.8V4H-29.3q-.7 0-.7-.7Z M12.2 0h17.45l.35 .35V3.3q0 .7-.7 .7H12.2Z"/>
+<g id="seat" transform="translate(10 4)"><path fill="#1a2c56" fill-rule="evenodd" d="M-7.6 0H-1.9V-3.12L-1.42-3.6H1.42L1.9-3.12V0H3V25.8Q3 29 -.2 29H-4.4Q-7.6 29 -7.6 25.8Z M-4.7 7.8A2.4 2.4 0 0 1 .1 7.8V22.2A2.4 2.4 0 0 1-4.7 22.2Z"/></g>
+<rect fill="#d97122" opacity=".208" id="slab" x="-11.3" y="4" width="13" height="26"/><rect fill="url(#lines)" stroke="#b75914" stroke-width=".17" id="hatch" x="-11.3" y="4" width="13" height="26"/>
+</g>
+<path d="M158.4 158V96" stroke="#142146" stroke-dasharray="3 3" fill="none"/>
+<path id="measure" d="M159 115H255.7" fill="none" stroke="#152042" stroke-width="1.5" marker-start="url(#end)" marker-end="url(#end)"/>
+<g id="opening" transform="translate(207.4,85)"><rect x="-34" y="-18" width="68" height="28" fill="#eeece5"/><text text-anchor="middle" font-family="Arial" font-size="20" font-weight="700" id="size">14.4</text></g>
+<text x="35" y="87" font-family="Arial" font-size="15" fill="#373f50">Front lip</text><path d="M52 96v76h75" fill="none" stroke="#373f50"/><text x="445" y="66" fill="#373f50" font-size="15" font-family="Arial" text-anchor="end">Backrest</text><path id="guide" d="M420 76v52h-79" fill="none" stroke="#373f50"/></svg>
+</div><article>
+<div class="read"><span id="delta">1.4</span><small> mm</small></div>
+<div role="status" class="case" id="status">Total free space</div>
+<div class="slider"><label for="thick">Test thickness <output for="thick" id="mm">13.0 mm</output></label><input id="thick" type="range" min="105" max="215" value="130" step="1" aria-valuetext="13.0 mm"></div>
+<p>The tongue is off centre. Turning both supports 180° moves their front faces 4.6 mm back without moving the slots in the base.</p>
+<p class="note">This is a nominal depth check for a rectangular object. It excludes print variation, play, edge details and stability. No physical fit has been tested.</p></article></div></section>
+<div class="panels">
+<section class="panel"><img src="parts.webp" alt="Two identical dark backrests and a light card strip lifted away from a tray" width="1480" height="1085" loading="lazy"><span class="mono">01 / Assembly</span><h3>One backrest, used twice</h3><p>Each support lies on its flat side for printing. The opening runs straight up through the layers. A 3.6 mm tongue stays 0.4 mm clear of the desk. A notch under the cream strip gives a fingernail somewhere to lift it.</p></section>
+<section class="panel"><img src="test.webp" alt="Orange test gauge with three widths and a matching navy tongue" width="1480" height="1085" loading="lazy"><span class="mono">02 / Fit gauge</span><h3>Try the joint first</h3><p>One, two and three dots identify 0.20, 0.30 and 0.40 mm of clearance per side. The tray uses the middle setting. Test the gauge and one support in the intended material before committing to the larger part.</p></section>
+</div>
+<div class="band"><h2>Geometry checks</h2><span class="mono">STEP / STL · Rev 01</span></div>
+<table aria-label="Dimensions and mesh checks"><thead><tr><th scope="col">Part</th><th scope="col" class="cell">Qty</th><th scope="col">In print position (mm)</th><th scope="col">Faces</th><th scope="col" class="cell">STL volume (cm³)</th></tr></thead><tbody>
+<tr><td>Tray</td><td class="cell">1</td><td>120 × 60 × 11.15</td><td>25,166</td><td class="cell">27.715</td></tr>
+<tr><td>Backrest</td><td class="cell">2</td><td>32.6 × 10.6 × 18</td><td>1,224</td><td class="cell">4.121</td></tr>
+<tr><td>Name strip</td><td class="cell">1</td><td>68 × 8.4 × 2.2</td><td>4,684</td><td class="cell">1.111</td></tr>
+<tr><td>Gauge</td><td class="cell">1</td><td>32 × 31 × 4</td><td>3,608</td><td class="cell">2.953</td></tr></tbody></table>
+<div class="twocol"><p>I reloaded the exports. Each STL formed one watertight body. Its volume differed from the STEP solid by under 0.001%. Counts and volumes are per piece.</p>
+<p>I checked 27 positions per assembly with 13 and 18 mm blocks. All 54 cleared the stops. Adding 0.2 mm beyond each opening produced about 119 mm³ of interference in both tests.</p></div>
+<footer><p>Independent digital study by Yiping Su. Made with assistance from OpenAI Codex. All product images are renders. Physical print and fit checks are pending.</p><a href="../blank-relay/" class="sub">See the tape ↗</a></footer></main>
+<script>
+const $=s=>document.querySelector(s)
+const views=[
+ ['hero','Yellow cassette in a blue desktop cradle','The low front stops leave both spools and the label in view.'],
+ ['bare','Stand with both supports in the forward orientation','14.4 mm opening for a bare cassette. Both long shoulders face the front lip.'],
+ ['wide','Two backrests reversed to leave more room in the tray','19.0 mm opening for a case. The narrow shoulders face the front lip.'],
+ ['parts','Backrests and name strip lifted above their slots','Four pieces in the assembly. The gauge is a separate test piece.']
+]
+const choose=(id,n)=>Array.from($(id).children).forEach((b,i)=>b.setAttribute('aria-pressed',i===n?'true':'false'))
+let wide=false
+function show(i,reset=true){
+ const [pic,alt,cap]=views[i]
+ $('#main').src=pic+'.webp';$('#main').alt=alt;$('#picno').textContent='0'+(i+1)+' / 04 · Render'
+ $('#caption').textContent=cap;choose('#gallery',i)
+ if(reset) change(i===2)
+}
+function change(next){
+ wide=next;choose('#modes',wide?1:0)
+ $('#thick').value=wide?180:130
+ $('#seat').setAttribute('transform','translate(10 4) scale('+(wide?'-1':'1')+' 1)')
+ const right=240+(wide?7:2.4)*6.8
+ $('#measure').setAttribute('d','M159 115H'+(right-.8))
+ $('#opening').setAttribute('transform','translate('+((right+158.4)/2)+',85)')
+ $('#guide').setAttribute('d','M420 76v52H'+(right+65))
+ $('#size').textContent=wide?'19.0':'14.4'
+ update()
+}
+function update(){
+ const v=+$('#thick').value,free=(wide?190:144)-v
+ $('#mm').textContent=(v/10).toFixed(1)+' mm';$('#thick').setAttribute('aria-valuetext',$('#mm').textContent)
+ for(const el of [$('#slab'),$('#hatch')]){el.setAttribute('x',-12+free/20);el.setAttribute('width',v/10)}
+ $('#delta').textContent=(Math.abs(free)/10).toFixed(1)
+ let label=free<0?'Too thick':free===0?'No clearance':'Total free space'
+ $('#status').dataset.state=free<=0?'bad':'ok';$('#status').textContent=label
+}
+Array.from($('#gallery').children).forEach((b,i)=>b.onclick=()=>show(i))
+Array.from($('#modes').children).forEach((b,i)=>b.onclick=()=>{change(i===1);show(i+1,false)})
+$('#thick').oninput=update;update()
+</script></body></html>
