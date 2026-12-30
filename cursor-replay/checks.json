@@ -1,0 +1,327 @@
+{
+  "package": "ecc-universal",
+  "version": "2.2.3",
+  "node": "v26.15.1",
+  "os": "Windows",
+  "python": "3.12.16",
+  "checks": [
+    {
+      "case": "clean",
+      "changes": {},
+      "commands": [
+        [
+          "install",
+          0
+        ],
+        [
+          "install",
+          0
+        ],
+        [
+          "doctor",
+          0
+        ],
+        [
+          "doctor",
+          0
+        ],
+        [
+          "repair",
+          0
+        ],
+        [
+          "doctor",
+          0
+        ],
+        [
+          "uninstall",
+          0
+        ]
+      ],
+      "managedCopies": 494,
+      "fixtureBytes": 9145,
+      "presetSHA256": "f3448493022f8fa3f858319b14c0c48a35d441864dc78a2411f7938c28e7a265",
+      "changedOnReinstall": [],
+      "doctor": "ok",
+      "expected": {},
+      "observed": {},
+      "repairedRecords": 0,
+      "changedAfterRepair": [],
+      "healthAfterRepair": "ok",
+      "leftoverCopies": [],
+      "stateRemoved": true,
+      "noteIntact": true
+    },
+    {
+      "case": "append",
+      "changes": {
+        "skills/frontend-slides/STYLE_PRESETS.md": "append"
+      },
+      "commands": [
+        [
+          "install",
+          0
+        ],
+        [
+          "install",
+          0
+        ],
+        [
+          "doctor",
+          0
+        ],
+        [
+          "doctor",
+          1
+        ],
+        [
+          "repair",
+          0
+        ],
+        [
+          "doctor",
+          0
+        ],
+        [
+          "uninstall",
+          0
+        ]
+      ],
+      "managedCopies": 494,
+      "fixtureBytes": 9145,
+      "presetSHA256": "f3448493022f8fa3f858319b14c0c48a35d441864dc78a2411f7938c28e7a265",
+      "changedOnReinstall": [],
+      "doctor": "warning",
+      "expected": {
+        "skills/frontend-slides/STYLE_PRESETS.md": "drifted-managed-files"
+      },
+      "observed": {
+        "skills/frontend-slides/STYLE_PRESETS.md": "drifted-managed-files"
+      },
+      "repairedRecords": 1,
+      "changedAfterRepair": [],
+      "healthAfterRepair": "ok",
+      "leftoverCopies": [],
+      "stateRemoved": true,
+      "noteIntact": true
+    },
+    {
+      "case": "same length",
+      "changes": {
+        "skills/frontend-slides/STYLE_PRESETS.md": "flip"
+      },
+      "commands": [
+        [
+          "install",
+          0
+        ],
+        [
+          "install",
+          0
+        ],
+        [
+          "doctor",
+          0
+        ],
+        [
+          "doctor",
+          1
+        ],
+        [
+          "repair",
+          0
+        ],
+        [
+          "doctor",
+          0
+        ],
+        [
+          "uninstall",
+          0
+        ]
+      ],
+      "managedCopies": 494,
+      "fixtureBytes": 9145,
+      "presetSHA256": "f3448493022f8fa3f858319b14c0c48a35d441864dc78a2411f7938c28e7a265",
+      "changedOnReinstall": [],
+      "doctor": "warning",
+      "expected": {
+        "skills/frontend-slides/STYLE_PRESETS.md": "drifted-managed-files"
+      },
+      "observed": {
+        "skills/frontend-slides/STYLE_PRESETS.md": "drifted-managed-files"
+      },
+      "repairedRecords": 1,
+      "changedAfterRepair": [],
+      "healthAfterRepair": "ok",
+      "leftoverCopies": [],
+      "stateRemoved": true,
+      "noteIntact": true
+    },
+    {
+      "case": "missing",
+      "changes": {
+        ".agents/skills/frontend-slides/STYLE_PRESETS.md": "remove"
+      },
+      "commands": [
+        [
+          "install",
+          0
+        ],
+        [
+          "install",
+          0
+        ],
+        [
+          "doctor",
+          0
+        ],
+        [
+          "doctor",
+          1
+        ],
+        [
+          "repair",
+          0
+        ],
+        [
+          "doctor",
+          0
+        ],
+        [
+          "uninstall",
+          0
+        ]
+      ],
+      "managedCopies": 494,
+      "fixtureBytes": 9145,
+      "presetSHA256": "f3448493022f8fa3f858319b14c0c48a35d441864dc78a2411f7938c28e7a265",
+      "changedOnReinstall": [],
+      "doctor": "error",
+      "expected": {
+        ".agents/skills/frontend-slides/STYLE_PRESETS.md": "missing-managed-files"
+      },
+      "observed": {
+        ".agents/skills/frontend-slides/STYLE_PRESETS.md": "missing-managed-files"
+      },
+      "repairedRecords": 1,
+      "changedAfterRepair": [],
+      "healthAfterRepair": "ok",
+      "leftoverCopies": [],
+      "stateRemoved": true,
+      "noteIntact": true
+    },
+    {
+      "case": "both",
+      "changes": {
+        "skills/frontend-slides/STYLE_PRESETS.md": "flip",
+        ".agents/skills/frontend-slides/STYLE_PRESETS.md": "remove"
+      },
+      "commands": [
+        [
+          "install",
+          0
+        ],
+        [
+          "install",
+          0
+        ],
+        [
+          "doctor",
+          0
+        ],
+        [
+          "doctor",
+          1
+        ],
+        [
+          "repair",
+          0
+        ],
+        [
+          "doctor",
+          0
+        ],
+        [
+          "uninstall",
+          0
+        ]
+      ],
+      "managedCopies": 494,
+      "fixtureBytes": 9145,
+      "presetSHA256": "f3448493022f8fa3f858319b14c0c48a35d441864dc78a2411f7938c28e7a265",
+      "changedOnReinstall": [],
+      "doctor": "error",
+      "expected": {
+        "skills/frontend-slides/STYLE_PRESETS.md": "drifted-managed-files",
+        ".agents/skills/frontend-slides/STYLE_PRESETS.md": "missing-managed-files"
+      },
+      "observed": {
+        ".agents/skills/frontend-slides/STYLE_PRESETS.md": "missing-managed-files",
+        "skills/frontend-slides/STYLE_PRESETS.md": "drifted-managed-files"
+      },
+      "repairedRecords": 1,
+      "changedAfterRepair": [],
+      "healthAfterRepair": "ok",
+      "leftoverCopies": [],
+      "stateRemoved": true,
+      "noteIntact": true
+    },
+    {
+      "case": "swapped",
+      "changes": {
+        "skills/frontend-slides/STYLE_PRESETS.md": "remove",
+        ".agents/skills/frontend-slides/STYLE_PRESETS.md": "flip"
+      },
+      "commands": [
+        [
+          "install",
+          0
+        ],
+        [
+          "install",
+          0
+        ],
+        [
+          "doctor",
+          0
+        ],
+        [
+          "doctor",
+          1
+        ],
+        [
+          "repair",
+          0
+        ],
+        [
+          "doctor",
+          0
+        ],
+        [
+          "uninstall",
+          0
+        ]
+      ],
+      "managedCopies": 494,
+      "fixtureBytes": 9145,
+      "presetSHA256": "f3448493022f8fa3f858319b14c0c48a35d441864dc78a2411f7938c28e7a265",
+      "changedOnReinstall": [],
+      "doctor": "error",
+      "expected": {
+        "skills/frontend-slides/STYLE_PRESETS.md": "missing-managed-files",
+        ".agents/skills/frontend-slides/STYLE_PRESETS.md": "drifted-managed-files"
+      },
+      "observed": {
+        "skills/frontend-slides/STYLE_PRESETS.md": "missing-managed-files",
+        ".agents/skills/frontend-slides/STYLE_PRESETS.md": "drifted-managed-files"
+      },
+      "repairedRecords": 1,
+      "changedAfterRepair": [],
+      "healthAfterRepair": "ok",
+      "leftoverCopies": [],
+      "stateRemoved": true,
+      "noteIntact": true
+    }
+  ]
+}
