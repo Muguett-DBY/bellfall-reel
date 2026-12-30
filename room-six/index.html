@@ -1,0 +1,423 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f6f4ec">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Make-up classes · Room Six</title>
+<style>
+*{box-sizing:border-box}
+:root{font-family:"Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, "Microsoft YaHei UI", sans-serif;color:#202e44;background:#f6f4ec;--ink:#202e44;--blue:#244eb1;--deep:#1c4296;--paper:#fffefb;--muted:#596276;--accent:#b44225;--line:#dedfdc;--wash:#e7edf9;--wide:1140px}
+:lang(zh-Hans){letter-spacing:normal}
+body,h1,h2,h3,p,ul,dd,dl,figure{margin:0}
+button,a,input{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
+button{cursor:pointer;border:0;background:transparent;padding:0;line-height:1.3;font-weight:600}
+button:disabled{cursor:default}
+a{color:var(--blue)}
+button:not(:disabled):hover,a:hover{color:var(--deep);text-decoration:underline;text-underline-offset:4px}
+:focus-visible{outline:3px solid #c9501d;outline-offset:4px}
+[hidden]{display:none!important}
+svg{display:block;overflow:visible}
+.ico{width:18px;height:18px;flex-shrink:0;stroke-width:1.85;stroke:currentColor;fill:none;stroke-linejoin:round;stroke-linecap:round}
+.row{display:flex;align-items:center;gap:9px}
+.spread{justify-content:space-between}
+.shell{width:min(var(--wide),calc(100% - 112px));margin:auto}
+.mast{border-bottom:1px solid #dbdad1}
+.bar{min-height:76px;gap:18px}
+.brand{font:700 24px/1 Georgia,serif;letter-spacing:-.7px;white-space:nowrap;gap:10px;align-items:center}
+.brand svg{height:37px;width:35px}
+.tools{gap:25px;font-size:14px}
+.tools button{min-height:42px}
+.tools .rule{height:19px;width:1px;background:#cccac0}
+.sample{font-size:13px;letter-spacing:.1px;color:var(--muted)}
+.dot{width:7px;height:7px;border-radius:50%;background:#dc703e}
+.hero{align-items:flex-end;padding:36px 0 27px;gap:18px}
+.kicker{width:fit-content;font-size:11px;text-transform:uppercase;letter-spacing:1.75px;font-weight:750;color:var(--accent)}
+h1{width:fit-content;font:normal clamp(38px,4.1vw,58px)/1.13 Georgia,"Times New Roman",serif;letter-spacing:-2px;margin:7px 0 8px}
+html[lang=zh-Hans] h1{font:600 clamp(34px,3.5vw,48px)/1.27 "Microsoft YaHei UI","PingFang SC",sans-serif;letter-spacing:.3px}
+.intro{font-size:16px;line-height:1.55;color:var(--muted)}
+.outline{min-height:42px;padding:10px 15px;border-radius:8px;border:1px solid #c3c6c7;background:var(--paper);font-size:14px;justify-content:center}
+.register{flex-shrink:0;margin-bottom:3px}
+.count{font:600 12px/21px "Segoe UI",Arial,sans-serif;text-align:center;min-width:21px;padding:0 5px;border-radius:6px;background:var(--wash);color:#174198}
+#desk{display:grid;grid-template-columns:minmax(284px, .93fr) minmax(455px,1.7fr);gap:29px;align-items:start}
+.queue{min-width:0}
+.queue-top{min-height:37px;margin:0 1px 12px}
+h2{font-size:19px;line-height:1.3;letter-spacing:-.3px;font-weight:680}
+.step{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.ticket{position:relative;display:flex;align-items:center;padding:21px 17px 20px 20px;width:100%;text-align:left;border:1px solid #d7d8d4;border-radius:11px;gap:15px;background:var(--paper);font-weight:400;margin-bottom:12px;box-shadow:0 1px 1px #37353609}
+.ticket:not(:disabled):hover,.slot:not(:disabled):hover,.mainbtn:not(:disabled):hover{border-color:var(--blue);text-decoration:none}
+.ticket[aria-pressed=true]{box-shadow:inset 0 0 0 1px var(--blue);background:#f4f7ff;border-color:var(--blue)}
+.ticket .ico{margin-left:auto;color:var(--blue)}
+.emblem{flex-shrink:0;width:49px;height:49px;transform:rotate(-5deg)}
+.names,.meta{display:block}
+.name{font-size:17px;font-weight:675;letter-spacing:-.24px;display:block}
+.meta{font-size:13.5px;line-height:1.45;color:var(--muted);margin-top:5px}
+.time{font-weight:650;color:var(--ink)}
+.ticket.booked{background:#eeeee8;color:var(--muted)}
+.ticket.booked[aria-pressed=true]{background:#f4f7ff}
+.small-print{font-size:13px;line-height:1.55;color:var(--muted);padding:5px 5px 0}
+.small-print .ico{margin-top:2px}
+.panel{border-radius:15px;background:var(--paper);border:1px solid #d7d8d4;box-shadow:0 4px 12px #202e4407;min-width:0;padding:25px 27px 24px}
+.course h2{font:normal 26px/1.22 Georgia,serif;letter-spacing:-.52px}
+.course p{font-size:14px;margin-top:6px;line-height:1.5;color:var(--muted)}
+.date-tag{font-size:13px;font-weight:650;line-height:1.4;flex-shrink:0;color:var(--muted)}
+.slotbar{display:flex;gap:10px;margin:18px 0 15px}
+.slot{font-size:15px;text-align:left;border-radius:8px;background:#fff;border:1px solid var(--line);padding:11px 14px;display:flex;gap:5px 15px;align-items:baseline;flex:1;justify-content:space-between;flex-wrap:wrap}
+.slot span{font-size:13px;color:#576174;font-weight:500}
+.slot[aria-pressed=true]{color:var(--blue);background:#edf2fc;border-color:#4c6bb6}
+.slot[aria-pressed=true] span{color:var(--deep)}
+.slot:disabled{opacity:1}
+.slot .full,.full{color:var(--accent)!important}
+.floor{padding:10px 19px 12px;background-color:#f6f5ef;border:1px solid #e6e6e0;border-radius:10px;background-image:radial-gradient(circle at 2px 2px,#d6d6ceaa 1px,transparent 1.18px);background-size:15px 15px}
+.room-info{min-height:27px;font-size:13px;color:var(--muted);line-height:1.4}
+.room-info strong{font-size:13.5px;color:var(--ink)}
+.seats [role=button]{cursor:pointer;outline:0;touch-action:manipulation}
+.seats [role=button]:hover rect:nth-child(5),.seats [role=button]:focus rect:nth-child(5){stroke:#9e361a;stroke-width:4px}
+.seats [role=button]:focus-visible rect:nth-child(4){stroke:#234ea8;stroke-width:3}
+.seats{width:100%;max-width:489px;margin:3px auto 7px}
+.bookbar{margin-top:19px;display:flex;align-items:center;justify-content:space-between;gap:14px}
+.bookbar h3{font-size:16px;font-weight:665;margin-bottom:4px;line-height:1.4}
+.bookbar p{font-size:13px;line-height:1.5;color:var(--muted);max-width:355px}
+.mainbtn{min-height:48px;color:white;background:var(--blue);border-radius:8px;font-size:15px;padding:12px 19px;gap:13px;justify-content:center;flex-shrink:0}
+.mainbtn:not(:disabled):hover{background:#193e95;color:#fff}
+.mainbtn:active{transform:translateY(1px)}
+.ghost{font-size:13px;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;color:var(--blue);padding:7px 0}
+.bottom{font-size:12.5px;color:var(--muted);min-height:65px;padding:13px 0;line-height:1.55;flex-wrap:wrap}
+.bottom a{color:inherit}
+.notice{border-radius:8px;padding:12px 17px;margin:0 0 18px;background:#e3eafa;display:flex;align-items:center;gap:10px;color:#173b8a;font-size:14px;line-height:1.4}
+.notice strong{font-weight:600}
+.notice .ghost{margin-left:auto;white-space:nowrap}
+dialog{margin:auto;border:1px solid var(--line);border-radius:15px;background:var(--paper);color:var(--ink);max-width:min(92vw,540px);width:100%;max-height:88dvh;padding:24px;box-shadow:0 18px 92px #111e3a33}
+dialog::backdrop{background:#121b3363}
+dialog .close{height:36px;width:36px;justify-content:center;background:#eeeee9;border-radius:50%}
+dialog h2{font:normal 25px/1.35 Georgia,serif;letter-spacing:-.25px}
+dialog p,dialog li{line-height:1.6;font-size:15px;margin-top:13px}
+dialog .row{flex-wrap:wrap}
+.dialog-meta{font-size:13px;color:var(--muted);margin-bottom:17px}
+.message{padding:19px;background:#f4f2e9;border-radius:9px;font-size:16px;line-height:1.62;user-select:text;white-space:pre-line;overflow-wrap:anywhere}
+.regrow{padding:17px 0;border-top:1px solid var(--line)}
+.regrow p{margin:4px 0 0;font-size:13px;color:var(--muted)}
+#note,#roster{margin:18px 0}
+dialog .mainbtn{font-size:14px;padding:10px 15px;min-height:42px}
+.dialogfoot{margin-top:13px}
+.nudge{font-size:13px;font-weight:600;color:var(--blue)}
+:lang(zh-Hans) .kicker{letter-spacing:.95px}
+html[lang=zh-Hans] .course h2, html[lang=zh-Hans] dialog h2{font:600 22px/1.4 "Microsoft YaHei UI","PingFang SC",sans-serif}
+@media(max-width:1070px){.shell{width:calc(100% - 60px)}#desk{gap:19px}.ticket{padding:19px 14px;gap:12px}.emblem{width:42px;height:42px}.panel{padding:21px}.slot{padding:10px 12px}.course h2{font-size:24px}.name{font-size:16px}.bookbar{gap:11px}.mainbtn{padding:12px 15px}.hero{padding-top:30px}}
+@media(max-width:849px){
+.shell{width:calc(100% - 42px);max-width:690px}
+.bar{min-height:63px}.tools{gap:17px}
+.hero{padding:24px 0 21px}
+#desk{grid-template-columns:1fr;gap:16px}
+.queue-top{margin:0 0 6px}
+#people{display:grid;gap:9px;grid-template-columns:repeat(3,1fr)}
+.ticket{margin:0;padding:13px 11px;display:block}
+.ticket .ico,.ticket .emblem{display:none}
+.small-print{display:none}
+.name{font-size:15px}
+.meta{font-size:12.5px}
+.panel{padding:20px}
+.course h2{font-size:24px}
+.date-tag,.course p{font-size:13px}
+h1{letter-spacing:-1.2px}
+.seats{max-width:424px}
+}
+@media(max-width:586px){
+.shell{width:calc(100% - 32px)}
+.brand{font-size:21px;gap:7px}.brand svg{height:31px;width:29px}
+.tools{font-size:13px;gap:12px}
+.tools .row{gap:5px}
+.sample,.tools .rule,.tools .lang .ico{display:none}
+.bar{gap:8px;min-height:58px}
+.hero{position:relative;display:block;padding:19px 0 13px}
+.hero .intro{font-size:14px;line-height:1.5;max-width:96%}
+.kicker{font-size:10px;min-height:19px;display:flex;align-items:center}
+h1{font-size:32px;margin-top:6px;letter-spacing:-1.35px}
+html[lang=zh-Hans] h1{font-size:29px}
+.register{position:absolute;right:0;top:13px;padding:5px 10px;background:transparent;border:0;font-size:12.5px;color:var(--deep);min-height:30px;gap:5px}
+.register .ico{width:15px;height:15px}
+.ticket{padding:12px 9px}
+.ticket .name{font-size:14px;line-height:1.3}
+.ticket .meta{margin-top:5px;font-size:12px}
+.queue-top{min-height:28px}
+.queue-top h2{font-size:15px}
+.step{font-size:12px}
+#people{gap:6px}
+#desk{gap:13px}
+.panel{padding:16px 14px;border-radius:12px}
+.course{align-items:flex-start}
+.course h2,html[lang=zh-Hans] .course h2{font-size:20px}
+.course p{font-size:12.5px}
+.date-tag{font-size:12.5px}
+.date-tag .ico{display:none}
+.slotbar{gap:7px;margin:14px 0 11px}
+.slot{font-size:14px;display:block;padding:8px 10px}
+.slot span{font-size:12px;display:block;margin-top:4px}
+.floor{padding:7px 10px 9px}
+.room-info,.room-info strong{font-size:12px}
+.seats{margin:6px auto}
+.bookbar{flex-wrap:wrap;margin-top:13px;gap:10px}
+.bookbar h3{font-size:15px;margin-bottom:3px}
+.bookbar p{max-width:none}
+.bookbar .mainbtn{width:100%;min-height:45px}
+.bottom{font-size:12px;gap:3px 10px}
+.notice{font-size:13px;padding:10px;gap:7px;margin-bottom:12px}
+.notice .ico{display:none}
+dialog{padding:18px}
+dialog h2{font-size:22px}
+}
+@media(max-width:363px){.shell{width:calc(100% - 24px)}h1{font-size:28px;margin-top:12px}.register{font-size:12px;top:13px;padding:5px}.kicker{font-size:9px;letter-spacing:1.1px}.tools{gap:9px}.panel{padding:14px 11px}.name{overflow-wrap:anywhere}.ticket{padding:10px 7px}.ticket .name{font-size:13px}.ticket .meta{font-size:11.5px}.date-tag{font-size:12px}.step{font-size:11.5px}.hero .intro{font-size:13.5px}}
+@media(prefers-reduced-motion:reduce){*,*::after,*::before{scroll-behavior:auto!important;transition:none!important}}
+.panel .notice{margin:14px 0 -5px;padding:7px 12px}.panel .notice .ghost{padding:6px 0}
+</style></head>
+<body>
+<header class="mast"><div class="shell row spread bar"><span class="brand row">
+<svg viewBox="0 0 36 38" aria-hidden="true"><rect transform="rotate(-9 18 18)" stroke="#243450" fill="#f6a358" stroke-width="1.8" x="4" y="4" width="26" height="29" rx="3"/>
+<rect x="7" y="5" width="25" height="29" rx="3" fill="#2853b6" stroke="#1e3057" stroke-width="1.8"/><path d="M14.5 11v16h4.2v-5h2l3.2 5h4.6l-4.2-6.2c5.6-3 3.9-9.8-2.5-9.8z" fill="#fffef9"/><path d="M18.6 14.5h3q3.3 2 0 4h-3" fill="#2853b6"/></svg>
+Room Six</span>
+<nav class="tools row" id="toptools" aria-label="Options"></nav></div></header>
+<main class="shell" id="app"></main>
+<footer class="shell bottom row spread" id="bottom"></footer>
+<div role="status" aria-live="polite" style="position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden" id="status"></div>
+<dialog id="popup" aria-labelledby="poptitle" aria-modal="true"></dialog>
+<script>
+'use strict';
+const qs = s => document.querySelector(s);
+const symbols={
+  book:'<path d="M12 6c-3-2-6-2-10-1v14c4-1 7-1 10 1 3-2 6-2 10-1V5c-4-1-7-1-10 1v14"/>',
+  reset:'<path d="M3 6v6h6 M4 11a8.5 8.5 0 1 1 2 7"/>',
+  lang:'<circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M3 12h18"/>',
+  tick:'<path d="m4 12 5 5L20 6"/>', right:'<path d="m9 5 7 7-7 7"/>',
+  arrow:'<path d="M3 12h17m-6-6 6 6-6 6"/>',
+  close:'<path d="m5 5 14 14M5 19 19 5"/>',
+  date:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4m8-4v4"/>',
+  copy:'<rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3V15H5"/>',
+  note:'<path d="M4 4h16v13H8l-4 3zM8 9h8M8 13h5"/>',
+  undo:'<path d="M3 10h11c9 0 9 10 0 10H9M9 4l-6 6 6 6"/>'
+};
+const ico = k => '<svg aria-hidden="true" class="ico" viewBox="0 0 24 24">'+symbols[k]+'</svg>';
+const brandArt=[
+  '<path d="m8 17 17-5 2 23L9 39Z" fill="#fbecbe"/><path d="M10 18q8-3 15-1l13-7 3 23-13 8q-9-3-16 0Z" fill="#fffdf2"/><path d="M25 17l3 24m-13-18q4-1 7-.7m8-2.4 6-3.4m-20.6 11q4-1 7-.7m8-2.4 6-3.4M33 14l1 9-2-1-2 2-1-8" fill="none"/>',
+  '<g transform="rotate(34 25 24)"><path fill="#ffd372" d="M19 10h12v23l-6 10-6-10Z"/><path d="M19 33h12l-6 10Z" fill="#fff9e7"/><path d="M23 40h4l-2 3Z"/><path d="M25 14v19M19 14h12" fill="none"/><rect x="19" y="5" width="12" height="9" rx="2" fill="#fb8663"/></g>',
+  '<path d="M8 37h34L23 9Z" fill="#f5ebbf"/><path d="m23 21 6.5 10h-12Z" fill="#bccdf5"/><path fill="none" d="M13 37v-3m5 3v-2m5 2v-2m5 2v-3m5 3v-2"/>'
+];
+const emblem = id => '<svg class="emblem" aria-hidden="true" viewBox="0 0 50 50"><rect x="1" y="1" width="48" height="48" rx="15" fill="'+['#ffd7c3','#e9deff','#cbdcfa'][id]+'"/><g stroke="#293b59" fill="#293b59" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round">'+brandArt[id]+'</g></svg>';
+const people=[
+  {en:"Mia Tan",cn:"陈敏",short:"Mia",missed:2,pref:0},
+  {en:"Lim Jia En",cn:"林佳恩",short:"Jia En",missed:2,pref:0},
+  {en:"Arun Nair",cn:"阿伦",short:"Arun",missed:3,pref:1}
+];
+const slots=[{time:"10:00",ends:"11:00",occupied:5},{time:"11:30",ends:"12:30",occupied:4}];
+let zh=location.hash==='#cn';
+let selected=0,slot=0,bookings=[],picked=null;
+const tr=(en,cn)=>zh?cn:en;
+const student=(id)=>zh?people[id].cn:people[id].en;
+const first=(id)=>zh?people[id].cn:people[id].short;
+const get=(id)=>bookings.find(b=>b.id===id);
+const remaining=(i)=>6-slots[i].occupied-bookings.filter(b=>b.slot===i).length;
+const copyText=(id,cn=zh)=>{
+  const s=slots[get(id).slot],d=people[id].missed;
+  return cn?'您好，'+people[id].cn+'已安排在 1 月 9 日（周六）'+s.time+' 至 '+s.ends+' 到 2 号教室补上 1 月 '+d+' 日的小五数学课。这次使用原有的补课名额，无需另付费用。谢谢！':
+    'Hello, '+people[id].en+' is booked for P5 Maths on Saturday 9 January, '+s.time+'–'+s.ends+' in Room 2. This replaces the lesson missed on '+d+' January. We’ve used one make-up credit. There’s no extra charge. Thank you!';
+};
+function freeDesks(i){
+  return Array.from({length:6},(_,j)=>j).filter(n=>n>=slots[i].occupied&&!bookings.some(t=>t.slot===i&&t.seat===n));
+}
+const place=n=>(n<3?'A':'B')+(n%3+1);
+function seatArt(i,available,own) {
+  const free=available&&!get(selected);
+  const attr=free?' data-desk="'+i+'" tabindex="0" role="button" aria-label="'+tr('Choose seat ','选择座位 ')+place(i)+'" aria-pressed="'+(picked===i)+'"':'';
+  const found=free&&picked===i;
+  const f=found?'#ffc365':available?'#ffdda1':own?'#94b6ee':'#fffdf6';
+  const b=available?'#b85522':'#2e466c';
+  let x=10+(i%3)*168,y=7+Math.floor(i/3)*112;
+  const top=found?'<text x="63" y="42" font-family="Arial,sans-serif" font-size="29" font-weight="700" text-anchor="middle" stroke="none" fill="#683009">'+place(i)+'</text>':free?'<path d="M51 32h23M62.5 20.5v23" stroke="#92401d" stroke-width="4" stroke-linecap="round"/>':
+     available?'':own?'<circle cx="62" cy="32" r="16" fill="#254fad" stroke="none"/><path fill="none" stroke="#fff" stroke-width="3" d="m54 32 6 6 10-12"/>':
+     '<g transform="rotate('+[-7,6,-5,5,-3,3][i]+' 62 30)"><rect x="34" y="11" width="49" height="43" rx="2" fill="'+['#bdcff3','#f8b39e','#e2d3ef','#f1cb72','#cad9f5','#e4daf7'][i]+'" stroke-width="1.7"/><path d="M38 8h44v41H38z" fill="#fffcf0" stroke-width="1.7"/><path d="M44 17h16m-16 7h29m-29 6h23m-23 6h27M46 8V5m8 3V5m8 3V5m8 3V5" stroke-width="1.8" stroke-linecap="round" fill="none"/></g>'+
+     '<path d="m96 18 5 1-7 27-4 5-1-6z" stroke-width="1.6" fill="#ffc46c"/><path d="m95 22 5 1" stroke-width="1.5"/>';
+  return '<g'+attr+' transform="translate('+x+','+y+')" stroke-width="2.1" stroke-linejoin="round" stroke="'+b+'">'+
+      '<rect x="6" y="8" width="124" height="63" rx="10" fill="#263a63" stroke="none" opacity=".10"/>'+
+      '<rect x="39" y="60" width="50" height="31" rx="9" fill="'+(available?'#ef9359':own?'#4772c6':'#b8c9e9')+'"/>'+
+      '<rect x="29" y="84" width="70" height="11" rx="5" fill="'+(available?'#ed9d5b':own?'#4772c6':'#c4d2ee')+'"/>'+
+      '<rect x="1" y="4" width="124" height="63" rx="8" fill="'+(free?'#ec9b59':'#dfe2ec')+'"/>'+
+      '<rect x="1" y="0" width="124" height="62" rx="8" fill="'+f+'"/>'+top+'</g>';
+}
+function roomSvg(i,studentId) {
+  const available=freeDesks(i);
+  let desks='';
+  for(let j=0;j<6;j++) desks+=seatArt(j,available.includes(j),get(studentId)?.seat===j);
+  return '<svg class="seats" viewBox="0 0 480 221" role="'+(get(studentId)||!remaining(i)?'img':'group')+'" aria-label="'+tr((6-remaining(i))+' of 6 places filled','6 个座位中已安排 '+(6-remaining(i))+' 个')+'">'+desks+'</svg>';
+}
+const times=i=>slots[i].time+'–'+slots[i].ends;
+function availability(i) {
+  const rem=remaining(i);
+  return rem===0?tr('Full','已满'):tr(rem===1?'1 place left':rem+' places left','还剩 '+rem+' 个座位');
+}
+function request(id){
+  const b=get(id), chosen=selected===id;
+  const i=b?.slot??people[id].pref, t=slots[i].time;
+  return `<button class="ticket ${b?'booked':''}" data-person="${id}" aria-pressed="${chosen}">${emblem(id)}
+   <span class="names"><span class="name">${student(id)}</span><span class="meta">${b?tr('Booked','已安排'):tr('Prefers','首选')} <span class="time">${t}</span></span></span>
+   ${b?ico('tick'):ico('right')}</button>`;
+}
+function draw(){
+  document.documentElement.lang=zh?'zh-Hans':'en';
+  document.title=tr('Make-up classes','补课安排')+' · Room Six';
+  const booked=get(selected),p=people[selected],full=remaining(slot)===0;
+  const finished=bookings.length===3;
+  const session=slots[slot],alt=1-slot;
+  qs('#toptools').innerHTML=`
+   <span class="sample row"><span class="dot"></span>${tr('Sample data','虚拟数据')}</span><span class="rule"></span>
+   <button class="lang row" id="switch" lang="${zh?'en':'zh-Hans'}">${ico('lang')}${zh?'English':'简体中文'}</button>
+   <button class="row" id="reset">${ico('reset')}${tr('Reset','重置')}</button>`;
+  let top,sub,action;
+  if(booked){
+    top=tr(student(selected)+' is booked',student(selected)+' 已安排补课');
+    sub=tr('Seat '+place(booked.seat)+' · 1 credit used. No extra fee.',place(booked.seat)+' 座位 · 已用 1 次补课名额，不另收费。');
+    action=`<button id="message" class="mainbtn row">${ico('note')}${tr('Parent note','给家长的通知')}</button>`;
+  }else if(full){
+    top=tr(session.time+' is full',session.time+' 已满');
+    sub=tr(first(selected)+' can also come at '+slots[alt].time+'. Credit still available.',first(selected)+' 也能参加 '+slots[alt].time+' 的课。名额尚未扣除。');
+    action=`<button id="offer" class="mainbtn row">${tr('Try '+slots[alt].time,'改看 '+slots[alt].time)}${ico('arrow')}</button>`;
+  }else{
+    top=tr('Book '+student(selected)+' at '+session.time+'?', '给'+student(selected)+'安排 '+session.time+' 的课？');
+    sub=tr('Seat '+place(picked??freeDesks(slot)[0])+' · Uses the credit from '+p.missed+' Jan. No extra fee.', place(picked??freeDesks(slot)[0])+' 座位 · 扣除 1 月 '+p.missed+' 日的 1 次补课名额，不另收费。');
+    action=`<button id="confirm" class="mainbtn row">${tr('Confirm place','确认座位')}${ico('tick')}</button>`;
+  }
+  const note=booked&&!finished?`<div class="notice">${ico('tick')}<strong>${tr('Saved. '+(3-bookings.length)+' left to arrange.','已保存。还有 '+(3-bookings.length)+' 位待安排。')}</strong>
+     <button class="ghost" id="next">${tr('Next student →','下一位学生 →')}</button></div>`:'';
+  qs('#app').innerHTML=`<div class="hero row spread">
+  <div><div class="kicker">${tr('Front desk • January 2027','教务前台 · 2027 年 1 月')}</div>
+   <h1>${tr('Make-up classes','补课安排')}</h1>
+   <p class="intro">${finished?tr('All three students have a place. Review the register or draft a parent note.','三位学生都已排好课。可查看名册或起草家长通知。'):bookings.length?tr('Check the remaining places before you confirm the next class.','安排下一位学生前，先看一下各班还能坐几人。'):tr('Two families want the last 10:00 place. Both can also come at 11:30.','两位学生都想要 10:00 班的最后一个座位，也都能参加 11:30 的课。')}</p></div>
+  <button class="outline row register" id="register">${ico('book')}${tr('Register','名册')}<span class="count">${bookings.length}</span></button>
+  </div>
+  <div id="desk"><section class="queue" aria-labelledby="qh">
+   <div class="row spread queue-top"><h2 id="qh">${tr('Student requests','补课申请')}</h2><span class="step">${tr((3-bookings.length)+' waiting','待安排 '+(3-bookings.length)+' 人')}</span></div>
+   <div id="people">${people.map((_,i)=>request(i)).join('')}</div>
+   <div class="small-print">${tr('Choose a student to see their preferred class. You can change a booking in the register.','选中学生可查看首选班次。已安排的课程可在名册里修改。')}</div>
+  </section>
+  <section class="panel" aria-labelledby="class-title">
+   <div class="row spread course"><div><h2 id="class-title">${tr('P5 Maths · Fractions','小五数学 · 分数')}</h2><p>${tr('Ms Koh  /  Room 2','许老师 · 2 号教室')}</p></div>
+    <span class="row date-tag">${ico('date')}${tr('Sat, 9 Jan','1 月 9 日（周六）')}</span>
+   </div>
+   <div class="slotbar" role="group" aria-label="${tr('Lesson time','班次')}">
+   ${slots.map((s,i)=>`<button data-slot="${i}" class="slot" aria-pressed="${slot===i}" ${booked?'disabled':''}>${times(i)}<span class="${!remaining(i)?'full':''}">${availability(i)}</span></button>`).join('')}
+   </div>
+   <figure class="floor"><figcaption class="row spread room-info"><strong>${tr(booked?'Your seat':full?'Seating plan':'Pick any open desk', booked?'已选座位':full?'座位图':'可选择空座位')}</strong>
+    <span>${tr((6-remaining(slot))+' of 6 filled','已占 '+(6-remaining(slot))+' / 6')}</span></figcaption>
+   ${roomSvg(slot,selected)}
+   </figure>
+   ${note}
+   <div class="bookbar"><div><h3 class="${!booked&&full?'full':''}">${top}</h3><p>${sub}</p></div>${action}</div>
+  </section></div>`;
+  qs('#bottom').innerHTML=`<span>${tr('Fictional class. Refresh to reset. No messages are sent.','虚拟班级，刷新即重置。不会发送真实消息。')}</span>
+  <span>${tr('Built with Codex by','由')} <a href="https://github.com/Muguett-DBY" rel="noreferrer">Yiping Su</a>${zh?' 借助 Codex 制作':''}</span>`;
+}
+const pop=qs('#popup');
+let backTo=null;
+function openBox(title,content,origin) {
+  if(!pop.open)backTo=origin;
+  pop.innerHTML=`<div class="row spread"><h2 id="poptitle">${title}</h2><button class="row close" id="close" aria-label="${tr('Close','关闭')}">${ico('close')}</button></div>${content}`;
+  if(!pop.open)pop.showModal();
+  qs('#close').focus({preventScroll:true});
+}
+function roster() {
+  const lines=bookings.slice().sort((a,b)=>a.slot-b.slot).map(b=>`
+    <div class="regrow">
+      <div class="row spread"><strong>${student(b.id)}</strong><strong>${times(b.slot)} · ${place(b.seat)}</strong></div>
+      <p>${tr('Replaces '+people[b.id].missed+' Jan • 1 credit used','补 1 月 '+people[b.id].missed+' 日课程，已用 1 次名额')}</p>
+      <div class="row spread"><button class="ghost" data-note="${b.id}">${tr('Parent note','家长通知')}</button><button class="ghost" data-release="${b.id}">${tr('Release & return credit','取消并退回名额')}</button></div>
+    </div>`).join('');
+  openBox(tr('Make-up register','补课名册'),`<p class="dialog-meta">${tr('Sat, 9 January 2027 · P5 Maths · Room 2','2027 年 1 月 9 日 · 小五数学 · 2 号教室')}</p>
+   <div id="roster">${lines||tr('No make-ups booked yet. Choose a student and confirm a place.','还没有补课记录。请选择一位学生，再确认座位。')}</div>
+   <p class="step">${tr('10:00 attendance','10:00 到课人数')} · ${6-remaining(0)}/6 &nbsp; / &nbsp; 11:30 · ${6-remaining(1)}/6</p>`,'#register');
+}
+function parentNote(id,cn=zh,returnList=false) {
+  if(!get(id))return;
+  openBox(tr('Parent note','家长通知'),`<p class="dialog-meta">${tr('Preview only. No message will be sent.','仅预览，不会发出消息。')}</p>
+   <div class="message" id="note" lang="${cn?'zh-Hans':'en'}">${copyText(id,cn)}</div>
+   <div class="row spread"><button class="ghost" id="translate" data-note-id="${id}" data-cn="${cn?1:0}" data-r="${returnList?1:0}">${cn?'English':'中文'}</button>
+    <button class="mainbtn row" id="copy">${ico('copy')}${tr('Copy text','复制内容')}</button></div>
+    <div class="row spread dialogfoot"><span role="status" class="nudge" id="copyresult"></span>
+    ${returnList?`<button class="ghost" id="listback">${tr('Back to register','返回名册')}</button>`:''}</div>`,'#message');
+}
+async function copyNote(){
+  const subject=qs('#note'), result=qs('#copyresult');
+  try {
+    await navigator.clipboard.writeText(subject.textContent);
+    result.textContent=tr('Copied','已复制');
+  } catch {
+    if(!subject.isConnected)return;
+    const r=document.createRange();r.selectNodeContents(subject);const sel=window.getSelection();sel.removeAllRanges();sel.addRange(r);
+    result.textContent=tr('Text selected. Copy from your device.','已选中文本，请手动复制。');
+  }
+}
+function choose(id) {
+  picked=null;selected=id;slot=get(id)?.slot??people[id].pref;
+}
+function book(id,target){
+  if(get(id)||remaining(target)<=0)return false;
+  const seats=freeDesks(target);
+  const number=picked??seats[0];
+  if(!seats.includes(number))return false;
+  bookings.push({id,slot:target,seat:number});
+  picked=null;
+  return true;
+}
+function refresh(focus,announcement=''){
+  draw();
+  if(announcement)qs('#status').textContent=announcement;
+  if(focus)qs(focus)?.focus({preventScroll:true});
+}
+function scrollPanel(){
+  if(matchMedia('(max-width: 849px)').matches){
+    const rect=qs('.panel').getBoundingClientRect();
+    if(rect.bottom>innerHeight-8)qs('.panel').scrollIntoView({block:'center'});
+  }
+}
+pop.addEventListener('close',()=>{if(backTo)qs(backTo)?.focus({preventScroll:true})});
+function pickSeat(hit){
+  if(!hit||get(selected))return;
+  const n=Number(hit.dataset.desk);
+  if(!freeDesks(slot).includes(n))return;
+  picked=n;
+  refresh('[data-desk="'+n+'"]',tr('Selected seat ','选中座位 ')+place(n));
+}
+document.addEventListener('keydown',e=>{
+  const hit=e.target.closest('[data-desk]');
+  if(hit&&(e.key==='Enter'||e.key===' ')){e.preventDefault();pickSeat(hit)}
+});
+document.addEventListener('click',e=>{
+  const hit=e.target.closest('[data-desk]');if(hit){pickSeat(hit);return}
+  const b=e.target.closest('button');if(!b||b.disabled)return;
+  if(b.dataset.person!==undefined){
+    choose(Number(b.dataset.person));
+    refresh('[data-person="'+selected+'"]',student(selected)+' '+slots[slot].time+' '+availability(slot));scrollPanel();
+  }else if(b.dataset.slot!==undefined&&!get(selected)){
+    if(slot!==Number(b.dataset.slot))picked=null;slot=Number(b.dataset.slot);
+    refresh('[data-slot="'+slot+'"]',times(slot)+' '+availability(slot));
+  }else if(b.id==='confirm'){
+    if(book(selected,slot))refresh('[data-person="'+selected+'"]',tr('Place booked for ','已安排 ')+student(selected)+' '+slots[slot].time);
+  }else if(b.id==='offer'&&!get(selected)){
+    picked=null;slot=1-slot;refresh('[data-slot="'+slot+'"]',times(slot)+' '+availability(slot));
+  }else if(b.id==='next'){
+    const who=people.findIndex((_,i)=>!get(i));if(who>=0){choose(who);refresh('[data-person="'+selected+'"]',student(selected)+' '+availability(slot));scrollPanel()}
+  }else if(b.id==='register'||b.id==='listback')roster();
+  else if(b.id==='message')parentNote(selected);
+  else if(b.dataset.note!==undefined)parentNote(Number(b.dataset.note),zh,true);
+  else if(b.id==='translate')parentNote(Number(b.dataset.noteId),b.dataset.cn==='0',b.dataset.r==='1');
+  else if(b.id==='copy')copyNote();
+  else if(b.dataset.release!==undefined){
+    const id=Number(b.dataset.release);
+    bookings=bookings.filter(t=>t.id!==id);choose(id);pop.close();backTo='[data-person="'+id+'"]';
+    refresh(backTo,tr('Credit returned to ','名额已退还给 ')+student(id));scrollPanel();
+  }else if(b.id==='close')pop.close();
+  else if(b.id==='switch'){zh=!zh;refresh('#switch',tr('English','简体中文'))}
+  else if(b.id==='reset'){bookings=[];choose(0);refresh('#reset',tr('Restored original requests','已重置申请'))}
+});
+draw();
+</script>
+</body>
+</html>
